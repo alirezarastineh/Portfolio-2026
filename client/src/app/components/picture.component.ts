@@ -32,7 +32,7 @@ import type { Image } from "../content/schema";
           decoding="async"
           [class]="imgClass()"
           [style.background-image]="placeholder()"
-          [style.background-size]="img.blur ? 'cover' : null"
+          [style.background-size]="placeholder() ? 'cover' : null"
         />
       </picture>
     }
@@ -46,9 +46,14 @@ export class PictureComponent {
   /** The page's largest image: loaded eagerly and first. */
   readonly priority = input(false);
   readonly imgClass = input("");
+  /**
+   * The blurred placeholder stays as the image's background after it loads:
+   * off for marks with transparent parts (logos), where it would show through.
+   */
+  readonly blur = input(true);
 
   protected readonly placeholder = computed(() => {
-    const blur = this.image()?.blur;
+    const blur = this.blur() ? this.image()?.blur : undefined;
     return blur ? `url("${blur}")` : null;
   });
 }

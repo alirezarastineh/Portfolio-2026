@@ -82,6 +82,9 @@
   --accent-orange-soft: color-mix(in oklab, var(--accent-orange) 14%, transparent);
   --available: #5fd48a;
   --data-2: #8cb4d2;
+  /* Behind an organisation's logo: nothing on black; a near-black tile in the light
+     theme, since uploaded logos are often drawn for dark grounds (white on clear). */
+  --logo-tile: #0000;
 
   /* Only what floats has a shadow: the panel, the palette, menus. */
   --shadow-e1: 0 0 #0000;
@@ -129,6 +132,7 @@
   --accent-orange: #b83a0a;
   --available: #137738;
   --data-2: #2f5f80;
+  --logo-tile: #0a0a0b;
 
   --sidebar: #ffffff;
   --sidebar-foreground: #0a0a0b;

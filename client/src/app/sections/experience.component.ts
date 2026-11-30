@@ -80,19 +80,27 @@ const HIGHLIGHTS = 3;
                         <h4 class="m-0 text-subtitle text-foreground">
                           {{ entry.experience.title }}
                         </h4>
-                        <p class="m-0 flex flex-wrap items-center gap-x-2 text-muted-foreground">
+                        <p class="m-0 flex items-start gap-x-2 text-muted-foreground">
                           @if (entry.experience.org.logo; as logo) {
-                            <app-picture
-                              class="block size-5 shrink-0"
-                              [image]="logo"
-                              alt=""
-                              [sizes]="'20px'"
-                              [imgClass]="'block size-full object-contain'"
-                            />
+                            <!-- The span is the flex item: app-picture and its picture are
+                                 display: contents, so their <source>s would each take a gap.
+                                 20px beside 17px text, centred on the first line (1lh), on
+                                 the theme's logo tile (dark in the light theme). -->
+                            <span
+                              class="mt-[calc((1lh-1.25rem)/2)] block size-5 shrink-0 rounded-sm bg-(--logo-tile) p-0.5"
+                            >
+                              <app-picture
+                                [image]="logo"
+                                alt=""
+                                [sizes]="'20px'"
+                                [blur]="false"
+                                [imgClass]="'block size-full object-contain'"
+                              />
+                            </span>
                           }
                           <!-- A link only with an address: bound, not branched, so no space
                                lands before the comma. -->
-                          <span
+                          <span class="min-w-0 flex-1"
                             ><a
                               [class]="
                                 entry.experience.org.url ? 'link-underline' : 'text-foreground'
