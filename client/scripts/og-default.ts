@@ -3,7 +3,8 @@
  * the writing index and the legal pages (the CMS's `seo.ogImage` points at
  * it), and what a case study's or post's card falls back to when drawing it
  * fails. Same renderer as those cards (src/server/utils/og.ts), from the
- * bundled English content (`fallback.en.json`).
+ * outage copy of the live English content (`src/server/fallback/fallback.en.json`),
+ * not the frozen seed in `src/app/content/`, which still holds the launch role.
  *
  * Run it after changing the cards' design, or after `pnpm fallback:refresh`
  * brought a new name, role or headline:
@@ -21,7 +22,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const font = (file: string) => readFileSync(resolve(here, "../src/server/assets/og", file));
 
 const content = appContentSchema.parse(
-  JSON.parse(readFileSync(resolve(here, "../src/app/content/fallback.en.json"), "utf8")),
+  JSON.parse(readFileSync(resolve(here, "../src/server/fallback/fallback.en.json"), "utf8")),
 );
 const png = await renderOgPng(ogSiteCard(content, "en"), {
   regular: font("instrument-sans-latin-400-normal.woff"),
