@@ -3,7 +3,7 @@
   "locale": "de",
   "ui": {
     "profile": {
-      "role": "Full Stack AI Engineer",
+      "role": "Full-Stack AI Engineer",
       "heroHeadline": "Ich mache aus Sprachmodellen Produkte, die auch nach der Demo funktionieren.",
       "heroSubheadline": "Zuverlässige Cloud-Infrastruktur und defensive KI, gebaut für den Betrieb.",
       "primaryCta": "Projekte ansehen",
@@ -38,8 +38,8 @@
       "terminalPrompt": "user@portfolio:~$",
       "terminalOutputWhoami": "Alireza Rastineh — Full-Stack AI Engineer",
       "terminalOutputLs": "kernarchitektur/   ki-ml-stack/   devops/   datenpipelines/",
-      "terminalOutputContact": "Offen für Senior-Fullstack- und KI-Engineering-Rollen. Kontaktaufnahme über das Kontaktformular oder direkt per E-Mail.",
-      "bio": "Ich bin Full-Stack-Softwareentwickler in Berlin. Ich baue Webprodukte mit KI-Funktionen, von der Oberfläche bis zum Server, auf dem sie laufen."
+      "terminalOutputContact": "Offen für Full-Stack- und KI-Engineering-Rollen. Kontaktaufnahme über das Kontaktformular oder direkt per E-Mail.",
+      "bio": "Ich bin Full-Stack-KI-Entwickler in Berlin. Ich baue Webprodukte mit KI-Funktionen, von der Oberfläche bis zum Server, auf dem sie laufen. Ich spreche Deutsch nahezu muttersprachlich, Englisch fließend und Persisch als Muttersprache."
     },
     "projects": {
       "heading": "Ausgewählte Projekte",
@@ -175,8 +175,8 @@
       "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoQABgAPu1krU2ppaSiMAgBMB2JZwDKACHfT7lv5Sgx4OnJpiAA/uczgAUxB2umNDXbDx15Ea40iEhRtwCx6UAbCAzTSgtfWOx9Stl4J14DArAAAAA="
     },
     "resume": {
-      "href": "/media/939cedc7-7941-44c0-b75b-697b7cb3c2a4.pdf",
-      "bytes": 52992
+      "href": "/media/40ad1474-4f84-488b-b578-0f527c08f8e9.pdf",
+      "bytes": 54214
     }
   },
   "socials": [
@@ -375,20 +375,20 @@
         }
       ],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-25T08:25:51.957Z"
+      "updatedAt": "2026-11-30T12:05:22.348Z"
     },
     {
       "slug": "dashboard",
-      "name": "Dashboard",
-      "descriptor": "Anpassbares Daten-Dashboard",
-      "hook": "Bei meinem Arbeitgeber entwickle ich im Team das Frontend eines anpassbaren Daten-Dashboards, mit Unit-, End-to-End- und Barrierefreiheitstests.",
-      "problem": "<p>Wer mit vielen Daten arbeitet, braucht die wichtigen Diagramme und Tabellen auf einem Bildschirm, in der eigenen Reihenfolge. Im Dashboard ordnet man sie auf einem Raster an, und die Anordnung bleibt gespeichert.</p>",
-      "aiArchitecture": "<p><strong>Schichten.</strong> Die App ist Vue 3 mit der Composition API und strengem TypeScript. Komponenten zeigen etwas an, Composables enthalten die Logik, und Services und Repositories sprechen mit der API. Pinia verwaltet den Zustand, den viele Teile gemeinsam nutzen.</p><p><strong>Raster und Laden.</strong> GridStack ordnet das Raster an. Ein Teil des Dashboards wird erst geladen, wenn er in die Nähe des sichtbaren Bereichs kommt. Eine Anfrage, die nicht mehr gebraucht wird, bricht die App ab.</p><p><strong>Tabellen und Diagramme.</strong> Die Tabellen bauen auf TanStack Table auf. Bei mehr als 100 Zeilen zeichnet TanStack Virtual nur die sichtbaren. Die Diagramme nutzen Chart.js.</p><p><strong>Gespeicherte Einstellungen.</strong> Änderungen werden nach einer kurzen Pause gespeichert. Klappt das nicht, versucht es die App erneut und wartet jedes Mal länger. Importierte Einstellungen prüfen Zod-Schemas, und Dateien aus älteren Versionen werden vorher umgewandelt.</p>",
-      "fullStackInfra": "<p><strong>Prüfungen.</strong> Vite baut die App, und bei jedem Build läuft die Typprüfung. ESLint und Prettier halten den Code einheitlich. Unit- und Komponententests laufen mit Vitest und Vue Test Utils.</p><p><strong>Im Browser.</strong> Playwright ist für Chromium, Firefox, WebKit und ein Handy-Profil eingerichtet. Mit einem nachgebauten Backend laufen Tests ohne Server, einige Tests vergleichen Screenshots, und axe prüft die Datentabellen.</p><p><strong>CI.</strong> Bei jedem Push startet Woodpecker die Prüfung der Abhängigkeiten, Lint, Typprüfung und Build, Unit-Tests und Browser-Tests.</p>",
+      "name": "KPI Dashboard",
+      "descriptor": "Konfigurierbares Dashboard für Grünflächendaten",
+      "hook": "Teams, die sich um die Bäume, Parks und Spielplätze einer Stadt kümmern, stellen sich hier ihr eigenes Dashboard zusammen: Kennzahlen, Diagramme, Tabellen, Karten und Wetter auf einem Bildschirm.",
+      "problem": "<p>Städte pflegen ihre Bäume, Parks und Spielplätze mit vielen Daten: Arbeiten, die fällig werden oder erledigt sind, Aufgaben, Flächen auf der Karte und das Wetter, das bestimmt, wann gearbeitet werden kann. Jedes Team braucht daraus andere Zahlen, und zwar auf einen Blick.</p>",
+      "aiArchitecture": "<p>Eine Vue-3-App in TypeScript, Teil einer Web-Plattform für das Grünflächenmanagement. Die Widgets liegen auf einem Raster, gebaut mit GridStack, und werden per Drag-and-drop angeordnet. Diagramme nutzen Chart.js, Tabellen TanStack Table und Karten OpenLayers; die Wetterdaten kommen von Open-Meteo. Pinia hält den gemeinsamen Zustand, und die Einstellungen jedes Nutzers werden gespeichert.</p>",
+      "fullStackInfra": "<p>Vite baut die App mit Typprüfung. ESLint und Prettier halten den Code einheitlich. Vitest testet Units und Komponenten, Playwright testet die App in mehreren Browsern, und axe prüft die Barrierefreiheit. Eine CI-Pipeline führt diese Prüfungen bei jedem Push aus.</p>",
       "outcomes": [
-        "Das Dashboard öffnet sich, ohne alles auf einmal zu laden: Jeder Teil lädt, wenn er in die Nähe des sichtbaren Bereichs kommt.",
-        "Die Datentabellen lassen sich ganz ohne Maus bedienen, und axe prüft sie nach WCAG 2.2 AA.",
-        "Einstellungen aus einer älteren Version lassen sich weiter importieren: Die App wandelt sie um und prüft sie vorher."
+        "Jedes Team baut sich die Ansicht, die es braucht, ohne Entwickler.",
+        "Zahlen, Karten und Wetter stehen nebeneinander auf einem Bildschirm.",
+        "Ein Dashboard lässt sich als Datei speichern und mit Kollegen teilen."
       ],
       "stack": [
         "Vue 3",
@@ -397,9 +397,11 @@
         "Pinia",
         "PrimeVue",
         "Reka UI",
+        "shadcn-vue",
         "Tailwind CSS",
         "GridStack",
         "Chart.js",
+        "OpenLayers",
         "TanStack Table",
         "TanStack Virtual",
         "VueUse",
@@ -417,22 +419,22 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/39ede79e-eaa7-4cc4-beb8-d0f03369683d.png",
-        "srcset": "/media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-480w.webp 480w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-768w.webp 768w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1200w.webp 1200w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1600w.webp 1600w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-2400w.webp 2400w",
+        "src": "/media/50f8d740-38b6-498e-9242-b8af137a7d26.png",
+        "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.webp 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.webp 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.webp 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.webp 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-480w.avif 480w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-768w.avif 768w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1200w.avif 1200w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1600w.avif 1600w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-2400w.avif 2400w"
+            "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.avif 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.avif 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.avif 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.avif 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-480w.webp 480w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-768w.webp 768w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1200w.webp 1200w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-1600w.webp 1600w, /media/39ede79e-eaa7-4cc4-beb8-d0f03369683d-2400w.webp 2400w"
+            "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.webp 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.webp 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.webp 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.webp 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Name „Dashboard“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
-        "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoQAAoAA4BaJaQAAudc4/AAAP75LHCJFRDjild2gAAAAA=="
+        "alt": "Der Name „KPI Dashboard“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
+        "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAoAA4BaJaQAAudc4/AAAP75LGcpGqQ1xAAA"
       },
       "featured": false,
       "period": {
@@ -445,32 +447,16 @@
         "label": "Projekt beim Arbeitgeber"
       },
       "tags": [],
-      "metrics": [
-        {
-          "value": "263",
-          "label": "Test-Dateien",
-          "context": "233 für Units und Komponenten, 30 für den Browser, gezählt am 25. November 2026"
-        },
-        {
-          "value": "4",
-          "label": "Browser-Profile",
-          "context": "Playwright: Chromium, Firefox, WebKit und ein Handy-Profil (Pixel 5)"
-        },
-        {
-          "value": "9",
-          "label": "Tests zur Barrierefreiheit der Datentabellen",
-          "context": "axe nach WCAG 2.2 AA, nur Tastatur, Fokus, kleine Bildschirme, gezählt am 25. November 2026"
-        }
-      ],
+      "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-25T08:25:51.957Z"
+      "updatedAt": "2026-11-30T12:05:22.348Z"
     },
     {
       "slug": "persiber",
       "name": "PERSiBER",
       "descriptor": "Event-App mit signierten Tickets",
       "hook": "Die App hinter der Eventreihe, die ich mit organisiere: Das Team verwaltet Gäste, prüft den Einlass mit dem Handy und fragt einen KI-Copilot zum Abend.",
-      "problem": "<p>Eine Eventreihe braucht einen Ort für Gästelisten, QR-Tickets, den Einlass und die Zahlen danach. PERSiBER ist die App, mit der das Team all das macht.</p>",
+      "problem": "<p>Eine Eventreihe braucht einen Ort für Gästelisten, QR-Tickets, den Einlass und die Zahlen danach. PERSiBER ist die App, mit der das Team all das macht. Sie ist unter persiber.com live und braucht eine Anmeldung.</p>",
       "aiArchitecture": "<p><strong>Die App.</strong> Ein Next.js-16-Client mit TanStack Query und zustand, ein FastAPI-Server mit asynchronem SQLAlchemy und Alembic auf PostgreSQL und eine Android-App mit Capacitor. Das Team meldet sich mit Passkeys an.</p><p><strong>Signierte Tickets.</strong> Jeder QR-Code ist ein kurzes Token: die ID des Gastes, eine Nonce und eine 16-Byte-Signatur mit HMAC-SHA256. Ein veränderter oder erfundener Code scheitert am Einlass. Der Scanner unterscheidet einen gefälschten Code von einem alten, aber echten Ticket.</p><p><strong>Ein Copilot, der nach Daten fragt.</strong> Der Copilot ist eine LangGraph-Schleife mit 11 Werkzeugen, die nur lesen: für Gäste, Mitglieder, den Einlass, Events, das Team und Analysen. Darüber fragt das Modell genau nach den Daten, die es braucht. Ticket-Tokens, IDs und Links werden aus jedem Prompt entfernt. Ein Token-Budget hält den Kontext im Fenster des Modells. Namen von Gästen schickt die App mit Absicht, damit der Copilot zwei Gäste mit demselben Vornamen unterscheiden kann.</p><p><strong>Drei Modellketten.</strong> Über LiteLLM, zuerst kostenlose Tarife: Gemini Flash Lite führt im normalen Chat, weil sein kostenloses Kontingent am größten ist. Eine tiefe Frage kann ein stärkeres Modell anfordern. Strukturierte Auswertungen enden bei einem Modell, das ein JSON-Schema annimmt. Die Kette wechselt nach Rate Limits, Zeitüberschreitungen und Serverfehlern. Sie wechselt nie, wenn unser eigener Code die Anfrage falsch gebaut hat: Das ist ein Fehler, den wir beheben müssen, und kein Grund für einen weiteren Aufruf.</p><p><strong>Auswertungen mit Belegen.</strong> Die KI-Auswertungen entstehen aus einem Faktenpaket mit den Kennzahlen des Dashboards. Jede Kennzahl hat einen festen Schlüssel. Die Antwort muss die Schlüssel nennen, auf denen sie beruht. Das Ergebnis wird gegen ein Schema geprüft und gespeichert.</p>",
       "fullStackInfra": "<p>Docker Compose auf einem Server bei Hetzner hinter Caddy, mit Skripten für Backup und Wiederherstellung von PostgreSQL. Zugangsdaten bleiben auf dem Server: Der Browser spricht nur mit den eigenen KI-Endpunkten der App und erfährt nie, welcher Anbieter geantwortet hat. Ein Schalter stellt die ganze KI ab, bevor ein Anbieter aufgerufen wird.</p><p>GitHub Actions baut die Releases für Android und iOS und führt die Sicherheitsscans aus. Den Server prüfen mypy, ruff und pytest. Der Lint im Client blockiert auch Browser-APIs, die den unterstützten Browsern fehlen.</p>",
       "outcomes": [
@@ -503,7 +489,7 @@
         "GitHub Actions"
       ],
       "links": {
-        "live": "",
+        "live": "https://persiber.com/",
         "repo": "",
         "caseStudy": ""
       },
@@ -554,20 +540,20 @@
         }
       ],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-25T08:25:51.957Z"
+      "updatedAt": "2026-11-30T12:05:22.348Z"
     },
     {
       "slug": "customer-portal",
       "name": "Customer Portal",
       "descriptor": "Portal für Kunden und Mitarbeitende",
-      "hook": "Bei meinem Arbeitgeber entwickle ich ein Kundenportal, Frontend und Backend, mit barrierefreien Komponenten und Tests auf beiden Seiten.",
-      "problem": "<p>Kunden und Mitarbeitende brauchen einen Ort im Web, an dem sich jede Person anmeldet und sieht, was ihr Konto erlaubt. Das Portal hat einen Bereich für Kunden und einen für Mitarbeitende.</p>",
-      "aiArchitecture": "<p><strong>Client.</strong> Next.js 16 und React 19 in strengem TypeScript, als statische Dateien exportiert. Redux Toolkit Query lädt die Daten, behält eine Kopie und lädt sie nach einer Änderung neu. Die Oberfläche baut auf HeroUI und React Aria auf. Beide bringen die Bedienung mit Tastatur und Screenreader mit. Tiptap bearbeitet formatierten Text, und TanStack Table steuert Datentabellen.</p><p><strong>Server.</strong> Django und Django REST Framework mit PostgreSQL. Berechtigungsklassen legen fest, wer einen Endpunkt nutzen darf. Änderungen an mehreren Tabellen laufen in einer Transaktion. Listen laden verknüpfte Zeilen vorab statt einzeln.</p><p><strong>Anmeldung.</strong> Simple JWT erstellt die Tokens. Ist ein Token abgelaufen, erneuert es eine Anfrage, und die anderen warten so lange.</p>",
-      "fullStackInfra": "<p><strong>Auslieferung.</strong> Der Client besteht aus statischen Dateien. Nur die API führt Code auf dem Server aus. Das Datenbankschema ändert sich nur über Migrationen.</p><p><strong>Prüfungen.</strong> Im Client: strenges TypeScript, ESLint mit den Regeln von SonarJS, unicorn, Tailwind und Testing Library, dazu Prettier. Auf dem Server: ruff und mypy mit dem Django-Plugin.</p><p><strong>Tests.</strong> Jest und Testing Library testen Komponenten und Hooks, Playwright testet die App im Browser, und das Test-Framework von Django testet den Server.</p>",
+      "hook": "Ein Webportal für die Kunden und Mitarbeitenden eines Softwareunternehmens: Kunden finden alles rund um ihre Software an einem Ort, und die Mitarbeitenden betreuen sie dort.",
+      "problem": "<p>Die Kunden eines Softwareunternehmens brauchen einen Ort im Web für alles rund um die Produkte, die sie nutzen, und die Mitarbeitenden einen Ort, um sie zu betreuen. Jede Person meldet sich an und sieht, was ihr Konto erlaubt.</p>",
+      "aiArchitecture": "<p>Der Client ist mit Next.js und React in TypeScript gebaut, mit HeroUI und React Aria für barrierefreie Komponenten und Redux Toolkit Query zum Laden der Daten. Der Server ist Django mit Django REST Framework auf PostgreSQL.</p>",
+      "fullStackInfra": "<p>Der Client wird als statische Dateien exportiert, und die Datenbank ändert sich über Migrationen. Linter und Typprüfungen laufen auf beiden Seiten, und Tests decken Komponenten, Abläufe im Browser und den Server ab.</p>",
       "outcomes": [
-        "Der Client ist in strengem TypeScript geschrieben, ohne ein einziges any.",
-        "Läuft ein Anmelde-Token ab, erneuert es eine Anfrage. Die wartenden Anfragen werden danach gesendet.",
-        "Dialoge, Menüs und Formularfelder übernehmen das Verhalten für Tastatur und Screenreader von React Aria."
+        "Kunden finden Neuigkeiten, Software, Lizenzen, Handbücher und Versionshinweise an einem Ort.",
+        "Jede Person sieht nur, was ihr Konto erlaubt.",
+        "Dialoge, Menüs und Formulare lassen sich mit Tastatur und Screenreader bedienen."
       ],
       "stack": [
         "Next.js",
@@ -627,46 +613,35 @@
         "label": "Projekt beim Arbeitgeber"
       },
       "tags": [],
-      "metrics": [
-        {
-          "value": "625",
-          "label": "automatische Tests",
-          "context": "382 auf dem Server und 243 im Client, im Code gezählt am 25. November 2026"
-        },
-        {
-          "value": "0",
-          "label": "Verwendungen von any im Client",
-          "context": "Strenges TypeScript, gezählt am 25. November 2026"
-        },
-        {
-          "value": "166",
-          "label": "Datenbank-Migrationen",
-          "context": "Django, jede Änderung am Schema ein eigener Schritt, gezählt am 25. November 2026"
-        }
-      ],
+      "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-25T08:25:51.957Z"
+      "updatedAt": "2026-11-30T12:05:22.348Z"
     },
     {
       "slug": "bda-web",
-      "name": "BDA-Web",
-      "descriptor": "Geleistete Arbeit ansehen und auswerten",
-      "hook": "Bei meinem Arbeitgeber arbeite ich im Team am Frontend einer Web-App, die geleistete Arbeit zeigt und auswertet.",
-      "problem": "<p>Erfasste Arbeit muss man finden, lesen und auswerten können. Die App zeigt sie in Tabellen und wertet sie in Diagrammen aus.</p>",
-      "aiArchitecture": "<p><strong>App.</strong> Vue 3 mit Vue Router und Pinia für den Zustand. PrimeVue liefert Tabellen, Dialoge und Formularfelder, und Chart.js zeichnet die Diagramme.</p><p><strong>Logik.</strong> Laden, Auswählen, Bearbeiten, die Tabellenspalten und der Export haben je ein eigenes Composable, getrennt von den Komponenten. Ein Service spricht mit der API.</p><p><strong>Export.</strong> Der Browser erstellt Excel-Dateien mit ExcelJS und auch CSV-Dateien, ohne Server.</p>",
-      "fullStackInfra": "<p>Vite baut die App. Das Build-Skript startet zuerst die Tests und den Linter und stoppt, wenn etwas fehlschlägt. Die Tests laufen mit Vitest und Testing Library in happy-dom. ESLint und Prettier halten den Code einheitlich, und Tailwind CSS gestaltet die Oberfläche.</p>",
+      "name": "Operations Analytics",
+      "descriptor": "Betriebsdatenauswertung für Baubetriebshöfe",
+      "hook": "Eine Web-App für die Baubetriebshöfe von Städten: Man durchsucht und exportiert die Arbeit, die die Kolonnen vor Ort erfassen, sieht sie in Diagrammen und bekommt eine jährliche Kostenabrechnung pro Standort.",
+      "problem": "<p>Der Baubetriebshof einer Stadt pflegt Parks, Bäume, Spielplätze und Straßen. Seine Kolonnen erfassen ihre Arbeit vor Ort: was sie getan haben, wo, wie lange und mit welchen Maschinen und Fahrzeugen. Im Büro müssen diese Daten dann Fragen zu Stunden, Kosten und Standorten beantworten. Genau dafür ist diese Betriebsdatenauswertung da.</p>",
+      "aiArchitecture": "<p>Eine Vue-3-App mit Vue Router und Pinia. Die Oberfläche besteht aus shadcn-vue-Komponenten auf Reka UI und wird mit Tailwind CSS gestaltet. Tabellen laufen auf TanStack Table und TanStack Virtual, Diagramme auf TanStack Charts, und die Exporte nach Excel und CSV entstehen im Browser.</p>",
+      "fullStackInfra": "<p>Vite baut die App, und jeder Build führt vorher die Tests und den Linter aus. Vitest und Testing Library testen Komponenten und Logik, und ESLint und Prettier halten den Code einheitlich.</p>",
       "outcomes": [
-        "Kein Build mit einem fehlgeschlagenen Test oder einem Lint-Fehler: Das Build-Skript prüft beides zuerst.",
-        "Die Logik lässt sich ohne Browser testen, weil sie in Composables liegt.",
-        "Excel- und CSV-Exporte entstehen im Browser."
+        "Das Büro findet, vergleicht und exportiert die Arbeit der Kolonnen an einem Ort.",
+        "Die jährliche Kostenabrechnung pro Standort entsteht aus der erfassten Arbeit."
       ],
       "stack": [
         "Vue 3",
         "Vite",
         "Pinia",
-        "PrimeVue",
+        "Vue Router",
+        "shadcn-vue",
+        "Reka UI",
         "Tailwind CSS",
-        "Chart.js",
+        "TanStack Table",
+        "TanStack Virtual",
+        "TanStack Charts",
+        "VueUse",
+        "Lucide",
         "ExcelJS",
         "Vitest",
         "Testing Library",
@@ -678,45 +653,34 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/79b7e69f-f552-4da4-9d49-d8ee403e5554.png",
-        "srcset": "/media/79b7e69f-f552-4da4-9d49-d8ee403e5554-480w.webp 480w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-768w.webp 768w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1200w.webp 1200w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1600w.webp 1600w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-2400w.webp 2400w",
+        "src": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02.png",
+        "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.webp 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.webp 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.webp 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.webp 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/79b7e69f-f552-4da4-9d49-d8ee403e5554-480w.avif 480w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-768w.avif 768w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1200w.avif 1200w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1600w.avif 1600w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-2400w.avif 2400w"
+            "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.avif 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.avif 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.avif 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.avif 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/79b7e69f-f552-4da4-9d49-d8ee403e5554-480w.webp 480w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-768w.webp 768w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1200w.webp 1200w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-1600w.webp 1600w, /media/79b7e69f-f552-4da4-9d49-d8ee403e5554-2400w.webp 2400w"
+            "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.webp 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.webp 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.webp 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.webp 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Name „BDA-Web“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
-        "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACQAQCdASoQAAoAA4BaJaQAAudYugAA/vhvSWXN7zUTDujYGS6sXRfgAAA="
+        "alt": "Der Name „Operations Analytics“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
+        "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoAA4BaJaQAAudkGRwAAP75J/4Z16tOT2itgAA="
       },
       "featured": false,
       "period": null,
-      "role": "Frontend-Arbeit im Team",
+      "role": "Frontend-Entwicklung im Team",
       "category": {
         "key": "company",
         "label": "Projekt beim Arbeitgeber"
       },
       "tags": [],
-      "metrics": [
-        {
-          "value": "142",
-          "label": "Unit- und Komponententests",
-          "context": "In 11 Dateien, im Code gezählt am 25. November 2026"
-        },
-        {
-          "value": "2",
-          "label": "Prüfungen vor jedem Build",
-          "context": "Die Tests und der Linter; bei einem Fehler stoppt der Build"
-        }
-      ],
+      "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-25T08:25:51.957Z"
+      "updatedAt": "2026-11-30T12:05:22.348Z"
     }
   ],
   "experiences": [
@@ -726,14 +690,31 @@
       "org": {
         "name": "Datenbankgesellschaft mbH",
         "url": "https://datenbankgesellschaft.de/",
-        "logo": null
+        "logo": {
+          "src": "/media/56a47cdc-da0f-4e8e-bf3f-8f80d607605c.png",
+          "srcset": "/media/56a47cdc-da0f-4e8e-bf3f-8f80d607605c-480w.webp 480w",
+          "sources": [
+            {
+              "type": "image/avif",
+              "srcset": "/media/56a47cdc-da0f-4e8e-bf3f-8f80d607605c-480w.avif 480w"
+            },
+            {
+              "type": "image/webp",
+              "srcset": "/media/56a47cdc-da0f-4e8e-bf3f-8f80d607605c-480w.webp 480w"
+            }
+          ],
+          "width": 618,
+          "height": 609,
+          "alt": "Datenbankgesellschaft mbH",
+          "blur": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSMAAAAAFgCQAbNpGktkOtR0d9/9P7c4Lx6hvREQAQPd+0zMNx99HZAC0+sXQQkNOX+VoYCYlar3ISGrpL9IwuYuLhCrR7/+zHZyK2DQXairHuVO1SIUNRMtJi/SWrqMT9R8HWbZOK0wpWj7/cPJwGaV8zlWU5Zfvoyqk1JJL1JiP1kuMUhvOae2MjOxKWp2336pcZtAVqC6X1ryNUnAoEaU5ueU1DmNg3rcWeqJjnqudQmhlK4MW+z4fQJ19Q7Nwx/VzPStWUDggGAAAADABAJ0BKhAAEAADgFolpAADcAD+9NMAAA=="
+        }
       },
       "title": "Full-Stack-Softwareentwickler",
       "summary": "Full-Stack- und Frontend-Entwicklung für die Web-Apps des Unternehmens.",
       "highlights": [
-        "Customer Portal: Ich entwickle Frontend und Backend, mit Next.js, React und React Aria sowie Django REST Framework und PostgreSQL, mit Tests auf beiden Seiten.",
-        "Dashboard: Frontend-Arbeit im Team, mit Vue 3 und TypeScript, mit Unit- und End-to-End-Tests und Prüfungen zur Barrierefreiheit mit axe.",
-        "BDA-Web: Frontend-Arbeit im Team an einer Vue-3-App, die geleistete Arbeit zeigt und auswertet."
+        "Customer Portal: Full-Stack-Arbeit an einem Portal für Kunden und Mitarbeitende, mit Next.js, React, Django REST Framework und PostgreSQL.",
+        "KPI Dashboard: Frontend-Arbeit im Team an einem konfigurierbaren Dashboard für Grünflächendaten, mit Vue 3 und TypeScript.",
+        "Operations Analytics: Frontend-Arbeit im Team an einer Vue-3-App, die die Betriebsdaten von Baubetriebshöfen auswertet."
       ],
       "location": "Falkensee",
       "employmentType": "full-time",
@@ -755,6 +736,65 @@
         "Playwright",
         "Jest"
       ]
+    },
+    {
+      "id": "d0d1d65c-1b1c-4f02-8653-3e71c0552ff4",
+      "kind": "work",
+      "org": {
+        "name": "Code Academy Berlin Education GmbH",
+        "url": "",
+        "logo": {
+          "src": "/media/492e346a-ca8d-4b68-9e5a-f0370e88cdea.png",
+          "srcset": "/media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-480w.webp 480w, /media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-768w.webp 768w",
+          "sources": [
+            {
+              "type": "image/avif",
+              "srcset": "/media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-480w.avif 480w, /media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-768w.avif 768w"
+            },
+            {
+              "type": "image/webp",
+              "srcset": "/media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-480w.webp 480w, /media/492e346a-ca8d-4b68-9e5a-f0370e88cdea-768w.webp 768w"
+            }
+          ],
+          "width": 1000,
+          "height": 866,
+          "alt": "Code Academy Berlin Education GmbH",
+          "blur": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4WAoAAAAQAAAADwAADQAAQUxQSKwAAAANcBzZtmmti+/3vm2OlH8ef2zbtoKIiAkAly/8epwsNnWary/A7XwwQpHXZH52aIDr5RRNZRj0poK/T1syGWLd6x//4fPZL0/jtJn9k1H9uDyjjsf0+scZFIsh8Qjr7Z+Ai3aHSFmcpy9ARdWt3ntGasZzdgFMv5g2lndvLsV2BRgcO3t1k7pkqO0LHsP+LJyU4743mRDArj+Q+bxqNk8J789+sXIlI2o0WgkAVlA4IEgAAADwAQCdASoQAA4AA4BaJbACdAEN4EyKpQAA/p2MvBkBAFjygQR2EVHmwhCnt/xZggCq/9kzrTH7cSH5pmv80CXS6DwIBw0AAAA="
+        }
+      },
+      "title": "Full-Stack-Entwickler",
+      "summary": "",
+      "highlights": [],
+      "location": "Berlin",
+      "employmentType": "full-time",
+      "period": {
+        "start": "2023-03-01",
+        "end": "2023-08-31",
+        "precision": "month"
+      },
+      "credential": null,
+      "skills": []
+    },
+    {
+      "id": "2c405426-158c-4b12-9763-02896a8a4d8d",
+      "kind": "education",
+      "org": {
+        "name": "Software Engineering",
+        "url": "",
+        "logo": null
+      },
+      "title": "B.Sc. und M.Sc.",
+      "summary": "",
+      "highlights": [],
+      "location": "",
+      "employmentType": "full-time",
+      "period": {
+        "start": "2013-09-01",
+        "end": "2020-09-30",
+        "precision": "month"
+      },
+      "credential": null,
+      "skills": []
     }
   ],
   "posts": [
@@ -763,7 +803,7 @@
       "title": "Wie der Assistent auf dieser Website geschützt und getestet wird",
       "excerpt": "Sieben eng begrenzte Werkzeuge, kostenlose Modelle mit Ersatzkette, ein Filter für jede Antwort und 100 Eval-Fälle: was den Assistenten daran hindert, Fakten über mich zu erfinden, und wo seine Grenzen liegen.",
       "publishedAt": "2026-11-24T14:22:11.273Z",
-      "updatedAt": "2026-11-25T08:25:52.356Z",
+      "updatedAt": "2026-11-30T12:05:22.758Z",
       "tags": ["Evals", "Guardrails", "AI SDK"],
       "cover": null,
       "readingMinutes": 4,
@@ -786,18 +826,18 @@
     }
   ],
   "seo": {
-    "title": "Alireza Rastineh — Fullstack-KI-Softwareingenieur",
-    "description": "Fullstack-KI-Softwareingenieur in Berlin. Ich baue Webprodukte mit KI-Funktionen, die getestet, abgesichert und gemessen sind: Angular, Next.js, FastAPI, PostgreSQL.",
+    "title": "Alireza Rastineh — Full-Stack AI Engineer",
+    "description": "Full-Stack-KI-Entwickler in Berlin. Ich baue Webprodukte mit KI-Funktionen, die getestet, abgesichert und gemessen sind: Angular, Next.js, FastAPI, PostgreSQL.",
     "author": "Alireza Rastineh",
     "siteName": "Alireza Rastineh",
     "canonical": "https://alirezarastineh.me/",
-    "ogTitle": "Alireza Rastineh — Fullstack-KI-Softwareingenieur",
+    "ogTitle": "Alireza Rastineh — Full-Stack AI Engineer",
     "ogDescription": "Fallstudien zu Full-Stack-Produkten mit KI-Funktionen, getestet, abgesichert und gemessen, und ein Assistent, der aus den Inhalten dieser Website antwortet.",
     "ogImage": "https://alirezarastineh.me/og.png",
     "ogUrl": "https://alirezarastineh.me/",
     "ogLocale": "de_DE",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Alireza Rastineh — Fullstack-KI-Softwareingenieur",
+    "twitterTitle": "Alireza Rastineh — Full-Stack AI Engineer",
     "twitterDescription": "Fallstudien zu Full-Stack-Produkten mit KI-Funktionen, getestet, abgesichert und gemessen, und ein Assistent, der aus den Inhalten dieser Website antwortet.",
     "twitterImage": "https://alirezarastineh.me/og.png"
   }

@@ -18,7 +18,7 @@
     "title": "Wie der Assistent auf dieser Website geschützt und getestet wird",
     "excerpt": "Sieben eng begrenzte Werkzeuge, kostenlose Modelle mit Ersatzkette, ein Filter für jede Antwort und 100 Eval-Fälle: was den Assistenten daran hindert, Fakten über mich zu erfinden, und wo seine Grenzen liegen.",
     "publishedAt": "2026-11-24T14:22:11.273Z",
-    "updatedAt": "2026-11-25T08:25:52.356Z",
+    "updatedAt": "2026-11-30T12:05:22.758Z",
     "tags": ["Evals", "Guardrails", "AI SDK"],
     "cover": null,
     "readingMinutes": 4,
@@ -69,16 +69,11 @@
   "project:bda-web": {
     "kind": "project",
     "slug": "bda-web",
-    "body": "<h2 id=\"mein-teil\">Mein Teil</h2><p>Ich arbeite im Team am Frontend, in Vue-3-Komponenten und Composables.</p><h2 id=\"wie-ich-arbeite\">Wie ich arbeite</h2><p>Die Logik bleibt von den Komponenten getrennt. So hat sie eigene Tests, und jeder Build führt sie aus.</p>",
+    "body": "<h2 id=\"was-es-kann\">Was es kann</h2><p>Man lädt die Datensätze mit gespeicherten Filtern, durchsucht und sortiert sie in einer großen Tabelle, zeigt sie als Balken-, Linien- oder Kreisdiagramm und exportiert sie nach Excel oder CSV. Ein Kostenmodul macht aus den gepflegten Flächen und der erfassten Arbeit eine jährliche Kostenabrechnung pro Standort, aufgeteilt in Lohn und Material, und zeigt, was eine Preisänderung bedeuten würde.</p>",
     "toc": [
       {
-        "id": "mein-teil",
-        "text": "Mein Teil",
-        "level": 2
-      },
-      {
-        "id": "wie-ich-arbeite",
-        "text": "Wie ich arbeite",
+        "id": "was-es-kann",
+        "text": "Was es kann",
         "level": 2
       }
     ],
@@ -89,41 +84,52 @@
     },
     "glossary": [
       {
-        "term": "Composable",
-        "definition": "Eine Funktion in Vue, die Logik und Zustand enthält. So können mehrere Komponenten sie nutzen."
+        "term": "Baubetriebshof",
+        "definition": "Der eigene Pflegedienst einer Stadt: Kolonnen, Fahrzeuge und Maschinen, die sich um Parks, Bäume, Spielplätze und Straßen kümmern."
       },
       {
-        "term": "Pinia",
-        "definition": "Die Vue-Bibliothek für Zustand, den viele Komponenten nutzen."
+        "term": "Betriebsdaten",
+        "definition": "Was Kolonnen vor Ort über ihre Arbeit erfassen, zum Beispiel Tätigkeiten, Stunden, Orte, Maschinen und Fahrzeuge."
       },
       {
-        "term": "PrimeVue",
-        "definition": "Eine Bibliothek mit fertigen Teilen für Vue-Oberflächen, zum Beispiel Tabellen, Dialoge und Formularfelder."
+        "term": "shadcn-vue",
+        "definition": "Fertige Vue-Komponenten, die als Quellcode ins Projekt kopiert werden. So gehören sie dem Team, und es kann sie ändern."
       },
       {
-        "term": "Komponententest",
-        "definition": "Ein Test, der einen Teil der Oberfläche anzeigt und ihn so benutzt, wie ein Mensch es tut."
+        "term": "Reka UI",
+        "definition": "Vue-Bausteine für barrierefreie Komponenten wie Dialoge, Menüs und Auswahlfelder, mit eingebautem Verhalten für Tastatur und Screenreader."
+      },
+      {
+        "term": "TanStack Table",
+        "definition": "Eine Bibliothek für die Logik von Tabellen, etwa Sortieren, Suchen und Blättern. Das Aussehen bleibt der App überlassen."
+      },
+      {
+        "term": "TanStack Virtual",
+        "definition": "Eine Bibliothek, die nur die sichtbaren Zeilen zeichnet. So bleiben lange Tabellen schnell."
+      },
+      {
+        "term": "Testing Library",
+        "definition": "Eine Bibliothek für Tests, die die Oberfläche so benutzen wie ein Mensch, über Rollen und Beschriftungen."
+      },
+      {
+        "term": "Linter",
+        "definition": "Ein Werkzeug, das Code auf Fehler und Stilprobleme prüft."
       }
     ],
     "alternates": {
       "en": "/en/work/bda-web",
       "de": "/de/work/bda-web"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:customer-portal": {
     "kind": "project",
     "slug": "customer-portal",
-    "body": "<h2 id=\"mein-teil\">Mein Teil</h2><p>Ich entwickle das Portal auf beiden Seiten: die Seiten und Komponenten im Client und die API, das Datenmodell und die Berechtigungen auf dem Server.</p><h2 id=\"wie-ich-arbeite\">Wie ich arbeite</h2><p>Ich schreibe strenges TypeScript, lasse Linter und Typprüfungen auf beiden Seiten laufen und teste Komponenten, Abläufe im Browser und den Server.</p>",
+    "body": "<h2 id=\"was-es-kann\">Was es kann</h2><p>Kunden melden sich an, lesen Neuigkeiten, sehen die Software und Lizenzen ihrer Organisation, öffnen Handbücher und Versionshinweise und tauschen Nachrichten und Dateien mit dem Unternehmen aus. Ein Admin auf Kundenseite verwaltet die Konten und Zugänge der eigenen Kolleginnen und Kollegen. Die Mitarbeitenden veröffentlichen Neuigkeiten, Handbücher und Versionshinweise, beantworten die Nachrichten und sehen Statistiken dazu, wie das Portal genutzt wird.</p>",
     "toc": [
       {
-        "id": "mein-teil",
-        "text": "Mein Teil",
-        "level": 2
-      },
-      {
-        "id": "wie-ich-arbeite",
-        "text": "Wie ich arbeite",
+        "id": "was-es-kann",
+        "text": "Was es kann",
         "level": 2
       }
     ],
@@ -142,12 +148,8 @@
         "definition": "Die Seiten werden einmal als Dateien gebaut. So kann ein einfacher Webserver sie ausliefern."
       },
       {
-        "term": "RTK Query",
+        "term": "Redux Toolkit Query",
         "definition": "Der Teil von Redux Toolkit, der Daten von einer API lädt und eine Kopie im Browser behält."
-      },
-      {
-        "term": "JWT",
-        "definition": "Ein signiertes Token, das zeigt, wer angemeldet ist. Es läuft nach einer Weile ab und wird dann erneuert."
       },
       {
         "term": "React Aria",
@@ -156,27 +158,26 @@
       {
         "term": "Migration",
         "definition": "Eine kleine Datei, die das Datenbankschema um einen Schritt ändert. So ist jede Kopie der Datenbank am Ende gleich."
+      },
+      {
+        "term": "Linter",
+        "definition": "Ein Werkzeug, das Code auf Fehler und Stilprobleme prüft."
       }
     ],
     "alternates": {
       "en": "/en/work/customer-portal",
       "de": "/de/work/customer-portal"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:dashboard": {
     "kind": "project",
     "slug": "dashboard",
-    "body": "<h2 id=\"mein-teil\">Mein Teil</h2><p>Ich arbeite im Team am Frontend. Mein Teil sind die Tabellen und Diagramme, das Raster und sein Laden, das Speichern und Importieren der Einstellungen, gemeinsame Oberflächenkomponenten und ihre Tests.</p><h2 id=\"wie-ich-arbeite\">Wie ich arbeite</h2><p>Die Logik liegt in Composables und Services. So lässt sie sich ohne Browser testen. Ändert sich das Verhalten, kommt ein Test dazu. Die Tests für Tastatur und axe an den Datentabellen habe ich geschrieben.</p>",
+    "body": "<h2 id=\"was-es-kann\">Was es kann</h2><p>Nutzer fügen Widgets aus einem Katalog hinzu: Kennzahlen, Balken-, Linien- und Kreisdiagramme, Tabellen, eine Karte, Ampeln, die zeigen, was fällig ist, und Wetter-Widgets für Regen, Wind und Boden. Für jedes Widget wählen sie Daten und Filter und ordnen die Widgets per Drag-and-drop in Tabs auf einem Raster an. Tabellen und Diagramme lassen sich exportieren, zum Beispiel als Excel, PDF oder Bild, und ein ganzes Dashboard lässt sich als Datei exportieren und wieder importieren.</p>",
     "toc": [
       {
-        "id": "mein-teil",
-        "text": "Mein Teil",
-        "level": 2
-      },
-      {
-        "id": "wie-ich-arbeite",
-        "text": "Wie ich arbeite",
+        "id": "was-es-kann",
+        "text": "Was es kann",
         "level": 2
       }
     ],
@@ -187,35 +188,43 @@
     },
     "glossary": [
       {
-        "term": "Composable",
-        "definition": "Eine Funktion in Vue, die Logik und Zustand enthält. So können mehrere Komponenten sie nutzen."
+        "term": "KPI",
+        "definition": "Key Performance Indicator: eine Kennzahl, die auf einen Blick zeigt, wie etwas läuft, zum Beispiel die offenen Aufgaben dieser Woche."
       },
       {
-        "term": "Pinia",
-        "definition": "Die Vue-Bibliothek für Zustand, den viele Komponenten nutzen."
+        "term": "Widget",
+        "definition": "Ein kleiner, eigenständiger Bereich auf einem Dashboard, zum Beispiel ein Diagramm, eine Tabelle oder eine Karte."
       },
       {
         "term": "GridStack",
         "definition": "Eine Bibliothek für Raster, deren Teile man verschieben und in der Größe ändern kann."
       },
       {
-        "term": "Zeilen-Virtualisierung",
-        "definition": "Nur die sichtbaren Zeilen werden gezeichnet. So bleibt eine lange Tabelle für den Browser klein."
+        "term": "TanStack Table",
+        "definition": "Eine Bibliothek für die Logik von Tabellen, etwa Sortieren und Filtern. Das Aussehen bleibt der App überlassen."
+      },
+      {
+        "term": "OpenLayers",
+        "definition": "Eine Bibliothek für interaktive Karten im Browser."
+      },
+      {
+        "term": "Pinia",
+        "definition": "Die Vue-Bibliothek für Zustand, den viele Komponenten nutzen."
       },
       {
         "term": "axe",
         "definition": "Ein Werkzeug, das Probleme mit der Barrierefreiheit auf einer Seite automatisch findet."
       },
       {
-        "term": "WCAG 2.2 AA",
-        "definition": "Die mittlere Stufe der internationalen Richtlinien für barrierefreie Websites."
+        "term": "CI",
+        "definition": "Continuous Integration: Jede Änderung wird automatisch gebaut und getestet."
       }
     ],
     "alternates": {
       "en": "/en/work/dashboard",
       "de": "/de/work/dashboard"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:persiber": {
     "kind": "project",
@@ -344,7 +353,7 @@
       "en": "/en/work/persiber",
       "de": "/de/work/persiber"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:portfolio": {
     "kind": "project",
@@ -359,23 +368,23 @@
     ],
     "gallery": [
       {
-        "src": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755.png",
-        "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.webp 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.webp 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.webp 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.webp 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.webp 2400w",
+        "src": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157.png",
+        "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.avif 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.avif 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.avif 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.avif 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.avif 2400w"
+            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.avif 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.avif 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.avif 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.avif 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.webp 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.webp 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.webp 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.webp 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.webp 2400w"
+            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Bereich „Ausgewählte Projekte“ der Startseite: das Portfolio mit Titelbild, zwei gemessenen Zahlen und ihrer Messung, dem Stack und dem Link zur Fallstudie; darunter der Anfang von Dashboard und PERSiBER.",
-        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAoAA4BaJaQAA3AA/vTN8AIOQgIgAAA=",
-        "caption": "Die öffentliche Startseite: jedes Projekt mit seinen Zahlen, ihrer Messung und dem Stack. Echte Inhalte; das Titelbild darin zeigt Beispieldaten."
+        "alt": "Der Bereich „Ausgewählte Projekte“ der Startseite: das Portfolio mit Beschreibung, einem Satz und dem Link zur Fallstudie; darunter KPI Dashboard und PERSiBER nebeneinander und der Anfang von Customer Portal und Operations Analytics.",
+        "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vSVd8Z3B5CJYBTgAA==",
+        "caption": "Die öffentliche Startseite: jedes Projekt als kurze Vorschau, mit Beschreibung und einem Satz dazu. Echte Inhalte."
       },
       {
         "src": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5.png",
@@ -477,6 +486,6 @@
       "en": "/en/work/portfolio",
       "de": "/de/work/portfolio"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   }
 }

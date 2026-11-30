@@ -18,7 +18,7 @@
     "title": "How the assistant on this site is guarded and tested",
     "excerpt": "Seven narrow tools, free models with a fallback chain, a guard on every answer and 100 eval cases: what keeps the assistant on this site from inventing facts about me, and where its limits are.",
     "publishedAt": "2026-11-24T14:22:11.273Z",
-    "updatedAt": "2026-11-25T08:25:52.356Z",
+    "updatedAt": "2026-11-30T12:05:22.758Z",
     "tags": ["Evals", "Guardrails", "AI SDK"],
     "cover": null,
     "readingMinutes": 4,
@@ -69,16 +69,11 @@
   "project:bda-web": {
     "kind": "project",
     "slug": "bda-web",
-    "body": "<h2 id=\"my-part\">My part</h2><p>I work on the frontend in the team, in Vue 3 components and composables.</p><h2 id=\"how-i-work\">How I work</h2><p>Logic stays apart from the components, so it can have its own tests, and every build runs them.</p>",
+    "body": "<h2 id=\"what-it-does\">What it does</h2><p>People load the records with saved filters, search and sort them in a large table, show them as bar, line or pie charts and export them to Excel or CSV. A cost module turns the maintained areas and the recorded work into a yearly cost statement per site, split into labour and material, and shows what a change in prices would mean.</p>",
     "toc": [
       {
-        "id": "my-part",
-        "text": "My part",
-        "level": 2
-      },
-      {
-        "id": "how-i-work",
-        "text": "How I work",
+        "id": "what-it-does",
+        "text": "What it does",
         "level": 2
       }
     ],
@@ -89,41 +84,52 @@
     },
     "glossary": [
       {
-        "term": "Composable",
-        "definition": "A function in Vue that holds logic and state, so several components can share it."
+        "term": "Works depot",
+        "definition": "A city’s own maintenance service: the crews, vehicles and machines that look after parks, trees, playgrounds and streets."
       },
       {
-        "term": "Pinia",
-        "definition": "Vue’s library for state that many components use."
+        "term": "Operating data",
+        "definition": "What crews record about their work on site, such as tasks, hours, places, machines and vehicles."
       },
       {
-        "term": "PrimeVue",
-        "definition": "A library of ready interface parts for Vue, such as tables, dialogs and form fields."
+        "term": "shadcn-vue",
+        "definition": "Ready-made Vue components that are copied into the project as source code, so the team owns them and can change them."
       },
       {
-        "term": "Component test",
-        "definition": "A test that renders one part of the interface and uses it the way a person would."
+        "term": "Reka UI",
+        "definition": "Vue building blocks for accessible components such as dialogs, menus and selects, with keyboard and screen reader behaviour built in."
+      },
+      {
+        "term": "TanStack Table",
+        "definition": "A library for the logic of tables, such as sorting, searching and paging, that leaves the look to the app."
+      },
+      {
+        "term": "TanStack Virtual",
+        "definition": "A library that draws only the rows in view, so long tables stay fast."
+      },
+      {
+        "term": "Testing Library",
+        "definition": "A library for tests that use the interface the way a person does, by roles and labels."
+      },
+      {
+        "term": "Linter",
+        "definition": "A tool that checks code for errors and style problems."
       }
     ],
     "alternates": {
       "en": "/en/work/bda-web",
       "de": "/de/work/bda-web"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:customer-portal": {
     "kind": "project",
     "slug": "customer-portal",
-    "body": "<h2 id=\"my-part\">My part</h2><p>I build the portal on both sides: the pages and components in the client, and the API, the data model and the permissions on the server.</p><h2 id=\"how-i-work\">How I work</h2><p>I write strict TypeScript, let linters and type checks run on both sides, and test components, flows in the browser and the server.</p>",
+    "body": "<h2 id=\"what-it-does\">What it does</h2><p>Customers sign in to read news, see their organisation’s software and licences, open handbooks and release notes, and exchange messages and files with the company. An admin on the customer’s side manages the accounts and access of their colleagues. Staff publish news, handbooks and release notes, answer the messages and see statistics on how the portal is used.</p>",
     "toc": [
       {
-        "id": "my-part",
-        "text": "My part",
-        "level": 2
-      },
-      {
-        "id": "how-i-work",
-        "text": "How I work",
+        "id": "what-it-does",
+        "text": "What it does",
         "level": 2
       }
     ],
@@ -142,12 +148,8 @@
         "definition": "The pages are built once as files, so a simple web server can deliver them."
       },
       {
-        "term": "RTK Query",
+        "term": "Redux Toolkit Query",
         "definition": "The part of Redux Toolkit that loads data from an API and keeps a copy of it in the browser."
-      },
-      {
-        "term": "JWT",
-        "definition": "A signed token that shows who is signed in. It expires after a while and is then renewed."
       },
       {
         "term": "React Aria",
@@ -156,27 +158,26 @@
       {
         "term": "Migration",
         "definition": "A small file that changes the database schema by one step, so every copy of the database ends up the same."
+      },
+      {
+        "term": "Linter",
+        "definition": "A tool that checks code for errors and style problems."
       }
     ],
     "alternates": {
       "en": "/en/work/customer-portal",
       "de": "/de/work/customer-portal"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:dashboard": {
     "kind": "project",
     "slug": "dashboard",
-    "body": "<h2 id=\"my-part\">My part</h2><p>I work on the frontend in a team. My part is the tables and charts, the grid and its loading, saving and importing settings, shared interface components, and their tests.</p><h2 id=\"how-i-work\">How I work</h2><p>Logic goes into composables and services, so it can be tested without a browser. A change in behaviour comes with a test. I wrote the keyboard and axe tests for the data tables.</p>",
+    "body": "<h2 id=\"what-it-does\">What it does</h2><p>Users add widgets from a catalogue: key figures, bar, line and pie charts, tables, a map, traffic lights that show what is due, and weather widgets for rain, wind and soil. For each widget they choose the data and filters, then arrange the widgets in tabs on a grid by drag and drop. Tables and charts can be exported, for example as Excel, PDF or image, and a whole dashboard can be exported to a file and imported again.</p>",
     "toc": [
       {
-        "id": "my-part",
-        "text": "My part",
-        "level": 2
-      },
-      {
-        "id": "how-i-work",
-        "text": "How I work",
+        "id": "what-it-does",
+        "text": "What it does",
         "level": 2
       }
     ],
@@ -187,35 +188,43 @@
     },
     "glossary": [
       {
-        "term": "Composable",
-        "definition": "A function in Vue that holds logic and state, so several components can share it."
+        "term": "KPI",
+        "definition": "Key performance indicator: a number that shows at a glance how something is going, such as the open tasks this week."
       },
       {
-        "term": "Pinia",
-        "definition": "Vue’s library for state that many components use."
+        "term": "Widget",
+        "definition": "A small, self-contained panel on a dashboard, such as a chart, a table or a map."
       },
       {
         "term": "GridStack",
         "definition": "A library for grids whose parts can be moved and resized."
       },
       {
-        "term": "Row virtualisation",
-        "definition": "Only the rows in view are drawn, so a long table stays small for the browser."
+        "term": "TanStack Table",
+        "definition": "A library for the logic of tables, such as sorting and filtering, that leaves the look to the app."
+      },
+      {
+        "term": "OpenLayers",
+        "definition": "A library for interactive maps in the browser."
+      },
+      {
+        "term": "Pinia",
+        "definition": "Vue’s library for state that many components use."
       },
       {
         "term": "axe",
         "definition": "A tool that finds accessibility problems on a page automatically."
       },
       {
-        "term": "WCAG 2.2 AA",
-        "definition": "The middle level of the international guidelines for accessible websites."
+        "term": "CI",
+        "definition": "Continuous integration: every change is built and tested automatically."
       }
     ],
     "alternates": {
       "en": "/en/work/dashboard",
       "de": "/de/work/dashboard"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:persiber": {
     "kind": "project",
@@ -344,7 +353,7 @@
       "en": "/en/work/persiber",
       "de": "/de/work/persiber"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   },
   "project:portfolio": {
     "kind": "project",
@@ -359,23 +368,23 @@
     ],
     "gallery": [
       {
-        "src": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755.png",
-        "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.webp 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.webp 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.webp 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.webp 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.webp 2400w",
+        "src": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157.png",
+        "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.avif 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.avif 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.avif 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.avif 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.avif 2400w"
+            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.avif 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.avif 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.avif 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.avif 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/6a215aea-5f5d-43b3-becc-6b40fecb5755-480w.webp 480w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-768w.webp 768w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1200w.webp 1200w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-1600w.webp 1600w, /media/6a215aea-5f5d-43b3-becc-6b40fecb5755-2400w.webp 2400w"
+            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "The home page’s Selected work: the Portfolio with its cover, two measured numbers and how they were measured, its stack and the link to its case study; below, the start of Dashboard and PERSiBER.",
-        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAoAA4BaJaQAA3AA/vTN8AIOQgIgAAA=",
-        "caption": "The public home page: each project with its numbers, how they were measured, and its stack. Real content; the cover inside it shows sample data."
+        "alt": "The home page’s Selected work: the Portfolio with what it is, one sentence and the link to its case study; below, KPI Dashboard and PERSiBER side by side, and the start of Customer Portal and Operations Analytics.",
+        "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vSVd8Z3B5CJYBTgAA==",
+        "caption": "The public home page: each project as a short review, with what it is and one sentence about it. Real content."
       },
       {
         "src": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5.png",
@@ -477,6 +486,6 @@
       "en": "/en/work/portfolio",
       "de": "/de/work/portfolio"
     },
-    "updatedAt": "2026-11-25T08:25:51.957Z"
+    "updatedAt": "2026-11-30T12:05:22.348Z"
   }
 }
