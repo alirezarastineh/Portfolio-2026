@@ -8928,7 +8928,7 @@ test.describe("the shell", () => {
     );
     const publish = bar.getByRole("button", { name: "Publish: 3 changes unpublished" });
     await expect(publish).toHaveText(/^\s*Publish\s+3\s*$/);
-    await expect(publish).toHaveCSS("background-color", "rgb(174, 124, 40)");
+    await expect(publish).toHaveCSS("background-color", "rgb(209, 168, 87)");
 
     // Preview opens the draft in a new tab, in either language: window.open, caught here.
     await page.evaluate(() => {
