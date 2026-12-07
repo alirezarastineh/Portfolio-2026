@@ -53,7 +53,7 @@
 /*
  * The line (plan 4): a 1px trace down the home page in the gutter beside the sections, and a node
  * at each section heading, drawn from the spine. Server-rendered spans, aria-hidden. At rest it is
- * a quiet rule with orange nodes; with scroll timelines it fills orange as the reader goes (below).
+ * a quiet rule with brass nodes; with scroll timelines it fills brass as the reader goes (below).
  * Borders, not backgrounds, so forced colours keep it. Gone in print (styles.css).
  */
 .page-line {
@@ -147,7 +147,7 @@
 }
 /* eslint-enable css/use-baseline */
 
-/* The header's current link: an orange bar under it that grows from the left.
+/* The header's current link: a brass bar under it that grows from the left.
    One rule rather than a dozen utilities on each of six links, which every
    page's HTML would repeat. */
 .nav-link::after {
@@ -200,7 +200,7 @@ article:has(.card-link:is(:focus-visible, :active)) .title-draw {
   background-size: 100% 2px;
 }
 
-/* A contact field's focus: a 2px orange line over its own, drawn from the
+/* A contact field's focus: a 2px brass line over its own, drawn from the
    left (at once under reduced motion). On a wrapper: a field has no ::after. */
 .field-line {
   position: relative;

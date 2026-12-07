@@ -83,7 +83,7 @@ const NONE_TAGGED = {
       white-space: nowrap;
       touch-action: manipulation;
     }
-    /* The tag shown: filled in the text colour, since orange means act or live. */
+    /* The tag shown: filled in the text colour, since brass means act or live. */
     .tag[aria-current="page"] {
       border-color: var(--foreground);
       background: var(--foreground);

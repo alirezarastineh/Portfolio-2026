@@ -30,50 +30,50 @@
 
     --radius: 0.25rem;
 
-    --background: #000000;
-    --foreground: #ededee;
-    --card: #0e0e10;
-    --card-foreground: #ededee;
-    --surface-2: #18181b;
-    --popover: #0e0e10;
-    --popover-foreground: #ededee;
-    --primary: #ededee;
-    --primary-foreground: #000000;
-    --secondary: #18181b;
-    --secondary-foreground: #ededee;
-    --muted: #18181b;
-    --muted-foreground: #b4b4b9;
-    --faint-foreground: #8b8b91;
-    --accent: #18181b;
-    --accent-foreground: #ededee;
-    --destructive: #ff6b6b;
-    --border: rgb(255 255 255 / 12%);
-    --border-strong: rgb(255 255 255 / 22%);
-    --input: rgb(255 255 255 / 16%);
-    --input-line: rgb(255 255 255 / 42%);
+    --background: #080f19;
+    --foreground: #ece8dc;
+    --card: #0e1621;
+    --card-foreground: #ece8dc;
+    --surface-2: #18212e;
+    --popover: #0e1621;
+    --popover-foreground: #ece8dc;
+    --primary: #ece8dc;
+    --primary-foreground: #080f19;
+    --secondary: #18212e;
+    --secondary-foreground: #ece8dc;
+    --muted: #18212e;
+    --muted-foreground: #acb7c2;
+    --faint-foreground: #87919c;
+    --accent: #18212e;
+    --accent-foreground: #ece8dc;
+    --destructive: #e9706c;
+    --border: rgb(236 232 220 / 12%);
+    --border-strong: rgb(236 232 220 / 22%);
+    --input: rgb(236 232 220 / 16%);
+    --input-line: rgb(236 232 220 / 42%);
     --ring: var(--accent-orange);
     --scrim: rgb(0 0 0 / 65%);
 
     /* The unsaved trace and the Publish fill; never text. */
-    --signal: #ff4f00;
-    --signal-foreground: #000000;
-    --accent-orange: #ff8a52;
+    --signal: #d1a857;
+    --signal-foreground: #080f19;
+    --accent-orange: #d2ad60;
     --accent-orange-soft: color-mix(in oklab, var(--accent-orange) 14%, transparent);
-    --available: #5fd48a;
-    --data-2: #8cb4d2;
+    --available: #63c180;
+    --data-2: #86b4cc;
 
     /* Only what floats has a shadow. */
     --shadow-e1: 0 0 #0000;
     --shadow-e2: 0 0 #0000;
     --shadow-e3: 0 24px 60px rgb(0 0 0 / 35%);
 
-    --sidebar: #0e0e10;
-    --sidebar-foreground: #ededee;
-    --sidebar-primary: #ededee;
-    --sidebar-primary-foreground: #000000;
-    --sidebar-accent: #18181b;
-    --sidebar-accent-foreground: #ededee;
-    --sidebar-border: rgb(255 255 255 / 12%);
+    --sidebar: #0e1621;
+    --sidebar-foreground: #ece8dc;
+    --sidebar-primary: #ece8dc;
+    --sidebar-primary-foreground: #080f19;
+    --sidebar-accent: #18212e;
+    --sidebar-accent-foreground: #ece8dc;
+    --sidebar-border: rgb(236 232 220 / 12%);
     --sidebar-ring: var(--accent-orange);
 
     /* State only, at most 200ms: no spring, nothing that is not an answer. */
@@ -85,40 +85,42 @@
   :root:root[data-theme="light"]:has(app-admin-layout):not(:has(app-admin-preview-frame)) {
     color-scheme: light;
 
-    --background: #ffffff;
-    --foreground: #0a0a0b;
-    --card: #ffffff;
-    --card-foreground: #0a0a0b;
-    --surface-2: #f3f3f4;
-    --popover: #ffffff;
-    --popover-foreground: #0a0a0b;
-    --primary: #0a0a0b;
-    --primary-foreground: #ffffff;
-    --secondary: #f3f3f4;
-    --secondary-foreground: #0a0a0b;
-    --muted: #f3f3f4;
-    --muted-foreground: #4a4a50;
-    --faint-foreground: #6a6a70;
-    --accent: #f3f3f4;
-    --accent-foreground: #0a0a0b;
-    --destructive: #be2132;
-    --border: rgb(0 0 0 / 11%);
-    --border-strong: rgb(0 0 0 / 20%);
-    --input: rgb(0 0 0 / 16%);
-    --input-line: rgb(0 0 0 / 50%);
+    --background: #f9f6ef;
+    --foreground: #0f1826;
+    --card: #fdfcf8;
+    --card-foreground: #0f1826;
+    --surface-2: #efebe1;
+    --popover: #fdfcf8;
+    --popover-foreground: #0f1826;
+    --primary: #0f1826;
+    --primary-foreground: #f9f6ef;
+    --secondary: #efebe1;
+    --secondary-foreground: #0f1826;
+    --muted: #efebe1;
+    --muted-foreground: #3f4753;
+    --faint-foreground: #5c646f;
+    --accent: #efebe1;
+    --accent-foreground: #0f1826;
+    --destructive: #b32e32;
+    --border: rgb(15 24 38 / 11%);
+    --border-strong: rgb(15 24 38 / 20%);
+    --input: rgb(15 24 38 / 16%);
+    --input-line: rgb(15 24 38 / 50%);
     --scrim: rgb(0 0 0 / 35%);
 
-    --accent-orange: #b83a0a;
-    --available: #137738;
-    --data-2: #2f5f80;
+    /* A deeper brass, to hold 3:1 on the ivory. */
+    --signal: #ae7c28;
+    --accent-orange: #855304;
+    --available: #0f6f39;
+    --data-2: #295e81;
 
-    --sidebar: #ffffff;
-    --sidebar-foreground: #0a0a0b;
-    --sidebar-primary: #0a0a0b;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f3f3f4;
-    --sidebar-accent-foreground: #0a0a0b;
-    --sidebar-border: rgb(0 0 0 / 11%);
+    --sidebar: #fdfcf8;
+    --sidebar-foreground: #0f1826;
+    --sidebar-primary: #0f1826;
+    --sidebar-primary-foreground: #f9f6ef;
+    --sidebar-accent: #efebe1;
+    --sidebar-accent-foreground: #0f1826;
+    --sidebar-border: rgb(15 24 38 / 11%);
   }
 
   :root:root:has(app-admin-layout):not(:has(app-admin-preview-frame)),

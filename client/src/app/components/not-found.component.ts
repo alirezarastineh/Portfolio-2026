@@ -46,7 +46,7 @@ function knownPages(locale: Locale, content: AppContent): PageSuggestion[] {
 }
 
 /**
- * The 404 body: what happened, closing on the headline's orange stop, the pages it most likely
+ * The 404 body: what happened, closing on the headline's brass stop, the pages it most likely
  * meant (by edit distance over this language's case studies, posts and legal pages), and a way
  * home or to the assistant. With a locale it renders in that language (inside the site chrome), in
  * the CMS's words; without one — an address outside `/en` and `/de` — it offers both, the first

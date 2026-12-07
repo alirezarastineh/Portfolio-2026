@@ -579,7 +579,7 @@ function readRecent(): RecentEntry[] {
               </hlm-dropdown-menu>
             </ng-template>
 
-            <!-- The one orange fill, while changes wait; quiet otherwise. -->
+            <!-- The one brass fill, while changes wait; quiet otherwise. -->
             <button
               hlmBtn
               type="button"

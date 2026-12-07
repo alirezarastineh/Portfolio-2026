@@ -87,7 +87,7 @@ test.describe("home", () => {
     expect(wider).toBe(0);
   });
 
-  test("the headline ends in the wordmark's orange full stop, unread, and its text stays whole", async ({
+  test("the headline ends in the wordmark's brass full stop, unread, and its text stays whole", async ({
     page,
     request,
   }) => {
@@ -101,7 +101,7 @@ test.describe("home", () => {
     const stop = page.locator("h1 .hero-dot");
     await expect(stop).toHaveText(".");
     await expect(stop).toHaveAttribute("aria-hidden", "true");
-    await expect(stop).toHaveCSS("color", "rgb(255, 79, 0)");
+    await expect(stop).toHaveCSS("color", "rgb(174, 124, 40)");
   });
 
   test("from lg the line starts at that stop: down to the headline's foot, back to the gutter, on to the page's line", async ({
@@ -349,11 +349,11 @@ test.describe("theme", () => {
     await page.goto("/en");
     const color = page.locator('meta[name="theme-color"]');
     await expect(color).toHaveCount(1);
-    await expect(color).toHaveAttribute("content", "#ffffff");
+    await expect(color).toHaveAttribute("content", "#f9f6ef");
 
     await interactive(page);
     await page.getByRole("button", { name: "Switch to the dark theme" }).click();
-    await expect(color).toHaveAttribute("content", "#000000");
+    await expect(color).toHaveAttribute("content", "#080f19");
 
     // No page's tags name a colour, so moving to another page keeps it.
     await page
@@ -362,7 +362,7 @@ test.describe("theme", () => {
       .click();
     await expect(page).toHaveURL(/\/en\/work\/project-one$/);
     await expect(page.locator("main h1")).toBeVisible();
-    await expect(color).toHaveAttribute("content", "#000000");
+    await expect(color).toHaveAttribute("content", "#080f19");
   });
 });
 
@@ -380,7 +380,7 @@ test.describe("motion", () => {
       page.locator(".page-line").evaluate((el) => getComputedStyle(el, "::after").scale);
     const node = (id: string) =>
       page.locator(`#${id} .page-line-node`).evaluate((el) => getComputedStyle(el).borderTopColor);
-    const signal = "rgb(255, 79, 0)";
+    const signal = "rgb(174, 124, 40)";
 
     expect(await fill()).toBe("1 0");
     expect(await node("projects")).not.toBe(signal);
@@ -673,7 +673,7 @@ test.describe("contact form", () => {
     await page.getByRole("button", { name: "Send message" }).click();
     const sent = page.locator("#contact .page-line-end");
     await expect(sent).toHaveText("Message sent.");
-    await expect(sent.locator("[aria-hidden=true]")).toHaveCSS("color", "rgb(255, 79, 0)");
+    await expect(sent.locator("[aria-hidden=true]")).toHaveCSS("color", "rgb(174, 124, 40)");
     await expect(page.locator(".page-line-run")).toHaveCount(0);
     // In one read: the page is still scrolling to the message, which moves both boxes.
     const offset = await page.evaluate(() => {

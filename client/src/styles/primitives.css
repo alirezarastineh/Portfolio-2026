@@ -37,7 +37,7 @@
   @apply rounded-xl border border-border bg-card shadow-e1;
 }
 
-/* A text link in running copy: a quiet underline, thicker and orange on hover. */
+/* A text link in running copy: a quiet underline, thicker and brass on hover. */
 @utility link-underline {
   color: var(--foreground);
   text-decoration-line: underline;

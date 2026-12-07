@@ -55,7 +55,7 @@
   color: var(--color-foreground);
 }
 
-/* Foreground text with a quiet underline, orange on hover. */
+/* Foreground text with a quiet underline, brass on hover. */
 .prose-body a {
   color: var(--color-foreground);
   text-decoration: underline;
@@ -372,7 +372,7 @@
 }
 
 /* A table of contents' link, on the list's left rule; the section being read (`aria-current`)
-   takes it in orange. */
+   takes it in brass. */
 .toc-link {
   display: block;
   margin-left: -1px;
@@ -460,7 +460,7 @@
   text-underline-offset: 4px;
 }
 
-/* As `link-underline` (primitives.css): thicker and orange on hover. */
+/* As `link-underline` (primitives.css): thicker and brass on hover. */
 .prose-body a,
 .prose-compact a {
   text-decoration-thickness: 1px;

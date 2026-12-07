@@ -96,8 +96,8 @@
   top: 8rem;
 }
 
-/* Beside the trace, an orange line means unsaved: the section in view is marked in the text's
-   colour. (The editors not yet on the header keep the orange bar until their Parts.) */
+/* Beside the trace, a brass line means unsaved: the section in view is marked in the text's
+   colour. (The editors not yet on the header keep the brass bar until their Parts.) */
 :root:has(app-editor-header) app-editor-outline a[aria-current] {
   border-color: var(--foreground);
 }
@@ -109,7 +109,7 @@
 }
 
 /* The change trace (plan 5): a 2px line on a field's left edge, hung 12px into the gutter, so
-   labels, hints and headings share one edge. Orange: changed here, not saved. The field's edge
+   labels, hints and headings share one edge. Brass: changed here, not saved. The field's edge
    colour: in the draft, not live. None: live. A pseudo-element: axe and the detector cannot see
    it, so its pairs are in styles/contrast.spec.ts. */
 .change-trace {

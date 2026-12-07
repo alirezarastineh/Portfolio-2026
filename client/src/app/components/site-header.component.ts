@@ -158,7 +158,7 @@ const DESKTOP = "(min-width: 1024px)";
           >
             {{ other().toUpperCase() }}<span class="sr-only"> – {{ labels().switchTo }}</span>
           </a>
-          <!-- The one orange fill, in view at every width. -->
+          <!-- The one brass fill, in view at every width. -->
           <a
             class="btn btn-primary press"
             [routerLink]="home()"

@@ -110,7 +110,7 @@ export function ogSiteCard(content: AppContent, locale: Locale): OgCard {
  * (a cached card would otherwise keep the old look). Redraw public/og.png
  * then too: scripts/og-default.ts.
  */
-const OG_DESIGN = "3";
+const OG_DESIGN = "4";
 
 /** A content hash of the card: the cache key and ETag, new whenever the card would change. */
 export function ogCardKey(card: OgCard): string {
@@ -138,10 +138,10 @@ export async function renderOgPng(card: OgCard, fonts: OgFonts): Promise<Buffer>
  * src/styles/tokens.spec.ts keeps these equal to the tokens.
  */
 export const OG_COLOR = {
-  background: "#000000",
-  foreground: "#ededee",
-  mutedForeground: "#b4b4b9",
-  signal: "#ff4f00",
+  background: "#080f19",
+  foreground: "#ece8dc",
+  mutedForeground: "#acb7c2",
+  signal: "#d1a857",
 } as const;
 
 const COLOR = OG_COLOR;

@@ -6,16 +6,19 @@
  * Without JavaScript the markup's own `data-theme="dark"` applies.
  *
  * In hex, all in sRGB, which spares the build a fallback block for each colour.
- * Black, white, neutral greys and one orange.
+ * Midnight & Brass: navy ink and warm ivory, greys tinted to match, one brass.
  *
  * Surfaces, lowest first: background (the page), card (panel, palette, fields;
- * always with a border, since dark's lies 1.09:1 from black), surface-2 (hovered
- * rows, menus), muted/secondary/accent (chips, pressed states).
+ * always with a border, since dark's lies 1.06:1 from the page), surface-2
+ * (hovered rows, menus), muted/secondary/accent (chips, pressed states).
  *
- * `--signal` is International Orange: fills, lines and dots, never text (3.3:1
- * on white). On a fill, `--signal-foreground` (white on it fails). In the light
- * theme it never sits on surface-2 (2.97:1). `--accent-orange` is orange as
- * text and the focus ring. styles/contrast.spec.ts computes every pair.
+ * `--signal` is the brass: fills, lines and dots, never text (3.4:1 on the light
+ * page). It holds 3:1 on every surface of both themes. On a fill,
+ * `--signal-foreground`, the navy (white on it fails).
+ * `--accent-orange` is the brass as text and the focus ring.
+ * shortcut: `--accent-orange` keeps the old palette's name for the brass, rename it
+ * and its utilities when the token names are next reworked.
+ * styles/contrast.spec.ts computes every pair.
  */
 :root {
   color-scheme: dark;
@@ -51,38 +54,38 @@
   --z-panel: 60;
   --z-skip: 70;
 
-  --background: #000000;
-  --foreground: #ededee;
-  --card: #0e0e10;
-  --card-foreground: #ededee;
-  --surface-2: #18181b;
-  --popover: #0e0e10;
-  --popover-foreground: #ededee;
-  --primary: #ededee;
-  --primary-foreground: #000000;
-  --secondary: #18181b;
-  --secondary-foreground: #ededee;
-  --muted: #18181b;
-  --muted-foreground: #b4b4b9;
-  --faint-foreground: #8b8b91;
-  --accent: #18181b;
-  --accent-foreground: #ededee;
-  --destructive: #ff6b6b;
-  --border: rgb(255 255 255 / 12%);
-  --border-strong: rgb(255 255 255 / 22%);
-  --input: rgb(255 255 255 / 16%);
-  --input-line: rgb(255 255 255 / 42%);
-  --ring: #b4b4b9;
+  --background: #080f19;
+  --foreground: #ece8dc;
+  --card: #0e1621;
+  --card-foreground: #ece8dc;
+  --surface-2: #18212e;
+  --popover: #0e1621;
+  --popover-foreground: #ece8dc;
+  --primary: #ece8dc;
+  --primary-foreground: #080f19;
+  --secondary: #18212e;
+  --secondary-foreground: #ece8dc;
+  --muted: #18212e;
+  --muted-foreground: #acb7c2;
+  --faint-foreground: #87919c;
+  --accent: #18212e;
+  --accent-foreground: #ece8dc;
+  --destructive: #e9706c;
+  --border: rgb(236 232 220 / 12%);
+  --border-strong: rgb(236 232 220 / 22%);
+  --input: rgb(236 232 220 / 16%);
+  --input-line: rgb(236 232 220 / 42%);
+  --ring: #acb7c2;
   --scrim: rgb(0 0 0 / 65%);
 
-  --signal: #ff4f00;
-  --signal-foreground: #000000;
+  --signal: #d1a857;
+  --signal-foreground: #080f19;
   --signal-hover: color-mix(in srgb, var(--signal) 92%, #ffffff);
-  --accent-orange: #ff8a52;
+  --accent-orange: #d2ad60;
   --accent-orange-soft: color-mix(in oklab, var(--accent-orange) 14%, transparent);
-  --available: #5fd48a;
-  --data-2: #8cb4d2;
-  /* Behind an organisation's logo: nothing on black; a near-black tile in the light
+  --available: #63c180;
+  --data-2: #86b4cc;
+  /* Behind an organisation's logo: nothing on the navy; a navy tile in the light
      theme, since uploaded logos are often drawn for dark grounds (white on clear). */
   --logo-tile: #0000;
 
@@ -92,54 +95,56 @@
   --shadow-e3: 0 24px 60px rgb(0 0 0 / 35%);
   --shadow-elevated: var(--shadow-e3);
 
-  --sidebar: #0e0e10;
-  --sidebar-foreground: #ededee;
-  --sidebar-primary: #ededee;
-  --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #18181b;
-  --sidebar-accent-foreground: #ededee;
-  --sidebar-border: rgb(255 255 255 / 12%);
-  --sidebar-ring: #b4b4b9;
+  --sidebar: #0e1621;
+  --sidebar-foreground: #ece8dc;
+  --sidebar-primary: #ece8dc;
+  --sidebar-primary-foreground: #080f19;
+  --sidebar-accent: #18212e;
+  --sidebar-accent-foreground: #ece8dc;
+  --sidebar-border: rgb(236 232 220 / 12%);
+  --sidebar-ring: #acb7c2;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --background: #ffffff;
-  --foreground: #0a0a0b;
-  --card: #ffffff;
-  --card-foreground: #0a0a0b;
-  --surface-2: #f3f3f4;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0b;
-  --primary: #0a0a0b;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f4;
-  --secondary-foreground: #0a0a0b;
-  --muted: #f3f3f4;
-  --muted-foreground: #4a4a50;
-  --faint-foreground: #6a6a70;
-  --accent: #f3f3f4;
-  --accent-foreground: #0a0a0b;
-  --destructive: #be2132;
-  --border: rgb(0 0 0 / 11%);
-  --border-strong: rgb(0 0 0 / 20%);
-  --input: rgb(0 0 0 / 16%);
-  --input-line: rgb(0 0 0 / 50%);
-  --ring: #4a4a50;
+  --background: #f9f6ef;
+  --foreground: #0f1826;
+  --card: #fdfcf8;
+  --card-foreground: #0f1826;
+  --surface-2: #efebe1;
+  --popover: #fdfcf8;
+  --popover-foreground: #0f1826;
+  --primary: #0f1826;
+  --primary-foreground: #f9f6ef;
+  --secondary: #efebe1;
+  --secondary-foreground: #0f1826;
+  --muted: #efebe1;
+  --muted-foreground: #3f4753;
+  --faint-foreground: #5c646f;
+  --accent: #efebe1;
+  --accent-foreground: #0f1826;
+  --destructive: #b32e32;
+  --border: rgb(15 24 38 / 11%);
+  --border-strong: rgb(15 24 38 / 20%);
+  --input: rgb(15 24 38 / 16%);
+  --input-line: rgb(15 24 38 / 50%);
+  --ring: #3f4753;
   --scrim: rgb(0 0 0 / 35%);
 
-  --accent-orange: #b83a0a;
-  --available: #137738;
-  --data-2: #2f5f80;
-  --logo-tile: #0a0a0b;
+  /* A deeper brass, to hold 3:1 on the ivory. */
+  --signal: #ae7c28;
+  --accent-orange: #855304;
+  --available: #0f6f39;
+  --data-2: #295e81;
+  --logo-tile: #0f1826;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0a0a0b;
-  --sidebar-primary: #0a0a0b;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f3f4;
-  --sidebar-accent-foreground: #0a0a0b;
-  --sidebar-border: rgb(0 0 0 / 11%);
-  --sidebar-ring: #4a4a50;
+  --sidebar: #fdfcf8;
+  --sidebar-foreground: #0f1826;
+  --sidebar-primary: #0f1826;
+  --sidebar-primary-foreground: #f9f6ef;
+  --sidebar-accent: #efebe1;
+  --sidebar-accent-foreground: #0f1826;
+  --sidebar-border: rgb(15 24 38 / 11%);
+  --sidebar-ring: #3f4753;
 }

@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 
-/* The one orange fill: the header's "Let's talk", always in view. */
+/* The one brass fill: the header's "Let's talk", always in view. */
 .btn-primary {
   background: var(--signal);
   color: var(--signal-foreground);

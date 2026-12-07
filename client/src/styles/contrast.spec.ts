@@ -84,8 +84,14 @@ describe.each([
   };
 
   describe.each([
-    ["dark", { foreground: 17.9, muted: 10.2, faint: 6.2, text: 9, signal: 6.4, edge: 3.9 }],
-    ["light", { foreground: 19.8, muted: 8.8, faint: 5.4, text: 5.8, signal: 3.3, edge: 4 }],
+    [
+      "dark",
+      { foreground: 15.7, muted: 9.4, faint: 6, text: 9, signal: 8.6, edge: 3.5, fill: 8.6 },
+    ],
+    [
+      "light",
+      { foreground: 16.5, muted: 8.7, faint: 5.5, text: 6, signal: 3.4, edge: 3.3, fill: 5.2 },
+    ],
   ] as const)("%s theme, on the page", (theme, expected) => {
     it("keeps the promised values", () => {
       expect(on(theme, "foreground")).toBeCloseTo(expected.foreground, 1);
@@ -94,6 +100,7 @@ describe.each([
       expect(on(theme, "accent-orange")).toBeCloseTo(expected.text, 1);
       expect(on(theme, "signal")).toBeCloseTo(expected.signal, 1);
       expect(on(theme, "input-line")).toBeCloseTo(expected.edge, 1);
+      expect(on(theme, "signal-foreground", "signal")).toBeCloseTo(expected.fill, 1);
     });
   });
 
@@ -116,24 +123,19 @@ describe.each([
       expect(on(theme, "input-line", surface)).toBeGreaterThanOrEqual(GRAPHIC);
     });
 
-    it("keeps the signal a graphic: visible on the page, too faint to be text in light", () => {
-      expect(on(theme, "signal")).toBeGreaterThanOrEqual(GRAPHIC);
-      expect(on(theme, "signal", "card")).toBeGreaterThanOrEqual(GRAPHIC);
+    it.each(["background", "card", "surface-2"])("keeps the signal a graphic on %s", (surface) => {
+      expect(on(theme, "signal", surface)).toBeGreaterThanOrEqual(GRAPHIC);
     });
 
-    it("puts black on the orange fill, never white", () => {
+    it("puts the navy on the brass fill, never white", () => {
       const fill = colour(from, theme, "signal");
       const text = colour(from, theme, "signal-foreground");
       expect(ratio(text, fill)).toBeGreaterThanOrEqual(AA);
-      expect(ratio(text, fill)).toBeCloseTo(6.4, 1);
       expect(ratio([255, 255, 255], fill)).toBeLessThan(AA);
     });
   });
 
-  it("knows the two pairs that need care", () => {
-    // Why the signal never sits on surface-2 in light.
-    expect(on("light", "signal", "surface-2")).toBeLessThan(GRAPHIC);
-    // Why dark's raised surfaces always carry a border.
+  it("knows the pair that needs care: why dark's raised surfaces always carry a border", () => {
     expect(on("dark", "card")).toBeLessThan(1.1);
   });
 });

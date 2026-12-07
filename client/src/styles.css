@@ -383,8 +383,8 @@ html:not(:has(app-admin-layout)) {
     --foreground: #000;
     --muted-foreground: #333;
     --border: #bbb;
-    --accent-orange: #b83a0a;
-    --available: #137738;
+    --accent-orange: #855304;
+    --available: #0f6f39;
     --gutter: 0px;
   }
 

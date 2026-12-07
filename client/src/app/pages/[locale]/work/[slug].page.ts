@@ -438,7 +438,7 @@ export default class CaseStudyPageComponent {
     { initialValue: null },
   );
 
-  /** Previous and next: the word with its arrow, then the name, underlined in orange on hover. */
+  /** Previous and next: the word with its arrow, then the name, underlined in brass on hover. */
   protected readonly neighbourLink = "group flex touch-manipulation flex-col gap-2";
   protected readonly neighbourName =
     "text-balance text-title text-foreground underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-(--dur-2) group-hover:decoration-accent-orange";

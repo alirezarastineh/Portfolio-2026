@@ -53,7 +53,7 @@ interface Footnote {
 }
 
 /**
- * One answer as the console shows it (plan 4 U11): its trace, every step a line on the orange
+ * One answer as the console shows it (plan 4 U11): its trace, every step a line on the brass
  * line ("thinking… 1.2 s" first, and a failover, if one keeps the visitor waiting), then the text
  * (safe Markdown, citations as numbers, a dot at its end while it is written), the sources with
  * their dates, and on the latest answer follow-ups and feedback. Every answer keeps the receipt
@@ -111,7 +111,7 @@ interface Footnote {
     </ng-template>
 
     <div class="answer">
-      <!-- What the answer did, each step a line on the orange line, drawn as it happens. -->
+      <!-- What the answer did, each step a line on the brass line, drawn as it happens. -->
       @if (traced()) {
         <ol class="trace" [class.drawing]="live()" [attr.aria-label]="copy().trace.label">
           @for (step of steps(); track $index) {

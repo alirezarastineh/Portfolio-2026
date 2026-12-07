@@ -874,7 +874,7 @@ test.describe("404", () => {
     await expect(page.locator("main")).not.toContainText("Meinten Sie");
   });
 
-  test("closes on the orange stop and offers what it most likely meant, by name", async ({
+  test("closes on the brass stop and offers what it most likely meant, by name", async ({
     page,
   }) => {
     const res = await page.goto("/en/work/project-on");

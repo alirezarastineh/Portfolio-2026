@@ -44,7 +44,7 @@ export interface UiFieldDef {
   hint?: string;
   /** A hard cap: the counter shows it and the browser stops input there. */
   maxLength?: number;
-  /** A recommended length: the counter turns orange past it. */
+  /** A recommended length: the counter turns brass past it. */
   softMax?: number;
   /** Offer the AI copilot (default on); off for codes and tokens. */
   ai?: boolean;

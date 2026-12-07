@@ -265,7 +265,7 @@ export class FieldPairComponent {
   readonly maxLength = input(0);
   /**
    * A recommended length (a meta description's ~160 characters): a counter
-   * that turns orange past it, without stopping anyone typing.
+   * that turns brass past it, without stopping anyone typing.
    */
   readonly softMax = input(0);
   protected readonly limit = computed(() => this.maxLength() || this.softMax());

@@ -8284,7 +8284,7 @@ test.describe("telling the truth", () => {
     await expect(bar.getByText("All live")).toHaveCount(0);
   });
 
-  test("Publish says All live once the server has said so, without the orange", async ({
+  test("Publish says All live once the server has said so, without the brass", async ({
     page,
     baseURL,
   }) => {
@@ -8300,7 +8300,7 @@ test.describe("telling the truth", () => {
     await openAdmin(page, "/admin/about");
     const live = page.getByRole("banner").getByRole("button", { name: "All live" });
     await expect(live).toBeDisabled();
-    await expect(live).not.toHaveCSS("background-color", "rgb(255, 79, 0)");
+    await expect(live).not.toHaveCSS("background-color", "rgb(174, 124, 40)");
   });
 
   const FAILED_LOADS: {
@@ -8928,7 +8928,7 @@ test.describe("the shell", () => {
     );
     const publish = bar.getByRole("button", { name: "Publish: 3 changes unpublished" });
     await expect(publish).toHaveText(/^\s*Publish\s+3\s*$/);
-    await expect(publish).toHaveCSS("background-color", "rgb(255, 79, 0)");
+    await expect(publish).toHaveCSS("background-color", "rgb(174, 124, 40)");
 
     // Preview opens the draft in a new tab, in either language: window.open, caught here.
     await page.evaluate(() => {
@@ -9827,11 +9827,11 @@ test.describe("the admin's own look", () => {
   test.use({ reducedMotion: "reduce" });
   // Engines write computed values differently: WebKit puts the outline's width first and leaves
   // font names unquoted, Firefox quotes a one-word one.
-  const RING = /^(rgb\(255, 138, 82\) solid 2px|2px solid rgb\(255, 138, 82\))$/;
+  const RING = /^(rgb\(210, 173, 96\) solid 2px|2px solid rgb\(210, 173, 96\))$/;
 
   for (const [colorScheme, paper, ink] of [
-    ["dark", "rgb(0, 0, 0)", "rgb(237, 237, 238)"],
-    ["light", "rgb(255, 255, 255)", "rgb(10, 10, 11)"],
+    ["dark", "rgb(8, 15, 25)", "rgb(236, 232, 220)"],
+    ["light", "rgb(249, 246, 239)", "rgb(15, 24, 38)"],
   ] as const) {
     test(`wears its own theme in Instrument Sans, in the ${colorScheme} theme`, async ({
       page,
@@ -10159,7 +10159,9 @@ test.describe("the field and the editor", () => {
         "PATCH /admin/sections/ui": saved(),
       });
       await openAdmin(page, "/admin/about");
-      const grey = colorScheme === "dark" ? "rgba(255, 255, 255, 0.42) 1" : "rgba(0, 0, 0, 0.5) 1";
+      const grey =
+        colorScheme === "dark" ? "rgba(236, 232, 220, 0.42) 1" : "rgba(15, 24, 38, 0.5) 1";
+      const brass = colorScheme === "dark" ? "rgb(209, 168, 87) 1" : "rgb(174, 124, 40) 1";
 
       // Live: no line, nothing said.
       await expect(aboutField(page, "heading")).not.toHaveAttribute("data-change");
@@ -10173,10 +10175,10 @@ test.describe("the field and the editor", () => {
       await expect(page.locator("#about-philosophy-de")).toHaveAccessibleDescription(/In draft/);
       await expect(editorState(page)).toHaveText("1 field not live");
 
-      // Changed here, not saved: orange.
+      // Changed here, not saved: brass.
       await page.locator("#about-heading-en").fill("About me");
       await expect(aboutField(page, "heading")).toHaveAttribute("data-change", "unsaved");
-      expect(await fieldTrace(aboutField(page, "heading"))).toBe("rgb(255, 79, 0) 1");
+      expect(await fieldTrace(aboutField(page, "heading"))).toBe(brass);
       await expect(page.locator("#about-heading-en")).toHaveAccessibleDescription(/Unsaved/);
       await expect(editorState(page)).toHaveText("1 unsaved change");
 
@@ -10423,14 +10425,14 @@ test.describe("the field and the editor", () => {
     await expect(outline.getByRole("link", { name: /^Guided tour/ })).not.toHaveAccessibleName(
       /in draft|unsaved/,
     );
-    // The section in view is marked in the text's colour: an orange line is the unsaved trace's.
+    // The section in view is marked in the text's colour: a brass line is the unsaved trace's.
     await expect(here).toHaveAttribute("aria-current", "location");
-    await expect(here).toHaveCSS("border-left-color", "rgb(10, 10, 11)");
+    await expect(here).toHaveCSS("border-left-color", "rgb(15, 24, 38)");
     await expect(
       page.getByRole("banner").getByRole("button", { name: "Publish: 1 change unpublished" }),
     ).toBeVisible();
 
-    // Typed in the tour's line: orange on its section and on the page.
+    // Typed in the tour's line: brass on its section and on the page.
     await page.locator("#about-terminalOutputContact-en").fill("Write to me.");
     await expect(rail.getByRole("link", { name: "About, unsaved changes" })).toBeVisible();
     await expect(outline.getByRole("link", { name: /^Guided tour ?, unsaved$/ })).toBeVisible();
@@ -10503,7 +10505,7 @@ test.describe("the field and the editor", () => {
     await page.keyboard.press("Control+a");
     await page.keyboard.press("Control+b");
     await expect(tool("Bold")).toHaveAttribute("aria-pressed", "true");
-    await expect(tool("Bold")).toHaveCSS("background-color", "rgb(237, 237, 238)");
+    await expect(tool("Bold")).toHaveCSS("background-color", "rgb(236, 232, 220)");
   });
 
   for (const colorScheme of ["dark", "light"] as const) {
@@ -10799,7 +10801,7 @@ test.describe("Profile and SEO & sharing", () => {
     await expect(editorState(page)).toHaveText("2 fields not live");
     await expect(rail.getByRole("link", { name: "Profile, changes not live" })).toBeVisible();
 
-    // Changed here, not saved: orange, on the field and on the page.
+    // Changed here, not saved: brass, on the field and on the page.
     await handle.fill("@someone");
     await expect(tracedField(page, handle)).toHaveAttribute("data-change", "unsaved");
     await expect(handle).toHaveAccessibleDescription(/Unsaved/);
@@ -14631,7 +14633,7 @@ test.describe("Media and the draft tab", () => {
     await expect(alt).toHaveAttribute("data-change", "draft");
     await expect(page.locator("#alt-en")).toHaveAccessibleDescription(/In draft/);
 
-    // Typing makes it unsaved, orange, as everywhere.
+    // Typing makes it unsaved, brass, as everywhere.
     await page.locator("#alt-en").fill("A diagram of the system");
     await expect(alt).toHaveAttribute("data-change", "unsaved");
   });
@@ -17138,7 +17140,7 @@ test.describe("Quality's reports, in words", () => {
     expect(unmocked).toEqual([]);
   });
 
-  test("Quality draws no orange: a running run, a stopped run, an unavailable case, a stale case and a flat metric are words", async ({
+  test("Quality draws no brass: a running run, a stopped run, an unavailable case, a stale case and a flat metric are words", async ({
     page,
     baseURL,
   }) => {
@@ -17184,11 +17186,11 @@ test.describe("Quality's reports, in words", () => {
     await expect(page.getByText("Stale: a document it cites is gone.")).toBeVisible();
     await expect(page.getByText("Flat for two weekly reviews", { exact: false })).toBeVisible();
 
-    // Nothing in Quality is filled, edged or written in orange; the focus ring is an outline, never read here.
+    // Nothing in Quality is filled, edged or written in brass; the focus ring is an outline, never read here.
     const orange = await page.locator("app-admin-assistant").evaluate((root) => {
       const probe = document.createElement("span");
       root.append(probe);
-      // A colour's channels alone: a fill at 40 % is still the same orange.
+      // A colour's channels alone: a fill at 40 % is still the same brass.
       const channels = /\d{1,3}, \d{1,3}, \d{1,3}/;
       // A token the admin does not define falls back to a colour nothing uses, and is left out.
       const unset = "rgb(1, 2, 3)";
