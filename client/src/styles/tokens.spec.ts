@@ -64,6 +64,11 @@ describe("the tokens' copies", () => {
     expect(manifest["theme_color"]).toBe(THEME_COLOR.dark);
     expect(manifest["background_color"]).toBe(THEME_COLOR.dark);
   });
+
+  it("are what the deploy's check expects of the served page", () => {
+    const verify = read("../../../deploy/hetzner/verify-deploy.sh");
+    expect(verify).toContain(`<meta name="theme-color" content="${THEME_COLOR.dark}">`);
+  });
 });
 
 describe("the palette", () => {
