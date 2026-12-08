@@ -385,6 +385,7 @@ html:not(:has(app-admin-layout)) {
     --border: #bbb;
     --accent-orange: #855304;
     --available: #0f6f39;
+    --logo-filter: brightness(0);
     --gutter: 0px;
   }
 

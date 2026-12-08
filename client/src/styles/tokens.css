@@ -88,6 +88,9 @@
   /* Behind an organisation's logo: nothing on the navy; a navy tile in the light
      theme, since uploaded logos are often drawn for dark grounds (white on clear). */
   --logo-tile: #0000;
+  /* The hero's row of logos, which has no tile: any logo as one-colour ink, white on
+     the navy and black on the ivory, whatever ground it was drawn for. */
+  --logo-filter: brightness(0) invert(1);
 
   /* Only what floats has a shadow: the panel, the palette, menus. */
   --shadow-e1: 0 0 #0000;
@@ -138,6 +141,7 @@
   --available: #0f6f39;
   --data-2: #295e81;
   --logo-tile: #0f1826;
+  --logo-filter: brightness(0);
 
   --sidebar: #fdfcf8;
   --sidebar-foreground: #0f1826;

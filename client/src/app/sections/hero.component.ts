@@ -112,7 +112,8 @@ const MAX_ORGS = 5;
                           [image]="logo"
                           [alt]="org.name"
                           sizes="120px"
-                          [imgClass]="'block h-6 w-auto opacity-60 grayscale'"
+                          [blur]="false"
+                          [imgClass]="'block h-6 w-auto opacity-70 filter-(--logo-filter)'"
                         />
                       } @else {
                         <span class="text-small text-foreground" translate="no">{{
