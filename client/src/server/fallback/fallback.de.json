@@ -329,22 +329,22 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/de979938-32aa-4340-87f6-9dc28b9ffb8e.png",
-        "srcset": "/media/de979938-32aa-4340-87f6-9dc28b9ffb8e-480w.webp 480w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-768w.webp 768w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1200w.webp 1200w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1600w.webp 1600w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-2400w.webp 2400w",
+        "src": "/media/e7a731df-3ad6-4009-a5ac-f70e60468999.png",
+        "srcset": "/media/e7a731df-3ad6-4009-a5ac-f70e60468999-480w.webp 480w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-768w.webp 768w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1200w.webp 1200w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1600w.webp 1600w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/de979938-32aa-4340-87f6-9dc28b9ffb8e-480w.avif 480w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-768w.avif 768w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1200w.avif 1200w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1600w.avif 1600w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-2400w.avif 2400w"
+            "srcset": "/media/e7a731df-3ad6-4009-a5ac-f70e60468999-480w.avif 480w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-768w.avif 768w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1200w.avif 1200w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1600w.avif 1600w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/de979938-32aa-4340-87f6-9dc28b9ffb8e-480w.webp 480w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-768w.webp 768w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1200w.webp 1200w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-1600w.webp 1600w, /media/de979938-32aa-4340-87f6-9dc28b9ffb8e-2400w.webp 2400w"
+            "srcset": "/media/e7a731df-3ad6-4009-a5ac-f70e60468999-480w.webp 480w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-768w.webp 768w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1200w.webp 1200w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-1600w.webp 1600w, /media/e7a731df-3ad6-4009-a5ac-f70e60468999-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
         "alt": "Die Seite „Assistant“ im Admin, Ansicht „Conversations“: eine Besucherfrage mit Beispielantwort, Quelle und Verlauf (Route, Prompt-Version, Zeit, Tokens, Kosten), darunter eine Antwort ohne Quelle, eine mit entfernter erfundener Quelle und eine markierte Prompt-Injection.",
-        "blur": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vUtUSvFgAAA"
+        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoQAAoAA4BaJZwCdAFAAAD+83YCFzlOAAA="
       },
       "featured": true,
       "period": {
@@ -375,7 +375,7 @@
         }
       ],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-30T12:05:22.348Z"
+      "updatedAt": "2026-12-08T09:31:41.796Z"
     },
     {
       "slug": "dashboard",
@@ -419,22 +419,22 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/50f8d740-38b6-498e-9242-b8af137a7d26.png",
-        "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.webp 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.webp 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.webp 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.webp 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.webp 2400w",
+        "src": "/media/9dd3a029-04bc-4e44-949a-9d72f3f01730.png",
+        "srcset": "/media/9dd3a029-04bc-4e44-949a-9d72f3f01730-480w.webp 480w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-768w.webp 768w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1200w.webp 1200w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1600w.webp 1600w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.avif 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.avif 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.avif 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.avif 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.avif 2400w"
+            "srcset": "/media/9dd3a029-04bc-4e44-949a-9d72f3f01730-480w.avif 480w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-768w.avif 768w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1200w.avif 1200w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1600w.avif 1600w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/50f8d740-38b6-498e-9242-b8af137a7d26-480w.webp 480w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-768w.webp 768w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1200w.webp 1200w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-1600w.webp 1600w, /media/50f8d740-38b6-498e-9242-b8af137a7d26-2400w.webp 2400w"
+            "srcset": "/media/9dd3a029-04bc-4e44-949a-9d72f3f01730-480w.webp 480w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-768w.webp 768w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1200w.webp 1200w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-1600w.webp 1600w, /media/9dd3a029-04bc-4e44-949a-9d72f3f01730-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Name „KPI Dashboard“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
-        "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAoAA4BaJaQAAudc4/AAAP75LGcpGqQ1xAAA"
+        "alt": "Der Name „KPI Dashboard“ in großer elfenbeinfarbener Schrift auf Dunkelblau, mit einem messingfarbenen Punkt.",
+        "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJZwCdAEPAbBiAAD+95qoswr7JrHeVr6zAAAA"
       },
       "featured": false,
       "period": {
@@ -449,7 +449,7 @@
       "tags": [],
       "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-30T12:05:22.348Z"
+      "updatedAt": "2026-12-08T08:59:30.379Z"
     },
     {
       "slug": "persiber",
@@ -585,22 +585,22 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/b1a32421-7829-4826-abbb-7c16f42bc45d.png",
-        "srcset": "/media/b1a32421-7829-4826-abbb-7c16f42bc45d-480w.webp 480w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-768w.webp 768w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1200w.webp 1200w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1600w.webp 1600w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-2400w.webp 2400w",
+        "src": "/media/884863c5-1bf5-44f5-bc0d-bebe4f498732.png",
+        "srcset": "/media/884863c5-1bf5-44f5-bc0d-bebe4f498732-480w.webp 480w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-768w.webp 768w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1200w.webp 1200w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1600w.webp 1600w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/b1a32421-7829-4826-abbb-7c16f42bc45d-480w.avif 480w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-768w.avif 768w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1200w.avif 1200w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1600w.avif 1600w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-2400w.avif 2400w"
+            "srcset": "/media/884863c5-1bf5-44f5-bc0d-bebe4f498732-480w.avif 480w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-768w.avif 768w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1200w.avif 1200w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1600w.avif 1600w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/b1a32421-7829-4826-abbb-7c16f42bc45d-480w.webp 480w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-768w.webp 768w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1200w.webp 1200w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-1600w.webp 1600w, /media/b1a32421-7829-4826-abbb-7c16f42bc45d-2400w.webp 2400w"
+            "srcset": "/media/884863c5-1bf5-44f5-bc0d-bebe4f498732-480w.webp 480w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-768w.webp 768w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1200w.webp 1200w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-1600w.webp 1600w, /media/884863c5-1bf5-44f5-bc0d-bebe4f498732-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Name „Customer Portal“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
-        "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoQAAoAA4BaJaQAAudYugAA/vkn/gk+LbjV9dAAAAA="
+        "alt": "Der Name „Customer Portal“ in großer elfenbeinfarbener Schrift auf Dunkelblau, mit einem messingfarbenen Punkt.",
+        "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJZwCdAEPDCGFYAD+93obETLDyUo7ZQHFXAAA"
       },
       "featured": false,
       "period": {
@@ -615,7 +615,7 @@
       "tags": [],
       "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-30T12:05:22.348Z"
+      "updatedAt": "2026-12-08T08:59:32.075Z"
     },
     {
       "slug": "bda-web",
@@ -653,22 +653,22 @@
         "caseStudy": ""
       },
       "cover": {
-        "src": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02.png",
-        "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.webp 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.webp 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.webp 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.webp 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.webp 2400w",
+        "src": "/media/492d2091-11f4-483e-b440-96ebb93fa420.png",
+        "srcset": "/media/492d2091-11f4-483e-b440-96ebb93fa420-480w.webp 480w, /media/492d2091-11f4-483e-b440-96ebb93fa420-768w.webp 768w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1200w.webp 1200w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1600w.webp 1600w, /media/492d2091-11f4-483e-b440-96ebb93fa420-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.avif 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.avif 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.avif 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.avif 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.avif 2400w"
+            "srcset": "/media/492d2091-11f4-483e-b440-96ebb93fa420-480w.avif 480w, /media/492d2091-11f4-483e-b440-96ebb93fa420-768w.avif 768w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1200w.avif 1200w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1600w.avif 1600w, /media/492d2091-11f4-483e-b440-96ebb93fa420-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-480w.webp 480w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-768w.webp 768w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1200w.webp 1200w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-1600w.webp 1600w, /media/3ea0712b-b059-4e5e-8e6b-de6a5e333d02-2400w.webp 2400w"
+            "srcset": "/media/492d2091-11f4-483e-b440-96ebb93fa420-480w.webp 480w, /media/492d2091-11f4-483e-b440-96ebb93fa420-768w.webp 768w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1200w.webp 1200w, /media/492d2091-11f4-483e-b440-96ebb93fa420-1600w.webp 1600w, /media/492d2091-11f4-483e-b440-96ebb93fa420-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
-        "alt": "Der Name „Operations Analytics“ in großer weißer Schrift auf Schwarz, mit einem orangefarbenen Punkt.",
-        "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoAA4BaJaQAAudkGRwAAP75J/4Z16tOT2itgAA="
+        "alt": "Der Name „Operations Analytics“ in großer elfenbeinfarbener Schrift auf Dunkelblau, mit einem messingfarbenen Punkt.",
+        "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJZwCdAEPCvy1AAD+93obETLBmc6MVq31sAAA"
       },
       "featured": false,
       "period": null,
@@ -680,7 +680,7 @@
       "tags": [],
       "metrics": [],
       "hasCaseStudy": true,
-      "updatedAt": "2026-11-30T12:05:22.348Z"
+      "updatedAt": "2026-12-08T08:59:33.619Z"
     }
   ],
   "experiences": [

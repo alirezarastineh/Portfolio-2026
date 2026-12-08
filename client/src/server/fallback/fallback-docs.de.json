@@ -120,7 +120,7 @@
       "en": "/en/work/bda-web",
       "de": "/de/work/bda-web"
     },
-    "updatedAt": "2026-11-30T12:05:22.348Z"
+    "updatedAt": "2026-12-08T08:59:33.619Z"
   },
   "project:customer-portal": {
     "kind": "project",
@@ -168,7 +168,7 @@
       "en": "/en/work/customer-portal",
       "de": "/de/work/customer-portal"
     },
-    "updatedAt": "2026-11-30T12:05:22.348Z"
+    "updatedAt": "2026-12-08T08:59:32.075Z"
   },
   "project:dashboard": {
     "kind": "project",
@@ -224,7 +224,7 @@
       "en": "/en/work/dashboard",
       "de": "/de/work/dashboard"
     },
-    "updatedAt": "2026-11-30T12:05:22.348Z"
+    "updatedAt": "2026-12-08T08:59:30.379Z"
   },
   "project:persiber": {
     "kind": "project",
@@ -368,79 +368,79 @@
     ],
     "gallery": [
       {
-        "src": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157.png",
-        "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w",
+        "src": "/media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b.png",
+        "srcset": "/media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-480w.webp 480w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-768w.webp 768w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1200w.webp 1200w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1600w.webp 1600w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.avif 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.avif 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.avif 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.avif 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.avif 2400w"
+            "srcset": "/media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-480w.avif 480w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-768w.avif 768w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1200w.avif 1200w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1600w.avif 1600w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-480w.webp 480w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-768w.webp 768w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1200w.webp 1200w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-1600w.webp 1600w, /media/bf6b30d5-7b71-4fa7-bbfa-01c5dd8a6157-2400w.webp 2400w"
+            "srcset": "/media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-480w.webp 480w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-768w.webp 768w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1200w.webp 1200w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-1600w.webp 1600w, /media/1c0fa2be-67aa-47ca-9dc6-e51d45d9053b-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
         "alt": "Der Bereich „Ausgewählte Projekte“ der Startseite: das Portfolio mit Beschreibung, einem Satz und dem Link zur Fallstudie; darunter KPI Dashboard und PERSiBER nebeneinander und der Anfang von Customer Portal und Operations Analytics.",
-        "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vSVd8Z3B5CJYBTgAA==",
+        "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoAA4BaJZwCdAD0bGm4AP71g33FO0WqKIuJhAA=",
         "caption": "Die öffentliche Startseite: jedes Projekt als kurze Vorschau, mit Beschreibung und einem Satz dazu. Echte Inhalte."
       },
       {
-        "src": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5.png",
-        "srcset": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5-480w.webp 480w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-768w.webp 768w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1200w.webp 1200w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1600w.webp 1600w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-2400w.webp 2400w",
+        "src": "/media/d51f1345-20ca-44f6-8d8d-4323fd19dddc.png",
+        "srcset": "/media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-480w.webp 480w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-768w.webp 768w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1200w.webp 1200w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1600w.webp 1600w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5-480w.avif 480w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-768w.avif 768w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1200w.avif 1200w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1600w.avif 1600w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-2400w.avif 2400w"
+            "srcset": "/media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-480w.avif 480w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-768w.avif 768w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1200w.avif 1200w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1600w.avif 1600w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/72a07a5d-3263-4de0-b27f-c952508c79f5-480w.webp 480w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-768w.webp 768w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1200w.webp 1200w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-1600w.webp 1600w, /media/72a07a5d-3263-4de0-b27f-c952508c79f5-2400w.webp 2400w"
+            "srcset": "/media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-480w.webp 480w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-768w.webp 768w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1200w.webp 1200w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-1600w.webp 1600w, /media/d51f1345-20ca-44f6-8d8d-4323fd19dddc-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
         "alt": "Die Seite „Assistant“, Ansicht „Now“: ein Modell nach drei Quota-Fehlern pausiert, 12 Antworten in 24 Stunden, offene Prüfungen und 0,42 $ von 2,00 $ Tagesbudget, aufgeteilt in Evals und den Assistenten für Besucher.",
-        "blur": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vWQuS7PAAAA",
+        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoQAAoAA4BaJZwCdAFAAAD+86txrEq7AAA=",
         "caption": "Der Assistent auf einen Blick: was auf eine Prüfung wartet, was er heute im Rahmen seines Budgets gekostet hat und welches Modell pausiert ist. Beispieldaten."
       },
       {
-        "src": "/media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920.png",
-        "srcset": "/media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-480w.webp 480w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-768w.webp 768w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1200w.webp 1200w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1600w.webp 1600w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-2400w.webp 2400w",
+        "src": "/media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5.png",
+        "srcset": "/media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-480w.webp 480w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-768w.webp 768w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1200w.webp 1200w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1600w.webp 1600w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-480w.avif 480w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-768w.avif 768w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1200w.avif 1200w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1600w.avif 1600w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-2400w.avif 2400w"
+            "srcset": "/media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-480w.avif 480w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-768w.avif 768w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1200w.avif 1200w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1600w.avif 1600w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-480w.webp 480w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-768w.webp 768w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1200w.webp 1200w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-1600w.webp 1600w, /media/9bb08bc0-9bc1-458a-8ed8-dc91524d9920-2400w.webp 2400w"
+            "srcset": "/media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-480w.webp 480w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-768w.webp 768w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1200w.webp 1200w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-1600w.webp 1600w, /media/473b6746-ec89-44d8-b0d6-f30d8f4b67e5-2400w.webp 2400w"
           }
         ],
         "width": 2880,
         "height": 1800,
         "alt": "Die Seite „Today“ im Admin mit der ganzen Navigation des CMS: die letzte Veröffentlichung, drei Änderungen noch nicht live, eine Liste mit offenen Entscheidungen und eine Checkliste vor dem Start.",
-        "blur": "data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vWTZAAAAA==",
+        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoQAAoAA4BaJZwCdAFAAAD+87Gn/WoAAAA=",
         "caption": "„Today“, die Startseite des selbst gebauten CMS: was live ist, was eine Entscheidung braucht und was vor dem Start noch fehlt. Beispieldaten."
       },
       {
-        "src": "/media/222f69f3-1a0c-4b48-8db7-de8c638a40cf.png",
-        "srcset": "/media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-480w.webp 480w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-768w.webp 768w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1200w.webp 1200w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1600w.webp 1600w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-2400w.webp 2400w",
+        "src": "/media/2c50c09f-4cc4-402c-a92c-95bee0dea778.png",
+        "srcset": "/media/2c50c09f-4cc4-402c-a92c-95bee0dea778-480w.webp 480w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-768w.webp 768w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1200w.webp 1200w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1600w.webp 1600w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-2400w.webp 2400w",
         "sources": [
           {
             "type": "image/avif",
-            "srcset": "/media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-480w.avif 480w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-768w.avif 768w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1200w.avif 1200w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1600w.avif 1600w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-2400w.avif 2400w"
+            "srcset": "/media/2c50c09f-4cc4-402c-a92c-95bee0dea778-480w.avif 480w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-768w.avif 768w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1200w.avif 1200w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1600w.avif 1600w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-2400w.avif 2400w"
           },
           {
             "type": "image/webp",
-            "srcset": "/media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-480w.webp 480w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-768w.webp 768w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1200w.webp 1200w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-1600w.webp 1600w, /media/222f69f3-1a0c-4b48-8db7-de8c638a40cf-2400w.webp 2400w"
+            "srcset": "/media/2c50c09f-4cc4-402c-a92c-95bee0dea778-480w.webp 480w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-768w.webp 768w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1200w.webp 1200w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-1600w.webp 1600w, /media/2c50c09f-4cc4-402c-a92c-95bee0dea778-2400w.webp 2400w"
           }
         ],
         "width": 3840,
         "height": 2400,
         "alt": "Drei Bildschirme des Admins auf dem Handy, dunkel: „Today“ mit offenen Entscheidungen, die Ansicht „Conversations“ des Assistenten mit einem offenen Verlauf und die Ansicht „Now“ mit den Ausgaben von heute.",
-        "blur": "data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAoAA4BaJaQAA3AA/vT6Z4hwAA==",
+        "blur": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoQAAoAA4BaJZwCdAFAAAD+8zOr5hhGUAA=",
         "caption": "Das ganze CMS funktioniert auf dem Handy, bis zum Verlauf und zu den Kosten des Assistenten. Beispieldaten."
       }
     ],
@@ -486,6 +486,6 @@
       "en": "/en/work/portfolio",
       "de": "/de/work/portfolio"
     },
-    "updatedAt": "2026-11-30T12:05:22.348Z"
+    "updatedAt": "2026-12-08T09:31:41.796Z"
   }
 }
