@@ -8,35 +8,45 @@ import {
   type SignInStep,
 } from "../../admin/components/sign-in-form.component";
 
-/** One plain form under the site's wordmark and its full stop (plan 5, U8). */
+/**
+ * One centred form in a card, under the site's icon and above its wordmark (plan 5, U8; centred
+ * 2026-12-08). The icon is the favicon itself, which follows the system's light or dark.
+ */
 @Component({
   selector: "app-admin-login",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SignInFormComponent],
   host: { class: "block" },
   template: `
-    <main class="flex min-h-screen items-center justify-center px-4 py-12">
-      <div class="flex w-full max-w-sm flex-col gap-6">
-        <p class="m-0 text-sm font-semibold text-foreground">
+    <main class="flex min-h-dvh items-center justify-center px-4 py-12">
+      <div class="flex w-full max-w-sm flex-col items-center gap-8">
+        <div class="flex flex-col items-center gap-5 text-center">
+          <img src="/favicon.svg" alt="" width="48" height="48" class="size-12" />
+          <div class="flex flex-col gap-2">
+            <h1 class="m-0 text-page-title text-foreground">
+              {{ step() === "credentials" ? "Sign in" : "Two-factor code" }}
+            </h1>
+            <p class="m-0 text-hint text-muted-foreground">
+              {{
+                step() === "credentials"
+                  ? "The admin of alirezarastineh.me."
+                  : "Enter the 6-digit code from your authenticator, or a recovery code."
+              }}
+            </p>
+          </div>
+        </div>
+        <div class="surface-card w-full p-6">
+          <app-sign-in-form
+            [(step)]="step"
+            (codeNeeded)="session.adopt(null, true)"
+            (signedIn)="enter($event)"
+            (startedOver)="startOver()"
+          />
+        </div>
+        <p class="m-0 text-hint text-faint-foreground">
           <span translate="no">Alireza Rastineh</span
           ><span class="text-signal" aria-hidden="true">.</span>
         </p>
-        <div class="flex flex-col gap-1">
-          <h1 class="m-0 text-page-title text-foreground">
-            {{ step() === "credentials" ? "Sign in" : "Two-factor code" }}
-          </h1>
-          @if (step() === "totp") {
-            <p class="m-0 text-hint text-muted-foreground">
-              Enter the 6-digit code from your authenticator, or a recovery code.
-            </p>
-          }
-        </div>
-        <app-sign-in-form
-          [(step)]="step"
-          (codeNeeded)="session.adopt(null, true)"
-          (signedIn)="enter($event)"
-          (startedOver)="startOver()"
-        />
       </div>
     </main>
   `,

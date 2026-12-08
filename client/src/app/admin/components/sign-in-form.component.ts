@@ -102,9 +102,10 @@ const ERROR_COPY: Record<string, string> = {
     } @else {
       <form [formGroup]="totp" (ngSubmit)="submitTotp()" class="flex flex-col gap-4">
         @if (!useRecovery()) {
-          <div hlmField class="items-center">
-            <label hlmFieldLabel [for]="idPrefix() + 'code'" class="self-start">Code</label>
-            <!-- Submits itself on the sixth digit; no need to reach for the button. -->
+          <div hlmField>
+            <label hlmFieldLabel [for]="idPrefix() + 'code'" class="justify-center">Code</label>
+            <!-- Submits itself on the sixth digit; no need to reach for the button. A field's
+                 children are full width, so the slots centre within it. -->
             <brn-input-otp
               hlmInputOtp
               [inputId]="idPrefix() + 'code'"
@@ -112,12 +113,21 @@ const ERROR_COPY: Record<string, string> = {
               autofocus
               formControlName="code"
               (completed)="submitTotp()"
+              class="justify-center"
             >
-              <div hlmInputOtpGroup>
-                @for (slot of slots; track slot) {
-                  <hlm-input-otp-slot [index]="slot" />
+              @for (half of halves; track $index) {
+                @if (!$first) {
+                  <span class="h-px w-3 bg-border-strong" aria-hidden="true"></span>
                 }
-              </div>
+                <div hlmInputOtpGroup>
+                  @for (slot of half; track slot) {
+                    <hlm-input-otp-slot
+                      [index]="slot"
+                      class="h-12 w-11 font-data text-lg pointer-coarse:h-12 pointer-coarse:w-11 pointer-coarse:text-lg"
+                    />
+                  }
+                </div>
+              }
               <!-- Brain 1.9 renders no input of its own (numeric, one-time-code by default).
                    Last, so it lies over the slots and takes the clicks. -->
               <input brnInputOtpInput />
@@ -133,7 +143,7 @@ const ERROR_COPY: Record<string, string> = {
               spellcheck="false"
               placeholder="ABCDE-FGHJK"
               formControlName="code"
-              class="font-data uppercase"
+              class="text-center font-data uppercase"
             />
           </div>
         }
@@ -181,7 +191,11 @@ export class SignInFormComponent implements OnInit {
    * a six-slot OTP input cannot hold — so it switches to a plain field.
    */
   protected readonly useRecovery = signal(false);
-  protected readonly slots = [0, 1, 2, 3, 4, 5];
+  /** The six slots in two halves of three, which read and compare more easily. */
+  protected readonly halves = [
+    [0, 1, 2],
+    [3, 4, 5],
+  ];
   protected readonly busy = signal(false);
   protected readonly error = signal("");
 
