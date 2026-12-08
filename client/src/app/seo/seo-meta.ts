@@ -170,6 +170,8 @@ export function homeJsonLd(content: AppContent, locale: Locale, origin: string):
   const personId = `${origin}/#person`;
   const websiteId = `${origin}/#website`;
   const url = pageUrl(origin, locale);
+  const image = absoluteImage(origin, content.identity.avatar);
+  const { city, country } = content.identity.location;
 
   return {
     "@context": "https://schema.org",
@@ -190,8 +192,29 @@ export function homeJsonLd(content: AppContent, locale: Locale, origin: string):
         name: content.identity.name,
         alternateName: content.identity.handle,
         url,
+        ...(image ? { image } : {}),
         jobTitle: content.ui.profile.role,
         email: `mailto:${content.identity.contactEmail}`,
+        ...(city
+          ? {
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: city,
+                addressCountry: country || undefined,
+              },
+            }
+          : {}),
+        // Current jobs only; an education entry's org may name the field, not a school, so no alumniOf.
+        worksFor: content.experiences
+          .filter((e) => e.kind === "work" && e.period.end === null)
+          .map((e) => ({ "@type": "Organization", name: e.org.name, url: e.org.url || undefined })),
+        hasCredential: content.experiences
+          .filter((e) => e.kind === "education")
+          .map((e) => ({
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "degree",
+            name: `${e.title} ${e.org.name}`,
+          })),
         sameAs: content.socials.map((s) => s.href).filter((href) => /^https?:\/\//i.test(href)),
         knowsAbout: [...new Set(content.skills.flatMap((s) => s.items))].slice(0, 30),
       },
