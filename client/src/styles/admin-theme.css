@@ -54,7 +54,8 @@
     --ring: var(--accent-orange);
     --scrim: rgb(0 0 0 / 65%);
 
-    /* The unsaved trace and the Publish fill; never text. */
+    /* The unsaved trace and the Publish fill; never text. `--accent-orange` is the same brass for
+       text and the focus ring: two names for two jobs, near-identical in dark on purpose. */
     --signal: #d1a857;
     --signal-foreground: #080f19;
     --accent-orange: #d2ad60;
