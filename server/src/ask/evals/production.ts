@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
 import { getDb } from "../../db/client.js";
 import { aiCorpusSnapshots, aiEvalCases, aiMessages } from "../../db/schema.js";
 import type { AskCorpus } from "../corpus/index.js";
-import { askCorpusFromSnapshot, type CorpusSnapshot } from "../corpus/snapshots.js";
+import { askCorpusFromSnapshot } from "../corpus/snapshots.js";
 import type { ToolName } from "../tools.js";
 import type { EvalCase } from "./cases.js";
 import { runEvals, type CaseResult, type EvalOptions } from "./run.js";
@@ -167,9 +167,7 @@ export async function snapshotCorpora(keys: readonly string[]): Promise<Map<stri
     .select()
     .from(aiCorpusSnapshots)
     .where(inArray(aiCorpusSnapshots.key, [...new Set(keys)]));
-  return new Map(
-    rows.map((row) => [row.key, askCorpusFromSnapshot(row as unknown as CorpusSnapshot)]),
-  );
+  return new Map(rows.map((row) => [row.key, askCorpusFromSnapshot(row)]));
 }
 
 /**

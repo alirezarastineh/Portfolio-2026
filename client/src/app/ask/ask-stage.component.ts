@@ -397,8 +397,8 @@ export class AskStageComponent {
     // Through the site's server, so the transfer cache replays it and the browser asks nothing.
     if (!this.launcher.questions()) {
       this.http.get<AskEntryState>("/api/v2/ask-questions").subscribe({
-        next: ({ state, suggestions, scorecard }) => {
-          this.launcher.questions.set(suggestions ?? {});
+        next: ({ state, suggestions = {}, scorecard }) => {
+          this.launcher.questions.set(suggestions);
           if (scorecard !== undefined) {
             this.launcher.scorecard.set(scorecard);
           }

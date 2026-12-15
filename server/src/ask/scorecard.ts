@@ -112,6 +112,20 @@ export function recordedRun(baseline: Baseline, deployed: string): RecordedRun {
   };
 }
 
+/** What the window holds before anyone has asked: one row of zeros. */
+const EMPTY_CHECKS = {
+  asked: 0,
+  failed: 0,
+  citing: 0,
+  verified: 0,
+  repaired: 0,
+  figures: 0,
+  shown: 0,
+  shownMedian: null,
+  judged: 0,
+  faithfulMedian: null,
+};
+
 const share = (part: number, whole: number): Share =>
   whole >= SCORECARD_MINIMUM ? { share: part / whole, n: whole } : null;
 
@@ -127,7 +141,7 @@ export async function liveChecks(
   const shown = sql`(${aiMessages.signals} ->> 'shownMs')::float8`;
   const sampled = sql`${aiMessages.judge} ->> 'pick' = 'sample'`;
   const faithfulness = sql`(${aiMessages.judge} ->> 'faithfulness')::float8`;
-  const [row] = await getDb()
+  const [counts = EMPTY_CHECKS] = await getDb()
     .select({
       asked: sql<number>`count(*)::int`,
       failed: sql<number>`(count(*) filter (where ${failed}))::int`,
@@ -146,18 +160,6 @@ export async function liveChecks(
     })
     .from(aiMessages)
     .where(and(VISITOR_ANSWER, gte(aiMessages.createdAt, since)));
-  const counts = row ?? {
-    asked: 0,
-    failed: 0,
-    citing: 0,
-    verified: 0,
-    repaired: 0,
-    figures: 0,
-    shown: 0,
-    shownMedian: null,
-    judged: 0,
-    faithfulMedian: null,
-  };
   const answers = counts.asked - counts.failed;
   const enough = answers >= SCORECARD_MINIMUM;
 
