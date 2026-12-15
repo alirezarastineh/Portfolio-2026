@@ -11,7 +11,7 @@ import type { CorpusDocument } from "./build.js";
  */
 
 /** Short and stable, so citations stay cheap: `faq:3f2a9c1b@en`. */
-export function faqDocId(id: string, locale: Locale): string {
+function faqDocId(id: string, locale: Locale): string {
   return `faq:${id.replaceAll("-", "").slice(0, 8)}@${locale}`;
 }
 

@@ -33,7 +33,7 @@ import { CALL, type Failure, type Lead, type SkillJob } from "./skill.js";
  */
 
 /** One candidate: its best draft, what that still fails, the drafts written for it, its lead. */
-export interface Candidate {
+interface Candidate {
   text: string;
   failures: Failure[];
   drafts: number;
@@ -142,7 +142,7 @@ async function attemptRepair(
 }
 
 /** A candidate: drafted, gated, repaired from its failures; the best draft when none passes. */
-export function repaired(
+function repaired(
   model: LanguageModel,
   job: SkillJob,
   lead?: Lead,
@@ -196,7 +196,7 @@ async function judgeOnce(
  * fewer than two passing, or no judge, no judge call. A lead that could not
  * be drafted is left out, logged; none drafted throws.
  */
-export async function explore(models: SkillModels, job: SkillJob): Promise<Candidate[]> {
+async function explore(models: SkillModels, job: SkillJob): Promise<Candidate[]> {
   const settled = await Promise.allSettled(
     job.leads.map((lead) => repaired(models.writer, job, lead, models.signal)),
   );
@@ -252,7 +252,7 @@ export async function explore(models: SkillModels, job: SkillJob): Promise<Candi
  * revision, kept only if it passes them too. A critic that fails leaves the
  * draft unchecked (null).
  */
-export async function critique(
+async function critique(
   models: SkillModels,
   job: SkillJob,
   draft: Candidate,

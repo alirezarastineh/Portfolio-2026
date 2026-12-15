@@ -20,7 +20,7 @@ export const IP_EMAIL_LIMIT = 5;
 export const TOTP_LIMIT = 5;
 /** A password or code asked again in a signed-in session: per user, as it needs a full session. */
 export const REAUTH_LIMIT = 5;
-export const WINDOW_MS = 15 * 60 * 1000;
+const WINDOW_MS = 15 * 60 * 1000;
 
 const PRUNE_INTERVAL_MS = 60 * 60 * 1000;
 const RETENTION_MS = 24 * 60 * 60 * 1000;
@@ -87,7 +87,7 @@ export function backoffDelayMs(failures: number): number {
   return Math.min(2 ** failures * 100, 2000);
 }
 
-export async function pruneAuthAttempts(): Promise<void> {
+async function pruneAuthAttempts(): Promise<void> {
   await getDb()
     .delete(authAttempts)
     .where(lt(authAttempts.occurredAt, new Date(Date.now() - RETENTION_MS)));

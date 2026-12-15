@@ -46,5 +46,3 @@ export const copilotInput = z.discriminatedUnion("task", [
   altInput,
   describeInput,
 ]);
-
-export type CopilotInput = z.infer<typeof copilotInput>;

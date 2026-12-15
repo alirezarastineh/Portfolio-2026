@@ -1,14 +1,14 @@
 import type { Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 
-export const SESSION_COOKIE = "pf_sid";
-export const CSRF_COOKIE = "pf_csrf";
+const SESSION_COOKIE = "pf_sid";
+const CSRF_COOKIE = "pf_csrf";
 
 /**
  * Matches the session idle window, so an unused cookie dies with the session.
  * `loadSession` re-issues it as the window slides, so activity keeps it alive.
  */
-export const SESSION_COOKIE_MAX_AGE = 8 * 60 * 60;
+const SESSION_COOKIE_MAX_AGE = 8 * 60 * 60;
 
 interface CookieOptions {
   path: string;

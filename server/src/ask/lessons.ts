@@ -16,7 +16,7 @@ import { isHelpful, rephrased, type OutcomeRow } from "./outcomes.js";
  * book's starting points.
  */
 
-export const TRIGGER_RULES = {
+const TRIGGER_RULES = {
   /** Visitor answers kept, at least. */
   minAnswers: 60,
   /** Answers newer than the latest insights' newest, at least. */
@@ -123,7 +123,7 @@ export function inScope(question: string, scope: readonly string[]): boolean {
   return contentWords(question).some((word) => scope.some((s) => sameWord(word, s)));
 }
 
-export interface Rates {
+interface Rates {
   answers: number;
   unknown: number;
   down: number;

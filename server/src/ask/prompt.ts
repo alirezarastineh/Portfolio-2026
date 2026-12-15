@@ -110,7 +110,7 @@ const CAREFUL_EXTRA: Partial<Record<Sensitivity, string>> = {
     "\n- A published fact about one kind of pay answers only that kind: freelance rates are not a salary. When the visitor asks about a kind that is not published, say so and offer `contact`, even if another kind is.",
 };
 
-export function carefulInstruction(topic: Sensitivity): string {
+function carefulInstruction(topic: Sensitivity): string {
   return `# Careful topic\nThe visitor's latest message touches ${CAREFUL_TOPICS[topic]}. ${CAREFUL_LEAD}:\n- Answer only with facts the profile or the FAQ states, each cited. Do not infer, estimate, give ranges or say what is usual.\n- If neither states it, say it is not published and offer the \`contact\` command.${CAREFUL_EXTRA[topic] ?? ""}\n- Never share personal details of anyone else.`;
 }
 

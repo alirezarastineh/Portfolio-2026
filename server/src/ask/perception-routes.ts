@@ -121,7 +121,7 @@ perceptionRouter.get(
 const ids = (max: number) => z.array(z.string().trim().min(1).max(160)).max(max);
 
 /** What changed, for the audit log: `promoted +a −b; demoted +c`. */
-export function describeTierChange(before: CorpusTiers, after: CorpusTiers): string {
+function describeTierChange(before: CorpusTiers, after: CorpusTiers): string {
   const part = (name: keyof CorpusTiers) => {
     const added = after[name].filter((id) => !before[name].includes(id));
     const removed = before[name].filter((id) => !after[name].includes(id));

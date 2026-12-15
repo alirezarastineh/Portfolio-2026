@@ -14,7 +14,7 @@ import {
 import { payloadVersion, upcast, upcastDocs } from "./upcast.js";
 
 /** A long-form body that publishing would add, change or take off the site. */
-export interface DocChange {
+interface DocChange {
   key: string;
   change: "added" | "removed" | "changed";
   draft: Doc | null;

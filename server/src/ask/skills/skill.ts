@@ -53,7 +53,7 @@ export interface Lead {
 }
 
 /** A second model's reading of a draft against its source (the translation critic). */
-export interface CriticBrief {
+interface CriticBrief {
   instructions: string;
   source: string;
 }

@@ -22,7 +22,7 @@ import { getDb } from "../db/client.js";
 import { contentPointers, contentVersionDocs, contentVersions } from "../db/schema.js";
 
 /** The live version for a locale, upcast to v2 and cached. */
-export async function loadPublished(locale: Locale): Promise<PublishedEntry | null> {
+async function loadPublished(locale: Locale): Promise<PublishedEntry | null> {
   const cached = getCached(locale);
   if (cached) {
     return cached;
@@ -63,7 +63,7 @@ export async function loadPublished(locale: Locale): Promise<PublishedEntry | nu
 }
 
 /** One doc of the live version, or null when it has none by that key. */
-export async function loadPublishedDoc(
+async function loadPublishedDoc(
   locale: Locale,
   entry: PublishedEntry,
   key: string,

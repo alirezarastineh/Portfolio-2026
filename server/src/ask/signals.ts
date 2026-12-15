@@ -64,7 +64,7 @@ export type FeedbackReason = (typeof FEEDBACK_REASONS)[number];
 export const SIGNALS_PER_HOUR = 240;
 
 /** The most sessions the limiter remembers at once: its memory stays bounded under a flood. */
-export const SIGNAL_SESSIONS = 10_000;
+const SIGNAL_SESSIONS = 10_000;
 
 const HOUR_MS = 3_600_000;
 

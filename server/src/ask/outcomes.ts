@@ -44,9 +44,9 @@ export interface OutcomeRow {
 
 /** A near-duplicate question this soon after an answer means the answer did not land. */
 export const REPHRASE_WINDOW_MS = 2 * 60 * 1000;
-export const REPHRASE_SIMILARITY = 0.5;
+const REPHRASE_SIMILARITY = 0.5;
 /** A primary metric that moved less than this in each of two weekly reviews is flat. */
-export const FLAT_WITHIN = 0.01;
+const FLAT_WITHIN = 0.01;
 
 const STOPWORDS = new Set(
   "a an and are be can de der die das did do does for his he in is it of on or the to und was what where which who with you".split(
@@ -55,7 +55,7 @@ const STOPWORDS = new Set(
 );
 
 /** A question's content words: lowercased, no punctuation, no stopwords or single letters. */
-export function questionWords(text: string): Set<string> {
+function questionWords(text: string): Set<string> {
   return new Set(
     text
       .toLowerCase()

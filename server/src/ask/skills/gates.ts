@@ -588,4 +588,4 @@ export function notAnInstruction<P>(): Gate<P> {
   };
 }
 
-export { numbersOf, type Figure } from "../figures.js";
+export { numbersOf } from "../figures.js";

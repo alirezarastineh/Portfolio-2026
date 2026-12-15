@@ -17,7 +17,7 @@ import type { AiSettings } from "./settings.js";
  */
 
 /** Which line a resting feature reached: the whole budget, the visitors' reserve, its own cap. */
-export type SpendLine = "budget" | "reserve" | "cap";
+type SpendLine = "budget" | "reserve" | "cap";
 
 export type Availability =
   | { state: "ok"; deepAllowed: boolean; spentUsd: number; budgetUsd: number }
@@ -31,7 +31,7 @@ export interface Spend {
 }
 
 /** At this share of the budget the deep model is switched off for the day. */
-export const DEEP_CUTOFF = 0.8;
+const DEEP_CUTOFF = 0.8;
 
 export function utcDay(at = new Date()): string {
   return at.toISOString().slice(0, 10);
@@ -48,7 +48,7 @@ const dayTotal = (day: string) =>
  * writer fills (an API from before this phase too, earlier on a deploy day).
  * The terminal never needs its own share, so its hot path stays one query.
  */
-export async function spendToday(feature: Feature, at = new Date()): Promise<Spend> {
+async function spendToday(feature: Feature, at = new Date()): Promise<Spend> {
   const day = utcDay(at);
   if (feature === "terminal") {
     const [total] = await dayTotal(day);
@@ -293,7 +293,7 @@ export const MAP_RATE = { perHour: 120, perDay: 1000 } as const;
  * questions': a match neither uses up a visitor's questions nor is let
  * through by them. Its cap bounds what it costs.
  */
-export const MATCH_RATE = { sessionPerHour: 3, ipPerDay: 6 } as const;
+const MATCH_RATE = { sessionPerHour: 3, ipPerDay: 6 } as const;
 
 /** An hourly and a daily limit on one per-address bucket. */
 function checkBucket(

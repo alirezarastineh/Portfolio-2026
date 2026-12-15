@@ -27,7 +27,7 @@ import type { AnswerTrace, TraceStep } from "./trace.js";
  * in the document's spelling. The journal outlives the answers' 90 days.
  */
 
-export const HYPOTHESES = [
+const HYPOTHESES = [
   "content-missing",
   "retrieval-miss",
   "context-unused",
@@ -38,7 +38,7 @@ export const HYPOTHESES = [
 ] as const;
 export type HypothesisId = (typeof HYPOTHESES)[number];
 
-export const HYPOTHESIS_TITLES: Record<HypothesisId, string> = {
+const HYPOTHESIS_TITLES: Record<HypothesisId, string> = {
   "content-missing": "Content missing",
   "retrieval-miss": "Retrieval miss",
   "context-unused": "Context clipped or unused",
@@ -49,7 +49,7 @@ export const HYPOTHESIS_TITLES: Record<HypothesisId, string> = {
 };
 
 /** What went wrong, most telling first: an entry's category is the first one present. */
-export const SYMPTOMS = [
+const SYMPTOMS = [
   "failed",
   "leak",
   "unknown",
@@ -85,7 +85,7 @@ export type FixType = (typeof FIX_TYPES)[number];
 export const JOURNAL_STATUSES = ["proposed", "accepted", "fixed", "retired"] as const;
 export type JournalStatus = (typeof JOURNAL_STATUSES)[number];
 
-export type Experiment =
+type Experiment =
   | "locate"
   | "live"
   | "position"
@@ -101,7 +101,7 @@ export type Experiment =
   | "replay"
   | "visitor";
 
-export interface Evidence {
+interface Evidence {
   experiment: Experiment;
   /** For the hypothesis, or against it. */
   supports: boolean;
@@ -109,7 +109,7 @@ export interface Evidence {
   observation: string;
 }
 
-export interface HypothesisResult {
+interface HypothesisResult {
   id: HypothesisId;
   evidence: Evidence[];
   supporting: number;
@@ -124,9 +124,9 @@ export interface HypothesisResult {
  * the cut (`held`) or one of them only past it (`rest`), or cut short with no
  * word matched to place (`clipped`: a document the admin named).
  */
-export type Position = "whole" | "held" | "rest" | "clipped" | "handle";
+type Position = "whole" | "held" | "rest" | "clipped" | "handle";
 
-export interface Located {
+interface Located {
   id: string;
   /** Named by the admin rather than found by its words. */
   named: boolean;
@@ -143,7 +143,7 @@ export interface Located {
 }
 
 /** The context the answer failed in (the book's first field): ids and flags only. */
-export interface DiagnosisContext {
+interface DiagnosisContext {
   /** The page's language, and the language of the core the answer read. */
   locale: Locale;
   reading: Locale;
@@ -256,7 +256,7 @@ export interface DiagnosisInput {
 }
 
 /** A document holds the fact when it has this share of the question's word weight. */
-export const LOCATED_SHARE = 0.6;
+const LOCATED_SHARE = 0.6;
 /** The documents looked at: the first of the search's ranking. */
 const CANDIDATES = 8;
 const MAX_WORDS = 12;
@@ -342,7 +342,7 @@ const ENDINGS = [
  * `relocating` and `relocation`, `Kündigungsfrist` and `Kündigungsfristen`,
  * and keeps a word inside a longer one apart ("Atlas" is not "Atlassian").
  */
-export function stem(word: string): string {
+function stem(word: string): string {
   let w = word;
   for (let pass = 0; pass < 3; pass++) {
     if (w.length > 4 && /ie[sd]$/.test(w)) {
@@ -1324,7 +1324,7 @@ const succeeded = (r: ReplayResult, located: Located | null) =>
  * fact's document and still fails says the model was not the cause (and, the
  * deep chain, not the route either).
  */
-export function replayFindings(
+function replayFindings(
   replay: ReplayRecord,
   located: Located | null,
   addedSince: string | null,

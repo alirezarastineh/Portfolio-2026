@@ -18,7 +18,7 @@ import { paidItems } from "./paid.js";
 import type { WorkFn } from "./runner.js";
 import { getRun } from "./store.js";
 
-export const NO_VISITOR_JUDGE =
+const NO_VISITOR_JUDGE =
   "No judge may read visitor answers: SERVER_AI_JUDGE_MODELS must name a model that already answers visitors.";
 const JUDGE_DOWN = "The judge stopped answering (quota or outage); resume the run once it is back.";
 
@@ -165,7 +165,7 @@ async function judgeKeys(keys: readonly string[], ctx: JudgeContext, index = 0):
 }
 
 /** A nightly run's params, or null for a calibration run. */
-export function nightlyParams(params: unknown): NightlyParams | null {
+function nightlyParams(params: unknown): NightlyParams | null {
   const p = params as Partial<NightlyParams> | null;
   return p?.nightly === true && Array.isArray(p.picks) ? (p as NightlyParams) : null;
 }

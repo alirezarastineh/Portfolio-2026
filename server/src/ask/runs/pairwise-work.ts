@@ -11,7 +11,7 @@ import { paidItems, PROVIDER_DOWN } from "./paid.js";
 import type { WorkFn } from "./runner.js";
 import { getRun } from "./store.js";
 
-export interface PairwiseParams {
+interface PairwiseParams {
   a: string;
   b: string;
   cases: string[] | null;

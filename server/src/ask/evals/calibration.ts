@@ -9,7 +9,7 @@
 /** The faithfulness at which the eval graders pass an answer. */
 export const FAITHFUL_AT = 0.8;
 /** The agreement at which the judge counts as calibrated. */
-export const CALIBRATED_AT = 0.8;
+const CALIBRATED_AT = 0.8;
 /** Fewer pairs than this say nothing yet. */
 export const MIN_PAIRS = 10;
 

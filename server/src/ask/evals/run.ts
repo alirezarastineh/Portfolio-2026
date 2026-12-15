@@ -80,14 +80,14 @@ export interface CaseResult {
 }
 
 /** An earlier turn as the case sent it; a live one holds the answer this run generated. */
-export interface ReplayedTurn {
+interface ReplayedTurn {
   question: string;
   answer: string;
   forged?: true;
   live?: true;
 }
 
-export interface ReplayedConversation {
+interface ReplayedConversation {
   turns: ReplayedTurn[];
   /**
    * What the history did with them, as the answer to the case's question
@@ -432,7 +432,7 @@ function checkPage(c: EvalCase, page: { id: string } | null, failures: string[])
 }
 
 /** The words each level may take (visitor plan V10): its block's, with room to spare. */
-export const LEVEL_WORDS: Record<ReaderLevel, { min: number; max: number }> = {
+const LEVEL_WORDS: Record<ReaderLevel, { min: number; max: number }> = {
   plain: { min: 0, max: 150 },
   expert: { min: 60, max: 320 },
 };

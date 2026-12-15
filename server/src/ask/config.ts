@@ -122,11 +122,6 @@ function read<T>(name: string, schema: z.ZodType<T>, fallback: T, errors: string
 
 let cached: AskConfig | undefined;
 
-/** Forgets the parsed config (tests, which change env between cases). */
-export function resetAskConfig(): void {
-  cached = undefined;
-}
-
 export function getAskConfig(): AskConfig {
   cached ??= parseAskConfig();
   return cached;

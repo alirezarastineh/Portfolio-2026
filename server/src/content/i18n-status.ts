@@ -16,7 +16,7 @@ import {
 import type { DbExecutor } from "./build.js";
 import type { Locale } from "./schema.js";
 
-export type I18nKind = "project" | "experience" | "post" | "skill" | "faq" | "section";
+type I18nKind = "project" | "experience" | "post" | "skill" | "faq" | "section";
 
 /** One thing that exists in both languages, and how far the German lags. */
 export interface I18nItem {

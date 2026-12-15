@@ -50,7 +50,7 @@ export interface PerceptionRow {
  */
 export type FetchKind = "whole" | "rest" | "handle" | "unknown";
 
-export interface StepCache {
+interface StepCache {
   steps: number;
   input: number;
   cached: number;
@@ -58,7 +58,7 @@ export interface StepCache {
   hits: number;
 }
 
-export interface DocumentAccess {
+interface DocumentAccess {
   id: string;
   /** Answers that fetched it with `get_document`. */
   fetched: number;
@@ -67,7 +67,7 @@ export interface DocumentAccess {
 }
 
 /** The measures over a set of answers. */
-export interface PerceptionSlice {
+interface PerceptionSlice {
   answers: number;
   cache: { first: StepCache; later: StepCache };
   fetches: Record<FetchKind, number>;
@@ -468,7 +468,7 @@ export const TIER_RULES = {
 
 const DEMOTABLE = new Set(["project", "post", "cv"]);
 
-export interface TierSuggestion {
+interface TierSuggestion {
   id: string;
   title: string;
   fetched: number;

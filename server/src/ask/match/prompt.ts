@@ -26,7 +26,7 @@ export const MATCH_PASSAGES = 3;
 export const MATCH_ROW_WORDS = 40;
 export const MATCH_SUMMARY_WORDS = 80;
 
-export const MATCH_STATUSES = ["evidence", "partial", "not-published"] as const;
+const MATCH_STATUSES = ["evidence", "partial", "not-published"] as const;
 export type MatchStatus = (typeof MATCH_STATUSES)[number];
 
 const LANGUAGE: Record<Locale, string> = { en: "English", de: "German" };

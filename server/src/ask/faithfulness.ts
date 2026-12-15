@@ -18,7 +18,7 @@ export interface JudgedRow {
   pick: NightlyPick | null;
 }
 
-export interface JudgedStats {
+interface JudgedStats {
   judged: number;
   /** Means; null with none judged. */
   faithfulness: number | null;

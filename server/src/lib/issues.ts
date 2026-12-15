@@ -24,7 +24,7 @@ function plural(n: number, one: string, many: string): string {
  * have >=1 characters"); the admin sees these instead. Messages a schema set
  * itself ("a date as YYYY-MM-DD", "must contain {n}") are kept as they are.
  */
-export function issueMessage(issue: ZodIssue): string {
+function issueMessage(issue: ZodIssue): string {
   switch (issue.code) {
     case "too_small": {
       const min = Number(issue.minimum);

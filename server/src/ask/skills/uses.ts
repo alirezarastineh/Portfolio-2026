@@ -18,7 +18,7 @@ export type SkillOutcome =
   | { id: string; outcome: "discarded"; distance?: number | null };
 
 /** Words as the editor counts them (`admin/copilot-ledger.ts` `wordsOf`): split on whitespace. */
-export const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 /**
  * A draft written: its id is the suggestion id. An abstention is decided at

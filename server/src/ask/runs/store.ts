@@ -15,13 +15,6 @@ export type RunKind = (typeof RUN_KINDS)[number];
 export type RunStatus = "queued" | "running" | "done" | "failed" | "cancelled" | "interrupted";
 export type ItemStatus = "pending" | "running" | "done" | "failed" | "unavailable";
 
-export interface RunProgress {
-  total: number;
-  done: number;
-  failed: number;
-  unavailable: number;
-}
-
 export type RunRow = typeof aiRuns.$inferSelect;
 export type ItemRow = typeof aiRunItems.$inferSelect;
 
@@ -145,7 +138,7 @@ export async function dearestItemUsd(run: Pick<RunRow, "id" | "kind" | "params">
   return rows[0]?.usd ?? 0;
 }
 
-export async function refreshProgress(runId: string): Promise<void> {
+async function refreshProgress(runId: string): Promise<void> {
   await getDb().execute(sql`
     update ai_runs r set
       progress = jsonb_build_object(

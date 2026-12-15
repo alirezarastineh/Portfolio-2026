@@ -149,7 +149,7 @@ export interface AnswerMetadata {
  * from a model that failed before its first chunk. Sent as a `data-status`
  * part the browser shows until the first words, never stored or replayed.
  */
-export interface FailoverStatus {
+interface FailoverStatus {
   code: "failover";
   /** The next model's place among the chain's callable ones. */
   position: number;
@@ -290,7 +290,7 @@ export function errorCode(error: unknown): "unavailable" | "timeout" | "error" {
   return "error";
 }
 
-export function resolveFinishReason(
+function resolveFinishReason(
   ending: "finished" | "aborted",
   record: Pick<AnswerRecord, "aborted" | "error" | "finishReason">,
 ): string {

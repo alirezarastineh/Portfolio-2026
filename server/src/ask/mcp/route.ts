@@ -37,7 +37,7 @@ import { countMcp } from "./usage.js";
 /** A request's body at most: JSON-RPC calls of a few hundred bytes. */
 export const MCP_BODY_LIMIT = 64 * 1024;
 
-export const SERVER_INFO: ServerInfo = {
+const SERVER_INFO: ServerInfo = {
   name: "alirezarastineh-portfolio",
   title: "Alireza Rastineh's portfolio (read-only)",
   version: "1.0.0",
@@ -49,7 +49,7 @@ const CAPABILITIES = { tools: { listChanged: false } };
 const CACHE = { ttlMs: 300_000, cacheScope: "public" };
 
 /** What an agent should know before it calls anything: what is here, and in which order to read. */
-export function instructionsFor(corpus: Pick<AskCorpus, "byId">): string {
+function instructionsFor(corpus: Pick<AskCorpus, "byId">): string {
   const owner = corpus.byId.get("profile@en")?.title ?? corpus.byId.get("profile@de")?.title;
   const whose = owner ? `${owner}'s` : "this";
   return [

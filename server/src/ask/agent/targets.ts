@@ -35,8 +35,8 @@ export const CONTENT_GOALS = ["translations", "alt", "seo"] as const;
 export type ContentGoal = (typeof CONTENT_GOALS)[number];
 
 /** In the order a run takes them: site-wide copy first, images last. */
-export const TARGET_KINDS = ["section", "project", "experience", "skill", "post", "media"] as const;
-export type TargetKind = (typeof TARGET_KINDS)[number];
+const TARGET_KINDS = ["section", "project", "experience", "skill", "post", "media"] as const;
+type TargetKind = (typeof TARGET_KINDS)[number];
 
 /** Where a draft goes. */
 export interface TargetRef {

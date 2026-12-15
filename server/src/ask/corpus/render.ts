@@ -31,7 +31,7 @@ export const CORE_LIMIT: Partial<Record<CorpusKind, number>> = {
 /** A promoted document is held whole, up to what `get_document` returns. */
 export const PROMOTED_CHARS = 12_000;
 /** A translation shorter than this share of the other version is incomplete. */
-export const COMPLETE_SHARE = 0.6;
+const COMPLETE_SHARE = 0.6;
 const COMPACT_DOC_CHARS = 420;
 const COMPACT_TOTAL_CHARS = 40_000;
 

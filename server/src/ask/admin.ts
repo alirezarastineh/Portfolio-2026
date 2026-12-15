@@ -193,7 +193,7 @@ const merged = (
  * what the public may read (the scorecard), as "key before → after": the
  * audit's reason for a save (plan phase 14).
  */
-export function fenceChanges(before: AiSettings, after: AiSettings): string[] {
+function fenceChanges(before: AiSettings, after: AiSettings): string[] {
   const changes: string[] = [];
   const note = (key: string, was: unknown, now: unknown) => {
     const beforeJson = JSON.stringify(was);

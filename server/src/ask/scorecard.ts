@@ -24,16 +24,16 @@ import { VISITOR_ANSWER } from "./outcome-rows.js";
  * is called, and it works with the assistant off.
  */
 
-export const SCORECARD_DAYS = 30;
+const SCORECARD_DAYS = 30;
 /** The fewest answers a figure needs before it is shown; below, "not enough answers yet". */
-export const SCORECARD_MINIMUM = 20;
+const SCORECARD_MINIMUM = 20;
 const CACHE_MS = 10 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** A share of `n` answers; null below the minimum. */
-export type Share = { share: number; n: number } | null;
+type Share = { share: number; n: number } | null;
 
-export interface RecordedCategory {
+interface RecordedCategory {
   name: string;
   cases: number;
   completed: number;
@@ -55,7 +55,7 @@ export type RecordedRun =
   /** Shipped on a waiver (its reason), or with neither a run nor a waiver (null). */
   | { measured: false; reason: string | null };
 
-export interface LiveChecks {
+interface LiveChecks {
   days: number;
   minimum: number;
   /** Visitors' questions answered in the window; the ones no model could answer are `unanswered`. */
@@ -86,7 +86,7 @@ export interface Scorecard {
 }
 
 const BUILT_IN = baselineOf(recorded, "the built-in eval baseline");
-export const DEPLOYED_PROMPT = `${PROMPT_VERSION}+${PROMPT_HASH}`;
+const DEPLOYED_PROMPT = `${PROMPT_VERSION}+${PROMPT_HASH}`;
 
 /** The recorded run of the deployed prompt, or why there is none. */
 export function recordedRun(baseline: Baseline, deployed: string): RecordedRun {
@@ -130,7 +130,7 @@ const share = (part: number, whole: number): Share =>
   whole >= SCORECARD_MINIMUM ? { share: part / whole, n: whole } : null;
 
 /** The window's figures, in one pass over the visitors' answers and one over the refusals. */
-export async function liveChecks(
+async function liveChecks(
   now = new Date(),
 ): Promise<{ live: LiveChecks; judged: { median: number | null; n: number } }> {
   const since = new Date(now.getTime() - SCORECARD_DAYS * DAY_MS);

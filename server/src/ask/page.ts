@@ -16,7 +16,7 @@ import { allowedPath } from "./tools.js";
 export const PAGE_CHARS = 160;
 
 /** How a core holds a document: all of it, cut short, or as a line in the other language's list. */
-export type Held = "whole" | "clipped" | "handle";
+type Held = "whole" | "clipped" | "handle";
 
 export interface PageDocument {
   /** The document the page shows, in the page's language. */
@@ -79,7 +79,7 @@ function handlesOf(
 }
 
 /** How the core read in `reading` holds `document` (perception.ts's `fetchKind`, named for a page). */
-export function heldIn(
+function heldIn(
   corpus: Pick<AskCorpus, "documents" | "layout">,
   document: CorpusDocument,
   reading: Locale,

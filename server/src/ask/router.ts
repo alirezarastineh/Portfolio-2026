@@ -20,7 +20,7 @@
  * decision is logged with its reason.
  */
 
-export type Route = "lite" | "deep";
+type Route = "lite" | "deep";
 
 /** What a sensitive question touches. */
 export type Sensitivity =

@@ -11,7 +11,7 @@ import { escapeHtml } from "./sanitize.js";
  * colour for what it marks, so code follows the page's theme.
  */
 
-export const CODE_THEMES = { dark: "github-dark-default", light: "github-light-default" } as const;
+const CODE_THEMES = { dark: "github-dark-default", light: "github-light-default" } as const;
 
 /** The site's colour for what each theme colour marks. The two themes mark the same things. */
 const CODE_ROLES: Record<string, readonly string[]> = {

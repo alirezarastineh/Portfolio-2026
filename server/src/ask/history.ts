@@ -22,7 +22,7 @@ import { countTokens } from "./tokens.js";
 
 export const ASK_MESSAGE_ID = /^[A-Za-z0-9_-]{8,64}$/;
 
-export interface AskMetadata {
+interface AskMetadata {
   createdAt?: number;
   sig?: string;
   [key: string]: unknown;

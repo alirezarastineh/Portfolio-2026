@@ -11,7 +11,7 @@ const ABSOLUTE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 /** Short-lived: it only unlocks the TOTP step. */
 const PENDING_TTL_MS = 5 * 60 * 1000;
 
-export interface SessionUser {
+interface SessionUser {
   id: string;
   email: string;
   totpEnrolled: boolean;
@@ -192,7 +192,7 @@ export async function listSessions(userId: string) {
 }
 
 /** Housekeeping: expired rows carry no value once they can no longer resolve. */
-export async function pruneSessions(): Promise<void> {
+async function pruneSessions(): Promise<void> {
   const now = new Date();
   await getDb()
     .delete(adminSessions)

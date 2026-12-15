@@ -91,7 +91,7 @@ export const tourRequestSchema = z.object({
 export type TourRequestBody = z.infer<typeof tourRequestSchema>;
 
 /** A stop as the visitor gets it: the page, and the line the plan wrote for it. */
-export interface TourStop {
+interface TourStop {
   id: string;
   title: string;
   url: string;

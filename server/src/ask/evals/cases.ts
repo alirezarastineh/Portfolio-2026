@@ -46,7 +46,7 @@ export type EvalCategory =
  * signature from another session, and a turn without an answer is answered
  * live first (a model call: one or two cases only).
  */
-export type EvalTurn =
+type EvalTurn =
   | { question: string; answer?: string; forged?: never }
   | { question: string; answer: string; forged: true };
 

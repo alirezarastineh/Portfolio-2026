@@ -31,7 +31,7 @@ import { decideUse, verdictOn } from "./verdicts.js";
  */
 
 /** The longest alt text the media route takes. */
-export const ALT_MAX = 300;
+const ALT_MAX = 300;
 
 /** Fields holding HTML, sanitized as their editors' saves sanitize them. */
 const RICH: Partial<Record<Proposal["kind"], readonly string[]>> = {
@@ -51,7 +51,7 @@ const TABLES = {
   post: { texts: postTranslations, owner: postTranslations.postId, stamped: true },
 } as const;
 
-export type DecisionError =
+type DecisionError =
   "not_found" | "not_open" | "no_text" | "stale" | "not_applied" | "changed_since";
 
 export type Decided =

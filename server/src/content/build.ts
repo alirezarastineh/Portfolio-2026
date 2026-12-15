@@ -628,9 +628,3 @@ export async function buildLocale(
   }
   return { core: core.data, docs: parsedDocs };
 }
-
-/** The core payload only — anything that needs no bodies. */
-export async function buildContent(db: DbExecutor, locale: Locale): Promise<AppContent> {
-  const built = await buildLocale(db, locale);
-  return built.core;
-}

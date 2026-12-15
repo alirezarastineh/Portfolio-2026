@@ -33,7 +33,7 @@ export type InspectRow = Pick<
   | "trace"
 >;
 
-export interface InspectTool {
+interface InspectTool {
   /** One of the assistant's tools; `unknown` for a name the model made up (model text). */
   name: ToolName | "unknown";
   /** The search words, the document id or the page path it asked for; absent for the rest. */
@@ -43,7 +43,7 @@ export interface InspectTool {
   chars: number;
 }
 
-export interface InspectStep {
+interface InspectStep {
   /** The model that answered the step, by its short name; null when none could. */
   model: string | null;
   /** Its time to the first token. */

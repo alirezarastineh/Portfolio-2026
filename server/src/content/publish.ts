@@ -61,7 +61,7 @@ export function builtChecksum(built: BuiltLocale): string {
 }
 
 /** Every uploaded file a payload references: `/media/<name>` anywhere in it. */
-export function mediaFilenamesIn(value: unknown): string[] {
+function mediaFilenamesIn(value: unknown): string[] {
   const names = new Set<string>();
   for (const match of JSON.stringify(value).matchAll(/\/media\/([A-Za-z0-9][A-Za-z0-9._-]*)/g)) {
     names.add(match[1]);
@@ -70,7 +70,7 @@ export function mediaFilenamesIn(value: unknown): string[] {
 }
 
 /** Asset ids behind a set of original or variant filenames; unknown names are ignored. */
-export async function assetIdsFor(
+async function assetIdsFor(
   db: DbExecutor,
   filenames: string[],
 ): Promise<{ ids: string[]; found: Set<string> }> {
@@ -92,7 +92,7 @@ export async function assetIdsFor(
   };
 }
 
-export interface PublishResult {
+interface PublishResult {
   locale: Locale;
   versionId: number;
   checksum: string;
@@ -124,7 +124,7 @@ export class PublicationError extends Error {
  * change rather than losing it. Never let it fail a publish that already
  * committed.
  */
-export async function notifyClientCache(locale?: Locale): Promise<void> {
+async function notifyClientCache(locale?: Locale): Promise<void> {
   const url = process.env.CONTENT_INVALIDATE_URL;
   const token = process.env.CONTENT_INVALIDATE_TOKEN;
   if (!url || !token) {
@@ -515,5 +515,3 @@ export async function rollbackToPublication(
   await notifyClientCache();
   return outcome;
 }
-
-export { CONTENT_SCHEMA_VERSION } from "./schema.js";

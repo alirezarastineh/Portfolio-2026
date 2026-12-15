@@ -60,7 +60,7 @@ export interface PairwiseCaseResult {
   usd: number;
 }
 
-export interface PairwiseTally {
+interface PairwiseTally {
   a: number;
   b: number;
   tie: number;

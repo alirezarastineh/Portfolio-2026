@@ -66,7 +66,7 @@ const FAQ_ANSWER_MAX = 3000;
 const clean = (text: string, max: number) => text.replaceAll(/\s+/g, " ").trim().slice(0, max);
 
 /** The source, read again; why not when it is gone. */
-export async function faqSource(
+async function faqSource(
   input: FaqSourceInput,
 ): Promise<FaqSource | { error: "unknown_topic" | "unknown_entry" | "question_gone" }> {
   const db = getDb();
@@ -170,7 +170,7 @@ async function openProposal(source: FaqSource): Promise<FaqProposal | null> {
 }
 
 /** What the admin reads for each drafted field. */
-export const FIELD_NAMES: Record<FaqDraftField, string> = {
+const FIELD_NAMES: Record<FaqDraftField, string> = {
   questionEn: "Question (EN)",
   questionDe: "Question (DE)",
   answerEn: "Answer (EN)",

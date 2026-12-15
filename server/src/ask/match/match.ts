@@ -67,8 +67,6 @@ export const matchRequestSchema = z.object({
   brief: z.string().max(MATCH_BRIEF_CHARS),
 });
 
-export type MatchRequestBody = z.infer<typeof matchRequestSchema>;
-
 /**
  * A brief's own careful words, beside the router's careful topics: a budget,
  * a salary, a rate (not a rate limit), pay, in English and German. Here only,
@@ -385,7 +383,7 @@ export function settleRows(
 }
 
 /** One step as it starts, for the stream's progress parts. */
-export type MatchStep =
+type MatchStep =
   | { step: "plan" }
   | { step: "search"; items: number }
   | { step: "write"; items: number; repair?: true }

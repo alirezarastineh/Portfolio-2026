@@ -86,7 +86,7 @@ function fromSource(lesson: Pick<Lesson, "source" | "topic" | "journalIds">, p: 
 }
 
 /** Why a new lesson for this proposal would not be kept; null when it would. */
-export function newLessonProblem(p: Pick<FaqProposal, "source" | "topic">): string | null {
+function newLessonProblem(p: Pick<FaqProposal, "source" | "topic">): string | null {
   if (p.source !== "insight" || !p.topic) {
     return JOURNAL_LESSON;
   }
@@ -193,7 +193,7 @@ async function linkEntry(tx: DbExecutor, journalId: string, faqId: string): Prom
 }
 
 /** What the admin reads of a proposal's source, for the audit log. */
-export function sourceLabel(p: Pick<FaqProposal, "source" | "topic" | "journalId">): string {
+function sourceLabel(p: Pick<FaqProposal, "source" | "topic" | "journalId">): string {
   return p.source === "insight"
     ? `the insight topic "${p.topic?.title ?? "?"}"`
     : `the journal entry ${p.journalId ?? "(deleted)"}`;
@@ -347,7 +347,7 @@ export async function rejectFaqProposal(id: string): Promise<FaqDecision> {
 const CANDIDATES = 200;
 
 /** A lesson an open proposal can be measured by: one from its source, not applied yet. */
-export interface CandidateLesson {
+interface CandidateLesson {
   id: string;
   statement: string;
 }

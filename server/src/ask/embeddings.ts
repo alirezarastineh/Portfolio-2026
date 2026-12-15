@@ -30,7 +30,7 @@ import { recordUsage } from "./usage.js";
  */
 
 /** Reciprocal Rank Fusion's constant (the book's, and the usual one). */
-export const RRF_K = 60;
+const RRF_K = 60;
 const BATCH = 100;
 const QUERY_CACHE = 500;
 /**

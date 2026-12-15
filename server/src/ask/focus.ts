@@ -14,7 +14,7 @@ import type { FocusBlock } from "./prompt.js";
  */
 
 /** The longest selection a request may send. */
-export const SELECTION_CHARS = 600;
+const SELECTION_CHARS = 600;
 
 /** Where a section, code block or selection is cut in its block. */
 export const EXCERPT_CHARS = 2000;

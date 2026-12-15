@@ -158,7 +158,7 @@ export function sniffDocument(buffer: Buffer): SniffedDocument | null {
  * Guards `GET /media/:name` — originals are `<uuid>.<ext>`, resized variants
  * `<uuid>-<width>w.<webp|avif>`.
  */
-export const MEDIA_FILENAME_PATTERN =
+const MEDIA_FILENAME_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(-\d+w)?\.(png|jpe?g|webp|avif|gif|pdf)$/;
 
 export function isSafeMediaFilename(name: string): boolean {

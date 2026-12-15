@@ -94,7 +94,7 @@ const RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
  * means the limiter forgets senders across a restart.
  */
 const processSalt = randomBytes(16).toString("hex");
-export function hashIp(ip: string): string {
+function hashIp(ip: string): string {
   const trimmedSalt = process.env.IP_HASH_SALT?.trim();
   const salt = trimmedSalt === undefined || trimmedSalt === "" ? processSalt : trimmedSalt;
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");

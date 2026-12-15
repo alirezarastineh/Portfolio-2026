@@ -5,7 +5,7 @@ import { experiences, posts, projects, projectTranslations } from "../../db/sche
 
 /** At most this many terms, each at most this long: what the translate skill takes. */
 export const GLOSSARY_MAX = 80;
-export const TERM_MAX = 60;
+const TERM_MAX = 60;
 
 const listOf = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];

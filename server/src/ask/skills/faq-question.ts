@@ -6,7 +6,7 @@ import { bare, inLanguage, notAnInstruction, oneQuestion, withinLength } from ".
 import { defineSkill, LANGUAGE } from "./skill.js";
 
 /** An FAQ question at most: one line a visitor reads at a glance. */
-export const QUESTION_MAX = 160;
+const QUESTION_MAX = 160;
 
 export const faqQuestionInput = z.object({
   task: z.literal("faq-question"),

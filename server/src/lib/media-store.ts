@@ -3,7 +3,7 @@ import { createReadStream } from "node:fs";
 import { mkdir, rename, rm, stat, writeFile, readdir } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 
-export function mediaRoot(): string {
+function mediaRoot(): string {
   return resolve(process.env.MEDIA_ROOT ?? "./.media");
 }
 
@@ -25,7 +25,7 @@ export function resolveMediaPath(filename: string): string | null {
   return full.startsWith(root + sep) ? full : null;
 }
 
-export async function ensureMediaDirs(): Promise<void> {
+async function ensureMediaDirs(): Promise<void> {
   await mkdir(join(mediaRoot(), "tmp"), { recursive: true });
 }
 

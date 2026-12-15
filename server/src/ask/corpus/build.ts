@@ -74,7 +74,7 @@ export interface CorpusImage {
 }
 
 /** A part of a page under one of its `h2`s, by the id that heading has on the page (visitor plan V9). */
-export interface CorpusSection {
+interface CorpusSection {
   id: string;
   title: string;
   text: string;
@@ -235,7 +235,7 @@ const BODY_H2 = /<h2 id="([^"<>]+)">([\s\S]*?)<\/h2>/g;
  * id, with what follows it up to the next. Headings come before code is
  * highlighted, so code never holds one (content/rich-body.ts).
  */
-export function bodySections(html: string): CorpusSection[] {
+function bodySections(html: string): CorpusSection[] {
   const heads = [...html.matchAll(BODY_H2)];
   return heads.map((head, i) =>
     sectionOf(
@@ -249,7 +249,7 @@ export function bodySections(html: string): CorpusSection[] {
 const CODE_BLOCK = /<pre class="code-block[^"<>]*"><code>([\s\S]*?)<\/code><\/pre>/g;
 
 /** A rendered body's code blocks in page order, as their source: the highlighting's markup out. */
-export function codeBlocks(html: string): string[] {
+function codeBlocks(html: string): string[] {
   return [...html.matchAll(CODE_BLOCK)].map((m) =>
     decodeEntities(m[1].replaceAll(/<[^<>]*>/g, "")),
   );

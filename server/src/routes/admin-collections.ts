@@ -1099,5 +1099,3 @@ for (const [path, { table, idType }] of Object.entries(REORDERABLE)) {
     return c.json({ ok: true });
   });
 }
-
-export type { Locale } from "../content/schema.js";

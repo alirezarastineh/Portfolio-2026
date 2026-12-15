@@ -78,7 +78,7 @@ export function matchText(outcome: MatchOutcome): string {
 }
 
 /** One row as the match page's table shows it (plan 3 W2): the server's words throughout. */
-export interface MatchDataItem {
+interface MatchDataItem {
   n: number;
   text: string;
   /** Must or nice, in the server's words; empty outside a role, whose row line shows none. */
@@ -103,7 +103,7 @@ export interface MatchData {
  * `instructionIn` with the same guard already (match.ts), as `data-tour`'s
  * lines did theirs.
  */
-export function matchData(outcome: MatchOutcome, corpus: AskCorpus): MatchData | null {
+function matchData(outcome: MatchOutcome, corpus: AskCorpus): MatchData | null {
   if (outcome.stop || !outcome.rows.length) {
     return null;
   }
@@ -159,7 +159,7 @@ export interface MatchStreamRequest {
 }
 
 /** What the contact form is filled with: the kind, then the brief's first words (V6's own-words rule). */
-export function matchHandoff(kind: MatchKind, brief: string, language: Locale): string {
+function matchHandoff(kind: MatchKind, brief: string, language: Locale): string {
   return `${handoffPrefix(kind, language)}: ${ownWords(brief)}`;
 }
 

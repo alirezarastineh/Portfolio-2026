@@ -36,7 +36,6 @@ export const MCP_USAGE_NAMES = [
 ] as const;
 
 export type McpUsageName = (typeof MCP_USAGE_NAMES)[number];
-export type McpRefusal = (typeof REFUSALS)[number];
 
 export interface McpUsageRow {
   day: string;

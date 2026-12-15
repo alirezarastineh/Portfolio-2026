@@ -18,7 +18,7 @@ export type ImageDescriptions = ReadonlyMap<string, Partial<Record<Locale, strin
 
 export const NO_DESCRIPTIONS: ImageDescriptions = new Map();
 
-export async function readImageDescriptions(db: DbExecutor = getDb()): Promise<ImageDescriptions> {
+async function readImageDescriptions(db: DbExecutor = getDb()): Promise<ImageDescriptions> {
   const rows = await db
     .select({
       file: mediaAssets.filename,

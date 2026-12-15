@@ -30,7 +30,7 @@ export const translateInput = z.object({
 type TranslateInput = z.infer<typeof translateInput>;
 
 /** A source this long (in words) is worth a second model's reading. */
-export const CRITIC_FROM_WORDS = 30;
+const CRITIC_FROM_WORDS = 30;
 
 const source = (input: TranslateInput) => input.text;
 

@@ -14,7 +14,7 @@ export interface ToolMetricsRow {
   citedIds: readonly string[];
 }
 
-export type MeasuredOutcome =
+type MeasuredOutcome =
   | "ok"
   | "not_found"
   | "not_allowed"
@@ -24,7 +24,7 @@ export type MeasuredOutcome =
   | "error"
   | "cut-off";
 
-export interface ToolStats {
+interface ToolStats {
   name: string;
   calls: number;
   /** Over every traced answer in the window, whether it called the tool or not. */

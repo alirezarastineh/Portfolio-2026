@@ -27,7 +27,7 @@ export class ImageTooLargeError extends Error {
 export const VARIANT_WIDTHS = [480, 768, 1200, 1600, 2400] as const;
 export type VariantFormat = "webp" | "avif";
 
-export interface ProcessedVariant {
+interface ProcessedVariant {
   format: VariantFormat;
   width: number;
   height: number;

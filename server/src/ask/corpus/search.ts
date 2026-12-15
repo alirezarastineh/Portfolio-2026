@@ -33,7 +33,7 @@ export interface SearchHit {
 const CHUNK_CHARS = 700;
 const SNIPPET_CHARS = 320;
 
-export function chunkDocument(doc: CorpusDocument): Chunk[] {
+function chunkDocument(doc: CorpusDocument): Chunk[] {
   const chunks: Chunk[] = [];
   let current = "";
   const push = () => {

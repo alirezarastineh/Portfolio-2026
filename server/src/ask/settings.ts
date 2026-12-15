@@ -113,7 +113,7 @@ function tierIds(value: unknown, max: number): string[] {
 }
 
 /** The stored tiers: ids, each once, within the caps; a document in both lists is neither. */
-export function tiersFrom(stored: unknown): CorpusTiers {
+function tiersFrom(stored: unknown): CorpusTiers {
   const record = (stored && typeof stored === "object" ? stored : {}) as Record<string, unknown>;
   const promoted = tierIds(record["promoted"], MAX_PROMOTED);
   const demoted = tierIds(record["demoted"], MAX_DEMOTED);

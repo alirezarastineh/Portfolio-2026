@@ -83,7 +83,7 @@ function defaultCaps(provider: ProviderName): ModelCaps {
 
 const learned = new Map<string, Partial<ModelCaps> & { missing?: boolean }>();
 
-export function providerOf(id: string): ProviderName {
+function providerOf(id: string): ProviderName {
   // OpenRouter ids are `vendor/model`; Gemini API ids never contain a slash.
   return id.includes("/") ? "openrouter" : "gemini";
 }

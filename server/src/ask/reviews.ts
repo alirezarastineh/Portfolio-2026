@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
  * sample can move; an answer already reviewed stays in the queue.
  */
 
-export const REVIEW_LABELS = ["correct", "grounded", "helpful", "tone", "language"] as const;
+const REVIEW_LABELS = ["correct", "grounded", "helpful", "tone", "language"] as const;
 export type ReviewLabel = (typeof REVIEW_LABELS)[number];
 /** true = good, false = not, null = does not apply. */
 export type ReviewLabels = Record<ReviewLabel, boolean | null>;

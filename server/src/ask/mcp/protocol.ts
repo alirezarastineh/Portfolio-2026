@@ -10,14 +10,14 @@
  * Pure: the route (route.ts) reads the request and writes the reply.
  */
 
-export const MODERN_VERSIONS = ["2026-07-28"] as const;
+const MODERN_VERSIONS = ["2026-07-28"] as const;
 /** Newest first: `initialize` answers the newest when it cannot answer the one asked for. */
-export const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"] as const;
+const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"] as const;
 export const SUPPORTED_VERSIONS: readonly string[] = [...MODERN_VERSIONS, ...LEGACY_VERSIONS];
 /** A legacy request without a version header: the header came with 2025-06-18. */
-export const UNVERSIONED_LEGACY = "2025-03-26";
+const UNVERSIONED_LEGACY = "2025-03-26";
 
-export const META = {
+const META = {
   protocolVersion: "io.modelcontextprotocol/protocolVersion",
   clientCapabilities: "io.modelcontextprotocol/clientCapabilities",
   serverInfo: "io.modelcontextprotocol/serverInfo",
@@ -42,7 +42,7 @@ export type Message =
   | { kind: "notification"; method: string; params: Record<string, unknown> }
   | { kind: "invalid"; id: Id | null; reason: string };
 
-export const isObject = (value: unknown): value is Record<string, unknown> =>
+const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 const isId = (value: unknown): value is Id =>
@@ -97,7 +97,7 @@ export function eraOf(
 }
 
 /** Why a request is refused before it runs: its HTTP status and JSON-RPC error. */
-export interface Refusal {
+interface Refusal {
   status: 400;
   code: number;
   message: string;

@@ -9,7 +9,7 @@ import { LOCALES, uiSchema, type Locale } from "./schema.js";
 
 type Tx = Parameters<Parameters<DbExecutor["transaction"]>[0]>[0];
 
-export type UiGroupName = keyof typeof uiSchema.shape;
+type UiGroupName = keyof typeof uiSchema.shape;
 
 /** One group of the `ui` document in both languages, as an editor sends it. */
 export type UiGroups = Partial<Record<UiGroupName, Record<Locale, unknown>>>;

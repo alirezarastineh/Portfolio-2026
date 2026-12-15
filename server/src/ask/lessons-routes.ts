@@ -35,8 +35,8 @@ const idParam = zValidator("param", z.object({ id: z.uuid() }), (result, c) =>
   result.success ? undefined : c.json({ error: "invalid_id" }, 400),
 );
 
-export const LESSON_STATUSES = ["proposed", "active", "retired"] as const;
-export const APPLIED_AS = ["faq", "content-task", "prompt-rule", "eval-case"] as const;
+const LESSON_STATUSES = ["proposed", "active", "retired"] as const;
+const APPLIED_AS = ["faq", "content-task", "prompt-rule", "eval-case"] as const;
 
 type LessonRow = typeof aiLessons.$inferSelect;
 

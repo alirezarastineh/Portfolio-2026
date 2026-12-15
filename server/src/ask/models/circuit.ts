@@ -6,8 +6,8 @@
  * closes the breaker, failure opens it again.
  */
 
-export const FAILURES_TO_OPEN = 3;
-export const DEFAULT_OPEN_MS = 60_000;
+const FAILURES_TO_OPEN = 3;
+const DEFAULT_OPEN_MS = 60_000;
 const MAX_OPEN_MS = 30 * 60_000;
 const TTFT_SAMPLES = 50;
 
@@ -92,7 +92,7 @@ export function releaseProbe(model: string): void {
   get(model).probing = false;
 }
 
-export type BreakerState = "closed" | "open" | "half-open";
+type BreakerState = "closed" | "open" | "half-open";
 
 export interface BreakerSnapshot {
   model: string;

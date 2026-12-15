@@ -34,11 +34,10 @@ import { VISITOR_ANSWER } from "../outcome-rows.js";
  * resume finishes; an entry fixed or retired meanwhile gets nothing more.
  */
 
-export const REPLAY_CHAINS = ["lite", "deep"] as const;
+const REPLAY_CHAINS = ["lite", "deep"] as const;
 type Chain = (typeof REPLAY_CHAINS)[number];
 
-export const ANSWER_GONE =
-  "The answer was pruned (after 90 days): there is no question left to replay.";
+const ANSWER_GONE = "The answer was pruned (after 90 days): there is no question left to replay.";
 
 /** The run's params: what to replay, by ids (no visitor text in the run). */
 interface ReplayParams {

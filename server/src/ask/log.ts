@@ -145,7 +145,7 @@ export async function logAnswer(entry: AnswerLog): Promise<void> {
     .onConflictDoNothing();
 }
 
-export async function pruneAiMessages(now = Date.now()): Promise<void> {
+async function pruneAiMessages(now = Date.now()): Promise<void> {
   await getDb()
     .delete(aiMessages)
     .where(lt(aiMessages.createdAt, new Date(now - RETENTION_MS)));

@@ -15,7 +15,7 @@ import type { AskCorpus } from "./corpus/index.js";
 
 /** The documents that are pages of the site: the assistant's own (FAQ, system card) and the CV are not. */
 export const MAP_KINDS = ["profile", "experience", "project", "post", "skills"] as const;
-export type MapKind = (typeof MAP_KINDS)[number];
+type MapKind = (typeof MAP_KINDS)[number];
 
 export interface MapPage {
   /** The corpus's id, as citations name it: `project:atlas@en`. */
@@ -34,7 +34,7 @@ export interface MapPage {
  * One of the assistant's own documents (visitor plan V21): no page of its own,
  * so read over MCP by its id. What llms.txt lists, with its date.
  */
-export interface MapDocument {
+interface MapDocument {
   id: string;
   kind: "faq" | "system-card";
   title: string;
@@ -58,7 +58,7 @@ function isAssistant(d: CorpusDocument): d is CorpusDocument & { kind: MapDocume
 }
 
 /** The map of one language, in the corpus's order; related ids that are not pages are left out. */
-export function portfolioMap(documents: readonly CorpusDocument[], locale: Locale): PortfolioMap {
+function portfolioMap(documents: readonly CorpusDocument[], locale: Locale): PortfolioMap {
   const pages = documents.filter(isPage).filter((d) => d.locale === locale);
   const ids = new Set(pages.map((d) => d.id));
   return {

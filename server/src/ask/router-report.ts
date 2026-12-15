@@ -29,13 +29,7 @@ export interface RouterRow extends OutcomeRow {
 
 export type RouteTier = "lookup" | "lite" | "deep" | "escalated" | "answer-only";
 
-export const ROUTE_TIERS: readonly RouteTier[] = [
-  "lookup",
-  "lite",
-  "escalated",
-  "deep",
-  "answer-only",
-];
+const ROUTE_TIERS: readonly RouteTier[] = ["lookup", "lite", "escalated", "deep", "answer-only"];
 
 export function tierOf(row: Pick<RouterRow, "route" | "routing">): RouteTier {
   if (row.route === "answer-only") {
@@ -50,7 +44,7 @@ export function tierOf(row: Pick<RouterRow, "route" | "routing">): RouteTier {
   return row.routing?.lookup ? "lookup" : "lite";
 }
 
-export interface TierStats {
+interface TierStats {
   tier: RouteTier;
   answers: number;
   /** Time to the first token, over the answered ones. */
@@ -60,9 +54,9 @@ export interface TierStats {
   helpfulRate: number | null;
 }
 
-export type FalseSimpleReason = "flagged" | "thumbs-down" | "rephrased";
+type FalseSimpleReason = "flagged" | "thumbs-down" | "rephrased";
 
-export interface FalseSimple {
+interface FalseSimple {
   id: string;
   createdAt: string;
   question: string;
@@ -89,7 +83,7 @@ export interface RouterReport {
 }
 
 /** How many false-simple candidates the report lists. */
-export const LISTED = 25;
+const LISTED = 25;
 
 const share = (part: number, whole: number) => (whole ? part / whole : null);
 

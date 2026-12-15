@@ -30,9 +30,9 @@ import { criticNotes } from "./verdicts.js";
  * visitors' reserve stop it (paid.ts); a restart leaves it resumable.
  */
 
-export const DEFAULT_ITEMS = 20;
+const DEFAULT_ITEMS = 20;
 export const MAX_ITEMS = 100;
-export const DEFAULT_USD = 0.05;
+const DEFAULT_USD = 0.05;
 export const MAX_USD = 1;
 /** What a search description is drafted to: the editors' Suggest's length. */
 const SEO_CAP = 155;
@@ -44,7 +44,7 @@ export const DRAFTED_TWICE =
   "Could not be drafted: no model of the chain answered, twice. Draft it in the editor, or in a later run.";
 
 /** A content run's params: its goals and its own limits (no content: the keys name the targets). */
-export interface ContentParams {
+interface ContentParams {
   task: "content";
   goals: ContentGoal[];
   maxItems: number;

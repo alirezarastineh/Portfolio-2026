@@ -12,7 +12,7 @@ import type { ModelEntry } from "./models/registry.js";
  * reinstates.
  */
 
-export type TrustLevel = "L0" | "L1" | "L2" | "L3" | "human";
+type TrustLevel = "L0" | "L1" | "L2" | "L3" | "human";
 
 export interface TrustEntry {
   /** What is done: a tool's name, or a feature's action. */
