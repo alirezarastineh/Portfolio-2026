@@ -770,18 +770,17 @@ test.describe("feeds and files", () => {
 });
 
 test.describe("home: experience", () => {
-  test("the timeline groups work, education and certifications; work shows no dates", async ({
+  test("the timeline groups work, education and certifications; work shows its dates and duration", async ({
     page,
   }) => {
     await page.goto("/en");
     const section = page.locator("#experience");
     await expect(section.locator("h3")).toHaveText(["Work", "Education", "Certifications"]);
     await expect(section.locator("h4").first()).toHaveText("Senior AI Engineer");
-    // The four jobs have dates in the CMS; only the education and the certification show theirs.
-    await expect(section.locator("time")).toHaveCount(2);
-    await expect(section).not.toContainText("Present");
-    await expect(section).not.toContainText("Mar 2024");
-    await expect(section).not.toContainText("3 yr 2 mo");
+    // Every entry shows its dates: four jobs, the education and the certification.
+    await expect(section.locator("time")).toHaveCount(6);
+    await expect(section).toContainText("Mar 2024");
+    await expect(section).toContainText("Present");
     await expect(section).toContainText("2018 – 2020");
     await expect(section).toContainText("May 2023");
     await expect(section.getByRole("link", { name: /Show credential/ })).toHaveAttribute(

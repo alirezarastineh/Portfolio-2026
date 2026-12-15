@@ -18,11 +18,10 @@ interface Group {
 interface Entry {
   experience: Experience;
   /**
-   * `Mar 2024 – Present`; for a certification, when it was issued (and until when); empty for work,
-   * which shows no dates (the owner's choice).
+   * `Mar 2024 – Present`; for a certification, when it was issued (and until when).
    */
   when: string;
-  /** `2 yr 3 mo`; empty for certifications and work, which show no duration. */
+  /** `2 yr 3 mo`; empty for certifications, which show no duration. */
   duration: string;
   /** Employment type and location, as one line. */
   details: string;
@@ -41,7 +40,7 @@ const HIGHLIGHTS = 3;
  * headings of their own, each entry a tick on the line, in the order set in the admin. Rendered
  * only when there is something to show. Phones read the role, its organisation, then its dates;
  * from `md` the dates stand in a column of their own at the left, from `lg` held in view while the
- * entry scrolls past. Work has no dates, so its text takes the whole width.
+ * entry scrolls past.
  */
 @Component({
   selector: "app-experience-section",
@@ -233,9 +232,6 @@ export class ExperienceSectionComponent {
     const details = [this.employmentLabel(experience.employmentType), experience.location]
       .filter(Boolean)
       .join(", ");
-    if (experience.kind === "work") {
-      return { experience, when: "", duration: "", details, ...folded };
-    }
     if (experience.kind === "certification") {
       const issued = formatMonth(period.start, locale, period.precision);
       return {
