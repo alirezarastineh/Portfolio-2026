@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, VERSION } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 
 import { isWebLink } from "../content/social";
 import { CHROME } from "../i18n/chrome";
-import { fmt } from "../i18n/interpolate";
 import { LanguageService } from "../services/language.service";
 
 /** The public repository; the footer's build id links to its commit there. */
@@ -46,8 +45,7 @@ function buildInfo(): { id: string; href: string | null } | null {
  * Every page's end: the name once more, as a closing statement, the site in
  * columns (case studies and Check the fit, writing, the legal pages every site
  * run from Germany must link from every page, and profiles elsewhere), then the
- * colophon and the build it was made from. Text links only: every page's HTML
- * carries the footer.
+ * build it was made from. Text links only: every page's HTML carries the footer.
  */
 @Component({
   selector: "app-site-footer",
@@ -99,16 +97,15 @@ function buildInfo(): { id: string; href: string | null } | null {
         <p class="m-0">
           © {{ year() }} <span translate="no">{{ name() }}</span>
         </p>
-        <p class="m-0">
-          {{ colophon() }}
-          @if (build(); as build) {
+        @if (build(); as build) {
+          <p class="m-0">
             @if (build.href) {
               <a class="link-underline" [href]="build.href">{{ chrome().build }} {{ build.id }}</a>
             } @else {
               {{ chrome().build }} {{ build.id }}
             }
-          }
-        </p>
+          </p>
+        }
       </div>
     </footer>
   `,
@@ -120,9 +117,6 @@ export class SiteFooterComponent {
 
   readonly name = computed(() => this.lang.content().identity.name);
   readonly year = computed(currentYear);
-  protected readonly colophon = computed(() =>
-    fmt(this.chrome().colophon, { angular: VERSION.major }),
-  );
 
   /** The commit this build was made from, linked when it is a real SHA. */
   readonly build = computed(buildInfo);

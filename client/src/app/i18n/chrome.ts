@@ -73,8 +73,6 @@ export interface ChromeLabels {
     /** The match page's name, in the footer and the palette. */
     match: string;
     elsewhere: string;
-    /** `{angular}` is the framework's major version. */
-    colophon: string;
     build: string;
   };
   notFound: { didYouMean: string };
@@ -161,8 +159,6 @@ export const CHROME: Record<Locale, ChromeLabels> = {
     footer: {
       match: "Check the fit",
       elsewhere: "Elsewhere",
-      colophon:
-        "Built with Angular {angular}, Analog and Hono. Server-rendered, fonts self-hosted.",
       build: "Build",
     },
     notFound: { didYouMean: "Did you mean" },
@@ -239,8 +235,6 @@ export const CHROME: Record<Locale, ChromeLabels> = {
     footer: {
       match: "Passt es?",
       elsewhere: "Im Netz",
-      colophon:
-        "Gebaut mit Angular {angular}, Analog und Hono. Serverseitig gerendert, Schriften selbst gehostet.",
       build: "Build",
     },
     notFound: { didYouMean: "Meinten Sie" },

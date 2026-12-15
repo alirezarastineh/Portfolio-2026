@@ -138,7 +138,7 @@ test.describe("site navigation", () => {
       "_blank",
     );
     await expect(elsewhere.getByRole("link", { name: "Email" })).not.toHaveAttribute("target");
-    await expect(page.locator("footer")).toContainText(/Built with Angular \d+, Analog and Hono/);
+    await expect(page.locator("footer")).not.toContainText("Built with Angular");
   });
 
   test("the mobile menu opens and closes", async ({ page, isMobile }) => {
