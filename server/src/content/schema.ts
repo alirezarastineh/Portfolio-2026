@@ -251,6 +251,17 @@ export const uiSchema = z.object({
     placeholder: nonEmpty,
     disclosure: nonEmpty,
     offline: nonEmpty,
+    /** Optional, with defaults in `ui-defaults.ts`: the compare page's and console's words. */
+    matchLabel: z.string().optional(),
+    matchHeading: z.string().optional(),
+    matchIntro: z.string().optional(),
+    matchLegend: z.string().optional(),
+    matchKindRole: z.string().optional(),
+    matchContactLead: z.string().optional(),
+    matchContactLink: z.string().optional(),
+    matchHelp: z.string().optional(),
+    matchLlmsLine: z.string().optional(),
+    statusLabel: z.string().optional(),
   }),
 });
 

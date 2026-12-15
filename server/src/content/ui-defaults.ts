@@ -8,10 +8,22 @@ import type { AppTranslations, Locale } from "./schema.js";
  * only keys that are missing, so nothing edited in the admin is overwritten),
  * and `upcast` merges it into v1 snapshots so they parse as v2.
  */
+type AskKey =
+  | "matchLabel"
+  | "matchHeading"
+  | "matchIntro"
+  | "matchLegend"
+  | "matchKindRole"
+  | "matchContactLead"
+  | "matchContactLink"
+  | "matchHelp"
+  | "matchLlmsLine"
+  | "statusLabel";
 type Additions = Pick<
   AppTranslations,
-  "hero" | "experience" | "writing" | "caseStudy" | "legal" | "notFound" | "ask"
+  "hero" | "experience" | "writing" | "caseStudy" | "legal" | "notFound"
 > & {
+  ask: AppTranslations["ask"] & Required<Pick<AppTranslations["ask"], AskKey>>;
   nav: Pick<AppTranslations["nav"], "work" | "experience" | "writing">;
   about: Required<Pick<AppTranslations["about"], "bio">>;
   contact: Required<Pick<AppTranslations["contact"], "replyTime">>;
@@ -25,9 +37,9 @@ export const UI_V2_ADDITIONS: Record<Locale, Additions> = {
     // The same promise as `caseStudy.ctaBody`.
     contact: { replyTime: "I reply within 24 hours." },
     hero: {
-      availabilityOpen: "Open to senior AI / full-stack roles",
-      availabilityLimited: "Limited availability",
-      availabilityClosed: "Not available for new work",
+      availabilityOpen: "Building web products with AI features",
+      availabilityLimited: "Building web products with AI features",
+      availabilityClosed: "Building web products with AI features",
       downloadCv: "Download CV",
       askCta: "Ask about my work",
     },
@@ -81,10 +93,23 @@ export const UI_V2_ADDITIONS: Record<Locale, Additions> = {
     },
     ask: {
       title: "Ask about my work",
-      hint: "Best for questions about projects, experience, skills and availability.",
+      hint: "Best for questions about projects, experience and skills.",
       placeholder: "Ask a question…",
       disclosure: "Answers come from an AI, using this site’s content.",
       offline: "The assistant is resting. Please use the contact form.",
+      matchLabel: "Compare with the work",
+      matchHeading: "Compare with the work",
+      matchIntro:
+        "The site’s AI assistant compares each point with Alireza’s published work, and every row shows the pages it rests on.",
+      matchLegend: "What do you want to compare?",
+      matchKindRole: "A requirements list",
+      matchContactLead: "Have a project in mind?",
+      matchContactLink: "Compare it with the work first",
+      matchHelp:
+        "compare a requirements list, a project or a problem with his work; `fit` is short for a requirements list",
+      matchLlmsLine:
+        "a page where a visitor compares a requirements list, a project or a problem with the published work, each row with the pages it rests on; an AI model reads the brief",
+      statusLabel: "status",
     },
   },
   de: {
@@ -92,9 +117,9 @@ export const UI_V2_ADDITIONS: Record<Locale, Additions> = {
     about: { bio: "" },
     contact: { replyTime: "Ich antworte innerhalb von 24 Stunden." },
     hero: {
-      availabilityOpen: "Offen für Senior-Rollen in AI / Full-Stack",
-      availabilityLimited: "Eingeschränkt verfügbar",
-      availabilityClosed: "Derzeit keine neuen Projekte",
+      availabilityOpen: "Ich baue Webprodukte mit KI-Funktionen",
+      availabilityLimited: "Ich baue Webprodukte mit KI-Funktionen",
+      availabilityClosed: "Ich baue Webprodukte mit KI-Funktionen",
       downloadCv: "Lebenslauf herunterladen",
       askCta: "Fragen zu meiner Arbeit",
     },
@@ -148,10 +173,23 @@ export const UI_V2_ADDITIONS: Record<Locale, Additions> = {
     },
     ask: {
       title: "Fragen zu meiner Arbeit",
-      hint: "Am besten für Fragen zu Projekten, Erfahrung, Fähigkeiten und Verfügbarkeit.",
+      hint: "Am besten für Fragen zu Projekten, Erfahrung und Fähigkeiten.",
       placeholder: "Eine Frage stellen…",
       disclosure: "Die Antworten erzeugt eine KI aus den Inhalten dieser Website.",
       offline: "Der Assistent pausiert. Bitte nutzen Sie das Kontaktformular.",
+      matchLabel: "Mit der Arbeit abgleichen",
+      matchHeading: "Mit der Arbeit abgleichen",
+      matchIntro:
+        "Der KI-Assistent der Website gleicht jeden Punkt mit Alirezas veröffentlichter Arbeit ab, und jede Zeile zeigt die Seiten, auf denen sie beruht.",
+      matchLegend: "Was soll abgeglichen werden?",
+      matchKindRole: "Eine Anforderungsliste",
+      matchContactLead: "Haben Sie ein Projekt?",
+      matchContactLink: "Gleichen Sie es zuerst mit der Arbeit ab",
+      matchHelp:
+        "eine Anforderungsliste, ein Projekt oder ein Problem mit seiner Arbeit abgleichen; `fit` ist kurz für eine Anforderungsliste",
+      matchLlmsLine:
+        "eine Seite, auf der man eine Anforderungsliste, ein Projekt oder ein Problem mit der veröffentlichten Arbeit abgleicht, jede Zeile mit den Seiten, auf denen sie beruht; ein KI-Modell liest die Beschreibung",
+      statusLabel: "Status",
     },
   },
 };
