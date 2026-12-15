@@ -559,6 +559,7 @@ export class RichTextComponent implements ControlValueAccessor {
     }
 
     const long = this.mode() === "long";
+    const seed = this.pending;
     this.editor = new Editor({
       element: this.host().nativeElement,
       extensions: [
@@ -574,7 +575,7 @@ export class RichTextComponent implements ControlValueAccessor {
         }),
         ...(long ? [Image.configure({ inline: false, allowBase64: false })] : []),
       ],
-      content: this.pending || "<p></p>",
+      content: seed || "<p></p>",
       editable: !this.disabled,
       // The editable element is the textbox (Tiptap gives it the role), so it
       // carries the field's name; on the wrapper `div` a label named nothing.
@@ -595,6 +596,11 @@ export class RichTextComponent implements ControlValueAccessor {
       },
     });
 
+    // WebKit 27.2 runs microtasks inside Tiptap's constructor: the form's first value can arrive
+    // while `editor` is still unset, and then only `pending` has it.
+    if (this.pending !== seed) {
+      this.writeValue(this.pending);
+    }
     this.refreshActive(this.editor);
     this.describe(this.describedBy());
   }
