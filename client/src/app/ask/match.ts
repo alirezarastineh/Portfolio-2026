@@ -15,6 +15,13 @@ import { counted } from "./receipt";
 export const MATCH_KINDS = ["role", "project", "problem"] as const;
 export type MatchKind = (typeof MATCH_KINDS)[number];
 
+/** What the visitor types and reads for each kind; `role` stays the id the server and the address use. */
+export const MATCH_WORD: Record<MatchKind, string> = {
+  role: "requirements",
+  project: "project",
+  problem: "problem",
+};
+
 const MATCH_STATUSES = ["evidence", "partial", "not-published"] as const;
 export type MatchStatus = (typeof MATCH_STATUSES)[number];
 
@@ -22,7 +29,7 @@ export type MatchStatus = (typeof MATCH_STATUSES)[number];
 export interface MatchRow {
   n: number;
   text: string;
-  /** Empty outside a role. */
+  /** Empty outside a list of requirements. */
   priorityLabel: string;
   status: MatchStatus;
   statusLabel: string;

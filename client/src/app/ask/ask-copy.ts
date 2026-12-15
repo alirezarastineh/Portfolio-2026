@@ -372,7 +372,7 @@ export const ASK_COPY: Record<Locale, AskCopy> = {
       ],
       evals: ["evals", "how well the assistant does: its tests and live checks"],
       match: [
-        "match role|project|problem",
+        "match requirements|project|problem",
         "compare a requirements list, a project or a problem with his work; `fit` is short for a requirements list",
       ],
       footer: "Anything else is a question for the AI assistant.",
@@ -601,7 +601,7 @@ export const ASK_COPY: Record<Locale, AskCopy> = {
     },
     match: {
       label: {
-        role: "Paste the role",
+        role: "Paste the requirements",
         project: "Describe your project",
         problem: "Describe the problem",
       },
@@ -727,7 +727,7 @@ export const ASK_COPY: Record<Locale, AskCopy> = {
       ],
       evals: ["evals", "wie gut der Assistent ist: Tests und laufende Prüfungen"],
       match: [
-        "match role|project|problem",
+        "match requirements|project|problem",
         "eine Anforderungsliste, ein Projekt oder ein Problem mit seiner Arbeit abgleichen; `fit` ist kurz für eine Anforderungsliste",
       ],
       footer: "Alles andere ist eine Frage an den KI-Assistenten.",
@@ -962,7 +962,7 @@ export const ASK_COPY: Record<Locale, AskCopy> = {
     },
     match: {
       label: {
-        role: "Stelle einfügen",
+        role: "Anforderungen einfügen",
         project: "Projekt beschreiben",
         problem: "Problem beschreiben",
       },

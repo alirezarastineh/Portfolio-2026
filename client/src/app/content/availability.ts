@@ -7,7 +7,7 @@ export const AVAILABILITY_DOT: Record<Availability, string> = {
   closed: "bg-faint-foreground",
 };
 
-/** The CMS's words for an availability: `Open to senior AI / full-stack roles`. */
+/** The CMS's words for an availability: `Building web products with AI features`. */
 export function availabilityLabel(t: AppTranslations["hero"], availability: Availability): string {
   const labels: Record<Availability, string> = {
     open: t.availabilityOpen,

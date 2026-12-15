@@ -53,7 +53,7 @@ function kindIn(params: ParamMap): MatchKind {
   return kind && isMatchKind(kind) ? kind : "role";
 }
 
-/** `/en/match`: a role, a project or a problem checked against the published work (plan 3 W3). */
+/** `/en/match`: a list of requirements, a project or a problem compared with the published work (plan 3 W3). */
 export const routeMeta: RouteMeta = {
   title: titleResolver,
   meta: metaResolver,

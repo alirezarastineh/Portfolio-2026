@@ -21,7 +21,7 @@ import { AskLauncherService } from "./ask-launcher.service";
 import { AskStore } from "./ask.store";
 import { handoffSummary } from "./handoff-offer";
 import { linkPolicyFor } from "./link-policy";
-import { markOf, matchData, stepLine, type MatchKind, type MatchMark } from "./match";
+import { markOf, MATCH_WORD, matchData, stepLine, type MatchKind, type MatchMark } from "./match";
 import { MatchBoxComponent } from "./match-box.component";
 import { matchPageCopy } from "./match-page-copy";
 import { receiptClauses } from "./receipt";
@@ -336,7 +336,7 @@ export class MatchPanelComponent {
     this.refused.set(null);
     await this.store.sendMatch(this.kind(), brief, "page");
     const last = this.store.entries().at(-1);
-    if (last?.kind === "local" && last.input === `match ${this.kind()}`) {
+    if (last?.kind === "local" && last.input === `match ${MATCH_WORD[this.kind()]}`) {
       this.refused.set(last.lines[0]?.text ?? null);
     }
   }

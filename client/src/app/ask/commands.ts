@@ -111,13 +111,16 @@ export function parseInput(raw: string): Parsed {
   if (exact) {
     return { kind: "local", name: exact, arg: "" };
   }
-  if (/^sudo hire( alireza)?\b/.test(normal)) {
+  if (/^sudo contact( alireza)?\b/.test(normal)) {
     return { kind: "local", name: "sudo", arg: "" };
   }
 
   const [head, ...rest] = text.split(/\s+/);
   return withArgument(head.toLowerCase(), rest) ?? { kind: "ask", text, deep: false };
 }
+
+/** The kind's id for the word a visitor types: the shown word, or the id itself. */
+const matchKindId = (word: string) => (word === "requirements" ? "role" : word);
 
 function parseLocalCommand(head: string, arg: string, count: number): Parsed | null {
   switch (head) {
@@ -134,9 +137,11 @@ function parseLocalCommand(head: string, arg: string, count: number): Parsed | n
     // "tour", "tour <interest>", "tour stop", "tour more like this" (V16).
     case "tour":
       return { kind: "local", name: "tour", arg };
-    // "match role|project|problem", and "fit" for a role (V20).
+    // "match requirements|project|problem", and "fit" for requirements (V20); "role" is the old word.
     case "match":
-      return count <= 1 ? { kind: "local", name: "match", arg: arg.toLowerCase() } : null;
+      return count <= 1
+        ? { kind: "local", name: "match", arg: matchKindId(arg.toLowerCase()) }
+        : null;
     case "fit":
       return count === 0 ? { kind: "local", name: "match", arg: "role" } : null;
     default:

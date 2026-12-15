@@ -49,6 +49,7 @@ import { clearDeviceKeys, forgetBody, forgetConversation, MAX_EARLIER } from "./
 import {
   isMatchKind,
   MATCH_KINDS,
+  MATCH_WORD,
   MATCH_BRIEF_CHARS,
   matchStep,
   type MatchKind,
@@ -920,7 +921,7 @@ export class AskStore extends signalStore(
     }
 
     /**
-     * `match role|project|problem` (`fit` for a role, visitor plan V20): opens the paste box,
+     * `match requirements|project|problem` (`fit` for requirements, visitor plan V20): opens the paste box,
      * while the server offers it. Nothing goes until the visitor sends the brief.
      */
     function handleMatch(input: string, arg: string): void {
@@ -931,7 +932,10 @@ export class AskStore extends signalStore(
       if (!isMatchKind(arg)) {
         return show(input, [
           { text: copy.usage, tone: "dim" },
-          ...choiceLines("match", MATCH_KINDS),
+          ...choiceLines(
+            "match",
+            MATCH_KINDS.map((kind) => MATCH_WORD[kind]),
+          ),
         ]);
       }
       show(input, []);
@@ -954,7 +958,7 @@ export class AskStore extends signalStore(
       if (!text || text.length > MATCH_BRIEF_CHARS) {
         return;
       }
-      const input = `match ${kind}`;
+      const input = `match ${MATCH_WORD[kind]}`;
       track("match_send", { kind, source });
       const sending = ask(input, input, false, undefined, undefined, { kind, brief: text });
       // `ask` cleared the live region as the entry went in; this is the start's one line.

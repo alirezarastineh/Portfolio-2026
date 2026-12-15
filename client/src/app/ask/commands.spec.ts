@@ -58,13 +58,14 @@ describe("parseInput", () => {
     expect(parseInput("cat is a nice animal right")).toMatchObject({ kind: "ask" });
   });
 
-  it("opens a brief's paste box for a kind, `fit` for a role, and reads more words as a question (visitor plan V20)", () => {
+  it("opens a brief's paste box for a kind, `fit` for requirements, and reads more words as a question (visitor plan V20)", () => {
+    expect(parseInput("match requirements")).toEqual({ kind: "local", name: "match", arg: "role" });
     expect(parseInput("match role")).toEqual({ kind: "local", name: "match", arg: "role" });
     expect(parseInput("Match PROJECT")).toEqual({ kind: "local", name: "match", arg: "project" });
     expect(parseInput("match")).toEqual({ kind: "local", name: "match", arg: "" });
     expect(parseInput("fit")).toEqual({ kind: "local", name: "match", arg: "role" });
     expect(parseInput("match my profile against yours")).toMatchObject({ kind: "ask" });
-    expect(parseInput("fit for the role?")).toMatchObject({ kind: "ask" });
+    expect(parseInput("fit for the project?")).toMatchObject({ kind: "ask" });
   });
 
   it("knows inspect alone, completes it, and reads more words as a question (visitor plan V12)", () => {
@@ -118,7 +119,7 @@ describe("parseInput", () => {
       deep: false,
     });
     expect(parseInput("lang DE")).toEqual({ kind: "local", name: "lang", arg: "de" });
-    expect(parseInput("sudo hire alireza")).toMatchObject({ kind: "local", name: "sudo" });
+    expect(parseInput("sudo contact alireza")).toMatchObject({ kind: "local", name: "sudo" });
     expect(parseInput("   ")).toEqual({ kind: "empty" });
   });
 });
@@ -138,9 +139,9 @@ const helpLabels = (options: Parameters<typeof helpLines>[2] = {}) =>
 
 describe("local answers", () => {
   it("lists match in help only while the server offers it, after the tour (visitor plan V20)", () => {
-    expect(helpLabels()).not.toContain("match role|project|problem");
+    expect(helpLabels()).not.toContain("match requirements|project|problem");
     const on = helpLabels({ match: true });
-    expect(on.indexOf("match role|project|problem")).toBe(on.indexOf("cv") - 1);
+    expect(on.indexOf("match requirements|project|problem")).toBe(on.indexOf("cv") - 1);
     expect(helpLabels({ match: true, scorecard: true })).toContain("evals");
   });
 
@@ -188,8 +189,10 @@ describe("local answers", () => {
   });
 
   it("offers a usage line's choices as lines that run them (plan 4 U11)", () => {
-    expect(choiceLines("match", ["role"])).toEqual([{ text: "match role", ask: "match role" }]);
-    expect(parseInput("match role")).toEqual({ kind: "local", name: "match", arg: "role" });
+    expect(choiceLines("match", ["requirements"])).toEqual([
+      { text: "match requirements", ask: "match requirements" },
+    ]);
+    expect(parseInput("match requirements")).toEqual({ kind: "local", name: "match", arg: "role" });
   });
 
   it("opens sections, case studies and posts, and nothing else", () => {

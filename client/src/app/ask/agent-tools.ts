@@ -159,7 +159,7 @@ export function agentTools({ store, locale, navigate, pages }: AgentDeps): Tool[
 
   const matchBrief: AgentTool = {
     name: "match_brief",
-    description: `Checks a brief against Alireza Rastineh's published work: kind role (a job ad), project (something to build) or problem (a technical question). Opens the site's match page, where the user sees each point with its evidence, and returns each point's status (evidence, partial or not-published) and the page's path. ${PROVIDER} At most ${MATCH_BRIEF_CHARS} characters; one at a time.`,
+    description: `Checks a brief against Alireza Rastineh's published work: kind role (requirements), project (something to build) or problem (a technical question). Opens the site's match page, where the user sees each point with its evidence, and returns each point's status (evidence, partial or not-published) and the page's path. ${PROVIDER} At most ${MATCH_BRIEF_CHARS} characters; one at a time.`,
     inputSchema: {
       type: "object",
       properties: {

@@ -561,8 +561,8 @@ test.describe("assistant terminal", () => {
     await log.getByRole("button", { name: "level expert" }).click();
     await expect(log).toContainText("level expert: answers with technical depth");
     await commands.getByText("match").click();
-    await log.getByRole("button", { name: "match role", exact: true }).click();
-    await expect(panel.getByLabel("Paste the role")).toBeVisible();
+    await log.getByRole("button", { name: "match requirements", exact: true }).click();
+    await expect(panel.getByLabel("Paste the requirements")).toBeVisible();
   });
 
   test("the ⋯ menu offers what help lists; Escape closes it, not the panel (plan 4 U11)", async ({
@@ -2157,13 +2157,13 @@ test.describe("assistant terminal", () => {
     await expect(sheet.getByRole("group", { name: /^tour/ })).toHaveCount(0);
   });
 
-  test("match role, project and problem: the paste box, the rows with their sources, the hand-off (visitor plan V20)", async ({
+  test("match requirements, project and problem: the paste box, the rows with their sources, the hand-off (visitor plan V20)", async ({
     page,
   }) => {
     const kinds = {
       role: {
-        label: "Paste the role",
-        prefix: "Role",
+        label: "Paste the requirements",
+        prefix: "Requirements",
         brief: "Senior AI engineer: retrieval in production, embedded C.",
       },
       project: {
@@ -2242,7 +2242,7 @@ test.describe("assistant terminal", () => {
     const offer = page.getByRole("group", { name: "Hand this conversation to the contact form?" });
 
     await run(prompt, "help");
-    await expect(log).toContainText("match role|project|problem");
+    await expect(log).toContainText("match requirements|project|problem");
     await runSequentially(order, async (kind, i) => {
       const { label, prefix, brief } = kinds[kind];
       await run(prompt, `match ${kind}`);
@@ -2299,7 +2299,9 @@ test.describe("assistant terminal", () => {
     const log = askPanel(page).locator("[role=log]");
     const live = askPanel(page).locator("[aria-live=polite]");
     await run(prompt, "fit");
-    await log.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await log
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await log.getByRole("button", { name: "check it" }).click();
     await expect(live).toHaveText("Checking the brief against his published work…");
     await expect(log.locator("[data-match-progress]")).toHaveText(
@@ -2316,9 +2318,9 @@ test.describe("assistant terminal", () => {
     const kinds = {
       role: {
         radio: "A requirements list",
-        label: "Paste the role",
+        label: "Paste the requirements",
         item: "Requirement",
-        prefix: "Role",
+        prefix: "Requirements",
       },
       project: {
         radio: "A project",
@@ -2434,7 +2436,7 @@ test.describe("assistant terminal", () => {
     await page.goto("/en/match");
     await interactive(page);
     const main = page.locator("main");
-    const box = page.getByLabel("Paste the role");
+    const box = page.getByLabel("Paste the requirements");
     await box.fill("Senior AI engineer: retrieval in production.");
     await page.getByRole("button", { name: "Check it" }).click();
     await expect(main).toContainText("That took too long to answer. Try again.");
@@ -2481,7 +2483,9 @@ test.describe("assistant terminal", () => {
     });
     await page.goto("/en/match");
     await interactive(page);
-    await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await page
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await page.getByRole("button", { name: "Check it" }).click();
     await expect(page.getByRole("table")).toBeVisible();
 
@@ -2525,7 +2529,9 @@ test.describe("assistant terminal", () => {
     await interactive(page);
     // The sheet is closed: the page's own live region speaks.
     const live = page.locator("main [role=status]");
-    await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await page
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await page.getByRole("button", { name: "check it" }).click();
     await expect(live).toHaveText("Checking the brief against his published work…");
     await expect(page.locator("[data-match-progress]")).toHaveText(
@@ -2544,8 +2550,10 @@ test.describe("assistant terminal", () => {
     });
     await openPrompt(page);
     const log = askPanel(page).locator("[role=log]");
-    await run(askPanel(page).locator("textarea"), "match role");
-    await log.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await run(askPanel(page).locator("textarea"), "match requirements");
+    await log
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await log.getByRole("button", { name: "check it" }).click();
     await log.getByRole("link", { name: "open as a page" }).click();
     await expect(page).toHaveURL(/\/en\/match$/);
@@ -2560,7 +2568,9 @@ test.describe("assistant terminal", () => {
     });
     await page.goto("/en/match");
     await interactive(page);
-    await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await page
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await page.getByRole("button", { name: "check it" }).click();
     const mark = { name: "Matches your brief: 1" };
     // Through the router: the store keeps the marks in step, no reload needed.
@@ -2957,7 +2967,9 @@ for (const colorScheme of ["dark", "light"] as const) {
       });
       await page.goto("/en/match");
       await interactive(page);
-      await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+      await page
+        .getByLabel("Paste the requirements")
+        .fill("Senior AI engineer: retrieval in production.");
       await page.getByRole("button", { name: "check it" }).click();
       await expect(page.getByRole("table")).toBeVisible();
       expect(await axeViolations(page)).toEqual([]);
@@ -2969,7 +2981,9 @@ for (const colorScheme of ["dark", "light"] as const) {
       });
       await page.goto("/en/match");
       await interactive(page);
-      await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+      await page
+        .getByLabel("Paste the requirements")
+        .fill("Senior AI engineer: retrieval in production.");
       await page.getByRole("button", { name: "check it" }).click();
       await expect(page.getByRole("table")).toBeVisible();
       await page.goto("/en");
@@ -3034,7 +3048,7 @@ test.describe("assistant on a phone", () => {
         );
         await page.goto("/en/match");
         await interactive(page);
-        await page.getByLabel("Paste the role").fill("Senior AI engineer.");
+        await page.getByLabel("Paste the requirements").fill("Senior AI engineer.");
         await page.getByRole("button", { name: "Check it" }).tap();
         await expect(page.getByRole("table")).toBeVisible();
         expect(await axeViolations(page)).toEqual([]);
@@ -3053,7 +3067,9 @@ test.describe("assistant on a phone", () => {
     // The kind: 44px on touch.
     const kindBox = await requireBox(page.locator(".kind").first());
     expect(kindBox.height).toBeGreaterThanOrEqual(44);
-    await page.getByLabel("Paste the role").fill("Senior AI engineer: retrieval in production.");
+    await page
+      .getByLabel("Paste the requirements")
+      .fill("Senior AI engineer: retrieval in production.");
     await page.getByRole("button", { name: "Check it" }).tap();
     const rows = page.getByRole("table").getByRole("row");
     await expect(rows).toHaveCount(3);
