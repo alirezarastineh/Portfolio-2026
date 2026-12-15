@@ -39,7 +39,7 @@ test.describe("content security policy", () => {
 
   test("files and the BFF carry no page policy", async ({ request }) => {
     const responses = await Promise.all(
-      ["/robots.txt", "/sitemap.xml", "/en/rss.xml", "/api/v1/content/en"].map(async (path) => ({
+      ["/robots.txt", "/sitemap.xml", "/en/rss.xml", "/api/v2/content/en"].map(async (path) => ({
         path,
         res: await request.get(path),
       })),
