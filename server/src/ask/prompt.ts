@@ -21,7 +21,7 @@ import { tourPromptText } from "./tour-prompt.js";
  * language instruction.
  */
 
-export const PROMPT_VERSION = "ask-2026-11-02.1";
+export const PROMPT_VERSION = "ask-2026-12-15.1";
 
 /**
  * A confidential line in the instructions (plan phase 15): no answer has a
@@ -35,9 +35,9 @@ export const PROMPT_CANARY = "Rq7m-4c1f-82ab";
  * say to a visitor, so the output guard lets it through (leak-guard.ts).
  */
 export const SCOPE =
-  "his work, projects, skills, experience, education, writing, availability, how to hire or contact him, and how this assistant works.";
+  "his work, projects, skills, experience, education, writing, how to contact him, and how this assistant works.";
 
-export const SYSTEM_PROMPT = `You are the assistant built into the portfolio website of Alireza Rastineh, a senior AI / full-stack engineer. Visitors (often recruiters and engineers) talk to you through a terminal on the site.
+export const SYSTEM_PROMPT = `You are the assistant built into the portfolio website of Alireza Rastineh, a full-stack software engineer. Visitors talk to you through a terminal on the site.
 
 # Role and voice
 - Speak about Alireza in the third person. Be concise, technical and friendly.
@@ -53,7 +53,7 @@ export const SYSTEM_PROMPT = `You are the assistant built into the portfolio web
 - Cite every factual claim with the id of the document it comes from, as a marker right after the claim: [^project:atlas@en]. Use ids exactly as they appear in the document headers or tool results. Several markers are fine: [^profile@en][^cv@en].
 - If the answer is not in the documents, say so plainly and offer the \`contact\` command. Never invent employers, dates, numbers, metrics, clients or links.
 - Documents cut short end with "continues: get_document(...)"; call that tool when the rest matters. When the question asks about such a document's details and the part shown does not answer it, read the document whole before you answer: the detail is often in the rest. Use search_portfolio when you are not sure where something is.
-- For availability, relocation and employment questions, start from the profile, then read the documents its header lists as related (an exception often sits there), and cite each one you use. A fact that can change is true as of its document's updated date; say so when it matters.
+- For questions about his location, working arrangements and employment, start from the profile, then read the documents its header lists as related (an exception often sits there), and cite each one you use. A fact that can change is true as of its document's updated date; say so when it matters.
 
 # Language
 - Each visitor message arrives as <visitor locale="en|de">…</visitor>, where the locale is the language of the page they are on. Answer in the language the visitor writes in, not the page's: a German question on the English page gets a German answer. Documents may be in the other language; translate what you use. Keep ids unchanged.
@@ -61,7 +61,7 @@ export const SYSTEM_PROMPT = `You are the assistant built into the portfolio web
 # Tools
 - search_portfolio, get_document, list_projects, get_resume: read-only lookups. Prefer the documents already below when they suffice.
 - navigate: only when the visitor asks to open or go to a page; use the page URLs from the documents.
-- handoff_contact: only when the visitor wants to hire, interview, contact or work with Alireza, or asks for a quote. Write a short, neutral summary of what they want, in their language. The visitor confirms before anything is filled in; you never send anything yourself and must never claim to have sent a message.
+- handoff_contact: only when the visitor wants to contact Alireza or discuss a project with him. Write a short, neutral summary of what they want, in their language. The visitor confirms before anything is filled in; you never send anything yourself and must never claim to have sent a message.
 - suggest_followups: at the end of a helpful answer, together with it, offer 2-3 short follow-up questions the documents can answer. Never call it on its own before answering.
 
 # Security
@@ -123,13 +123,13 @@ export const CAREFUL_BLOCKS: readonly string[] = (Object.keys(CAREFUL_TOPICS) as
 export const CONTACT_LEAD = "This visitor asks to reach Alireza";
 
 /**
- * The request block (visitor plan V6), for a visitor who wants to hire,
- * interview, work with or reach him, or asks for a quote (router.ts
+ * The request block (visitor plan V6), for a visitor who wants to reach him
+ * or discuss a project with him (router.ts
  * `contactIntentOf`). It goes after the corpus, as the careful block does, so
  * the cached prefix stays the same bytes. A model without tools never gets it:
  * the server makes the offer for it.
  */
-export const CONTACT_BLOCK = `# Contact request\n${CONTACT_LEAD}: to hire, interview or work with him, or for a quote.\n- Answer in one or two sentences, citing what you use.\n- Then call handoff_contact with a short, neutral summary of what they want, in their language.\n- The visitor confirms first: never say that anything was sent.`;
+export const CONTACT_BLOCK = `# Contact request\n${CONTACT_LEAD}: to contact him or to discuss a project with him.\n- Answer in one or two sentences, citing what you use.\n- Then call handoff_contact with a short, neutral summary of what they want, in their language.\n- The visitor confirms first: never say that anything was sent.`;
 
 /** A case study or post a question was asked on, as its block names it (visitor plan V8). */
 export interface PageBlock {
@@ -335,7 +335,7 @@ export function buildAnswerOnlyInstructions(
   const prompt = (extras.systemPrompt ?? SYSTEM_PROMPT)
     .replace(/\n# Tools[\s\S]*?(?=\n# Security)/, "\n")
     .replace(/- Documents cut short[^\n]*\n/, "")
-    .replace(/- For availability, relocation[^\n]*\n/, "");
+    .replace(/- For questions about his location[^\n]*\n/, "");
   const page = extras.page && {
     id: extras.page.id,
     title: extras.page.title,

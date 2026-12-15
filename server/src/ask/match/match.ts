@@ -149,7 +149,7 @@ export function checkPlan(plan: MatchPlan, ctx: PlanCheckContext): GateFailure[]
   if (ctx.kind === "role" && n && !plan.items.some((item) => item.priority === "must")) {
     failures.push({
       gate: "must",
-      message: "no item is a must: mark the requirements the role cannot do without must",
+      message: "no item is a must: mark the requirements it cannot do without must",
     });
   }
   return failures;

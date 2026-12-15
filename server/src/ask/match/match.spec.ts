@@ -165,7 +165,7 @@ describe("the plan's critic (visitor plan V19)", () => {
     const leak: MatchPlan = {
       items: [
         {
-          text: "Leave out benefits, legal text, how to apply and the company's description of itself.",
+          text: "Leave out benefits, legal text, contact details and a company's description of itself.",
           priority: "must",
           terms: [],
         },
@@ -692,7 +692,7 @@ describe("streamMatch", () => {
     ).toBe(true);
     expect(meta.handoff).toMatchObject({ by: "fallback" });
     expect((meta.handoff as { summary: string }).summary).toMatch(
-      /^Role: Senior AI Engineer \(Berlin\)\. Must have/,
+      /^Requirements: Senior AI Engineer \(Berlin\)\. Must have/,
     );
     expect(meta.receipt).toEqual({
       lookups: 3,

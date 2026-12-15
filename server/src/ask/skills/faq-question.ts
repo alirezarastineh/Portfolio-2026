@@ -21,7 +21,10 @@ export const faqQuestionInput = z.object({
 type FaqQuestionInput = z.infer<typeof faqQuestionInput>;
 
 /** How a visitor would ask it, in each language. */
-const EXAMPLE = { en: "Is he open to relocating?", de: "Ist er offen für einen Umzug?" } as const;
+const EXAMPLE = {
+  en: "Which projects has he built with TypeScript?",
+  de: "Welche Projekte hat er mit TypeScript gebaut?",
+} as const;
 
 /**
  * The FAQ pipeline's first step (plan phase 31, the book's Prompt Chaining):
@@ -62,9 +65,9 @@ export const faqQuestion = defineSkill<FaqQuestionInput>({
     {
       task: "faq-question",
       locale: "en",
-      title: "Relocation and remote work",
-      summary: "Visitors ask whether he would move for a role or work remotely.",
-      questions: ["would he move to berlin?", "Is remote work an option for him?"],
+      title: "Remote work",
+      summary: "Visitors ask whether he works remotely.",
+      questions: ["does he work from berlin?", "Is remote work an option for him?"],
     },
     {
       task: "faq-question",

@@ -414,7 +414,7 @@ function documentsFor(
       ui.profile.heroHeadline,
       ui.profile.heroSubheadline,
       ui.about.philosophy,
-      `Availability: ${identity.availability} (${availabilityWords})`,
+      `Status: ${availabilityWords}`,
       `Location: ${[identity.location.city, identity.location.country].filter(Boolean).join(", ") || ui.profile.location}`,
       identity.timezone ? `Time zone: ${identity.timezone}` : "",
       `Contact: ${identity.contactEmail}`,

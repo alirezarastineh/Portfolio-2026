@@ -61,7 +61,7 @@ export const faqAnswer = defineSkill<FaqAnswerInput, FaqAnswerPrepared>({
   // The live corpus is data, not the skill: the sample holds a placeholder core.
   samples: [
     {
-      question: "Is he open to relocating?",
+      question: "Which projects has he built with TypeScript?",
       locale: "en",
       core: "(the core an answer in this language reads)",
       corpus: { byId: new Map() },

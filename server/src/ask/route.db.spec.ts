@@ -1242,7 +1242,7 @@ describe("a matched brief (visitor plan V19)", () => {
       receipt: unknown;
     };
     expect(metadata.handoff.by).toBe("fallback");
-    expect(metadata.handoff.summary).toMatch(/^Role: Senior AI engineer/);
+    expect(metadata.handoff.summary).toMatch(/^Requirements: Senior AI engineer/);
     expect(metadata.receipt).toEqual({
       lookups: 1,
       sources: 1,

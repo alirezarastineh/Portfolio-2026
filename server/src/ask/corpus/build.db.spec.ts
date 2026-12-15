@@ -55,7 +55,7 @@ describe("getCorpus", () => {
     for (const locale of ["en", "de"] as const) {
       const profile = corpus.documents.find((d) => d.id === `profile@${locale}`);
       const words = UI_V2_ADDITIONS[locale].hero.availabilityLimited;
-      expect(profile?.text).toContain(`\nAvailability: limited (${words})\n`);
+      expect(profile?.text).toContain(`\nStatus: ${words}\n`);
     }
   });
 

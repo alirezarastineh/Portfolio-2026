@@ -101,5 +101,7 @@
   "p95TotalMs": 54104,
   "at": "2026-11-02T11:54:46.730Z",
   "acceptedRegression": null,
-  "waivers": {}
+  "waivers": {
+    "ask-2026-12-15.1+27559d865f41": "Wording only: the hiring and availability words are gone from the instructions, the contact tool's text, the match prompts and the profile line. No rule changed. A recorded run follows, paid, once the owner approves it."
+  }
 }
