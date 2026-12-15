@@ -18,7 +18,7 @@ import type {
 export type Tone = "ok" | "warn" | "bad";
 
 /** Below this share of cached input the fixed prefix is not being reused. */
-export const CACHE_WARNING = 0.5;
+const CACHE_WARNING = 0.5;
 
 const OUTCOME_LABELS: Record<ToolOutcome, string> = {
   ok: "ok",
@@ -61,7 +61,7 @@ const dollars = new Intl.NumberFormat("en-US", {
 });
 
 /** "2.9 s". */
-export function seconds(ms: number): string {
+function seconds(ms: number): string {
   return `${tenths.format(ms / 1000)} s`;
 }
 

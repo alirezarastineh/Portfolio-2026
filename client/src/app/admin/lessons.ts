@@ -11,7 +11,7 @@ import { HEURISTIC_MIN_WORDS, type JournalEntry } from "./journal";
  * helpers for the Journal and Insights tabs.
  */
 
-export type LessonStatus = "proposed" | "active" | "retired";
+type LessonStatus = "proposed" | "active" | "retired";
 export type AppliedAs = "faq" | "content-task" | "prompt-rule" | "eval-case";
 
 export interface Rates {
@@ -100,7 +100,7 @@ export interface InsightsView {
 }
 
 /** The server's rules (lessons.ts `LESSON_RULES`), for what the forms say. */
-export const LESSON_RULES = {
+const LESSON_RULES = {
   minEntries: 3,
   maxEntries: 20,
   minTopicQuestions: 5,

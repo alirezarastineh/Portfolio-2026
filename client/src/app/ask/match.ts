@@ -23,7 +23,7 @@ export const MATCH_WORD: Record<MatchKind, string> = {
 };
 
 const MATCH_STATUSES = ["evidence", "partial", "not-published"] as const;
-export type MatchStatus = (typeof MATCH_STATUSES)[number];
+type MatchStatus = (typeof MATCH_STATUSES)[number];
 
 /** One row of a match, in the server's words (`data-match`, plan 3 W2). */
 export interface MatchRow {

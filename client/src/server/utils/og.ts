@@ -240,7 +240,7 @@ function titleStyle(title: string): { fontSize: number; lines: number; summaryLi
 }
 
 /** The card as Satori's element tree (the shape React elements have). */
-export function ogTree(card: OgCard): Node {
+function ogTree(card: OgCard): Node {
   const title = titleStyle(card.title);
 
   const header = text(

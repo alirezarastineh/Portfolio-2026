@@ -22,14 +22,6 @@ import { LanguageService } from "../services/language.service";
  */
 export const ASK_STORAGE_KEY = "ask:v1";
 
-export function hasStoredConversation(): boolean {
-  try {
-    return !!sessionStorage.getItem(ASK_STORAGE_KEY);
-  } catch {
-    return false;
-  }
-}
-
 type Loose = Record<string, unknown> | undefined;
 const loose = (value: unknown): Loose =>
   value && typeof value === "object" ? (value as Record<string, unknown>) : undefined;

@@ -11,7 +11,7 @@ const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator
 export const MOD = MAC ? "⌘" : "Ctrl";
 
 /** The keyboard shortcuts, by where they work. Plain letters never fire while typing in a field. */
-export const SHORTCUTS: { where: string; items: Shortcut[] }[] = [
+const SHORTCUTS: { where: string; items: Shortcut[] }[] = [
   {
     where: "Everywhere",
     items: [

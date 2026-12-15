@@ -45,7 +45,7 @@ export type Parsed =
   | { kind: "ask"; text: string; deep: boolean };
 
 /** Commands for Tab completion, in the order `help` lists them. */
-export const COMMANDS = [
+const COMMANDS = [
   "help",
   "whoami",
   "ls projects",

@@ -39,4 +39,4 @@ export function injectUmami(doc: Document, config: UmamiConfig): void {
 }
 
 /** The global hook index.html's ask-link script defines, which Umami calls before each send. */
-export const UMAMI_BEFORE_SEND = "umamiBeforeSend";
+const UMAMI_BEFORE_SEND = "umamiBeforeSend";

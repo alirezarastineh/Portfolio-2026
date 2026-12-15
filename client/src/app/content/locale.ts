@@ -11,8 +11,8 @@ export const LOCALES = ["en", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
-export const LOCALE_COOKIE = "portfolio-lang";
-export const LOCALE_COOKIE_MAX_AGE = 31_536_000; // one year
+const LOCALE_COOKIE = "portfolio-lang";
+const LOCALE_COOKIE_MAX_AGE = 31_536_000; // one year
 
 /** `og:locale` values; the other locale's goes into `og:locale:alternate`. */
 export const OG_LOCALE: Record<Locale, string> = { en: "en_US", de: "de_DE" };

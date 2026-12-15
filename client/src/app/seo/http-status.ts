@@ -12,7 +12,7 @@ import { applyHead } from "./head";
  * 200, indexable, and counted as a real page. In the browser it only updates
  * the robots tag.
  */
-export function markNotFound(): void {
+function markNotFound(): void {
   injectMarkNotFound()();
 }
 

@@ -57,18 +57,12 @@ import type { JudgeStatus } from "./pairwise";
 
 export type {
   ExperienceInput,
-  ExperienceTranslationInput,
-  GalleryItemInput,
   LegalSectionInput,
-  MetricInput,
   PostInput,
-  PostStatus,
   PostTranslationInput,
   ProfileInput,
   ProjectInput,
-  ProjectTranslationInput,
   SkillInput,
-  SkillTranslationInput,
   SocialInput,
 } from "./admin-schema";
 
@@ -97,7 +91,7 @@ export interface AdminSessionRow {
 }
 
 /** One locale's version of a publication, in full, and what is live beside it. */
-export interface RevisionDetail {
+interface RevisionDetail {
   revision: {
     id: number;
     locale: Locale;
@@ -1015,7 +1009,7 @@ export interface MediaAsset {
   usage?: MediaUsage;
 }
 
-export interface MediaUsage {
+interface MediaUsage {
   /** Draft places that show it: `project:atlas`, `post:hello`, `profile:avatar`, … */
   draft: string[];
   /** Shown by the live site. */
@@ -1050,7 +1044,7 @@ export interface PublishReview {
   canPublish: boolean;
 }
 
-export type I18nKind = "project" | "experience" | "post" | "skill" | "faq" | "section";
+type I18nKind = "project" | "experience" | "post" | "skill" | "faq" | "section";
 
 export interface I18nItem {
   kind: I18nKind;
@@ -1074,11 +1068,10 @@ export interface MediaReconcile {
 /* so the editors are typed against exactly what the server validates.         */
 /* -------------------------------------------------------------------------- */
 
-export type ProfileRow = ProfileInput & { avatarPath: string | null; updatedAt: string };
+type ProfileRow = ProfileInput & { avatarPath: string | null; updatedAt: string };
 
 export type SocialRow = SocialInput & { id: string; position: number; updatedAt: string };
 
-export type SkillTranslation = SkillInput["translations"]["en"];
 export type SkillRow = SkillInput & { position: number; updatedAt: string };
 
 export type ProjectTranslation = ProjectTranslationInput;
@@ -1154,14 +1147,9 @@ export interface MessageRow {
 }
 
 /** Mirrors `server/src/ask/handoff.ts`. */
-export interface AskTranscript {
+interface AskTranscript {
   v: 1;
   turns: { question: string; answer: string; cited: string[]; at: string }[];
 }
 
 /** Re-exported for pages that type a single translation. */
-export type {
-  ExperienceTranslationInput as ExperienceTranslation,
-  PostTranslationInput as PostTranslation,
-  PostStatus as PostState,
-} from "./admin-schema";

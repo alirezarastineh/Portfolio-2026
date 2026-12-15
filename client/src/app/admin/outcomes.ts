@@ -27,7 +27,7 @@ export interface Outcomes {
 }
 
 /** Why a thumbs-down, as the terminal offers them (`FEEDBACK_REASONS` on the server). */
-export type DownReason = "wrong" | "unanswered" | "length";
+type DownReason = "wrong" | "unanswered" | "length";
 
 /**
  * What the visitors' browsers saw (`browserView`, visitor plan V2): the first visible word beside

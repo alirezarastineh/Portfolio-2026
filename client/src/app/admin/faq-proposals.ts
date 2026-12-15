@@ -14,7 +14,7 @@ import { lessonProblem, lessonRefusal, scopeFromTitle, scopeWords } from "./less
  */
 
 export type FaqProposalStatus = "proposed" | "needs_you" | "accepted" | "rejected";
-export type FaqDraftField = "questionEn" | "questionDe" | "answerEn" | "answerDe";
+type FaqDraftField = "questionEn" | "questionDe" | "answerEn" | "answerDe";
 
 /** A proposal as the server stores it (`ai_faq_proposals`). */
 export interface FaqProposalRow {

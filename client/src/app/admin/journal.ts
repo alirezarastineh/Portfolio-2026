@@ -20,9 +20,9 @@ export type HypothesisId =
 
 export type JournalStatus = "proposed" | "accepted" | "fixed" | "retired";
 export type FixType = "content" | "faq" | "prompt" | "routing" | "retrieval" | "model" | "infra";
-export type Position = "whole" | "held" | "rest" | "clipped" | "handle";
+type Position = "whole" | "held" | "rest" | "clipped" | "handle";
 
-export interface Evidence {
+interface Evidence {
   experiment: string;
   supports: boolean;
   /** Ids, counts, flags, models and the corpus's own words: no visitor text. */
@@ -49,7 +49,7 @@ export interface Located {
   length: number;
 }
 
-export interface Proposal {
+interface Proposal {
   rootCause: string;
   fixType: FixType | null;
   fix: string;

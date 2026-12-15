@@ -8,7 +8,7 @@ import { absoluteImage, pageUrl } from "./seo-meta";
  * case studies and posts to the person the home page describes.
  */
 
-export interface Crumb {
+interface Crumb {
   name: string;
   url: string;
 }
@@ -24,7 +24,7 @@ function person(content: AppContent, locale: Locale, origin: string): object {
   };
 }
 
-export function breadcrumbList(url: string, crumbs: Crumb[]): object {
+function breadcrumbList(url: string, crumbs: Crumb[]): object {
   return {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,

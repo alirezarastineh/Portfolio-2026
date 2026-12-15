@@ -5,7 +5,7 @@ import { escapeXml } from "./xml";
 const LOCALES: readonly Locale[] = ["en", "de"];
 
 /** `YYYY-MM-DD` from any date string, or null — never "today", which would be a lie. */
-export function isoDay(value: string | null | undefined): string | null {
+function isoDay(value: string | null | undefined): string | null {
   if (!value) {
     return null;
   }

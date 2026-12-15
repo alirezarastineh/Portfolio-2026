@@ -7,7 +7,7 @@ const STORE = "copies";
 /** A second after the last keystroke. */
 const WAIT_MS = 1000;
 /** How every admin tab's title ends; the dashboard's list shows what comes before it. */
-export const TITLE_END = " · Admin";
+const TITLE_END = " · Admin";
 
 const TIME = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
 const DAY_AND_TIME = new Intl.DateTimeFormat(undefined, {

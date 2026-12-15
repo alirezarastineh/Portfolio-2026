@@ -4,7 +4,7 @@ import { AdminApiService, type MediaAsset } from "./admin-api.service";
 import { apiWords } from "./api-words";
 
 /** Matches the API's MEDIA_MAX_BYTES (10 MiB). */
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 /** What the library takes: the images the API processes, and PDFs. */
 export const UPLOAD_ACCEPT = "image/png,image/jpeg,image/webp,image/avif,image/gif,application/pdf";

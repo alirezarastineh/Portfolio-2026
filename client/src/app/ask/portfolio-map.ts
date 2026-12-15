@@ -7,7 +7,7 @@ import { apiBaseUrl } from "../services/api-base";
  * next and what's new are worked out from it here, with no model.
  */
 
-export type MapKind = "profile" | "experience" | "project" | "post" | "skills";
+type MapKind = "profile" | "experience" | "project" | "post" | "skills";
 
 export interface MapPage {
   /** The corpus's id: `project:atlas@en`. */

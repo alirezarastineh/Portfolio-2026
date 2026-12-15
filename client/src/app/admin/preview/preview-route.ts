@@ -39,7 +39,7 @@ function draftSource(): ContentSource {
  * nothing for it.
  */
 @Injectable()
-export class StillAskLauncher extends AskLauncherService {
+class StillAskLauncher extends AskLauncherService {
   constructor() {
     super();
     // Known, so the stage asks the site nothing: its built-in three stand.

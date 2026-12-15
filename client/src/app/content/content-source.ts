@@ -13,7 +13,7 @@ export interface ContentSource {
  * so a URL is the same on the server and in the browser — which is what lets
  * the HTTP transfer cache replay the server render's responses.
  */
-export const LIVE_CONTENT: ContentSource = {
+const LIVE_CONTENT: ContentSource = {
   core: (locale) => `/api/v2/content/${locale}`,
   doc: (locale, kind, slug) => `/api/v2/content/${locale}/${kind}/${slug}`,
 };

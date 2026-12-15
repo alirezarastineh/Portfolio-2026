@@ -25,7 +25,7 @@ export interface CspConfig {
 }
 
 /** Where Turnstile's script and challenge frame come from. */
-export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
+const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
 export interface SentryCspEndpoint {
   origin: string;

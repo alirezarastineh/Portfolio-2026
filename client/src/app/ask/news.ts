@@ -115,7 +115,7 @@ export function newsDay(day: string, locale: Locale): string {
 }
 
 /** How many updates since when, in the terminal's empty state and beside the palette's "What's new". */
-export const NEWS_COUNT: Record<Locale, { one: string; many: string }> = {
+const NEWS_COUNT: Record<Locale, { one: string; many: string }> = {
   en: { one: "1 update since {date}", many: "{n} updates since {date}" },
   de: { one: "1 Neuerung seit {date}", many: "{n} Neuerungen seit {date}" },
 };

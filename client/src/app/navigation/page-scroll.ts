@@ -91,7 +91,7 @@ export function providePageScroll(): EnvironmentProviders {
  * stayed put for a few frames, the time is up, or the reader scrolls
  * themselves. Returns a cancel.
  */
-export function settleOnAnchor(doc: Document, scroller: ViewportScroller, id: string): () => void {
+function settleOnAnchor(doc: Document, scroller: ViewportScroller, id: string): () => void {
   const view = doc.defaultView;
   if (!view) {
     return () => undefined;

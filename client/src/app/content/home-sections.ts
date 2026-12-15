@@ -1,7 +1,7 @@
 import type { AppContent } from "./schema";
 
 /** The home page's sections, in page order: the work, then the person, then the record. */
-export const HOME_SECTIONS = [
+const HOME_SECTIONS = [
   "hero",
   "projects",
   "about",

@@ -7,10 +7,10 @@
 
 import { percent } from "./perception";
 
-export type RouteTier = "lookup" | "lite" | "deep" | "escalated" | "answer-only";
+type RouteTier = "lookup" | "lite" | "deep" | "escalated" | "answer-only";
 export type FalseSimpleReason = "flagged" | "thumbs-down" | "rephrased";
 
-export interface TierStats {
+interface TierStats {
   tier: RouteTier;
   answers: number;
   p50TtftMs: number | null;
@@ -19,7 +19,7 @@ export interface TierStats {
   helpfulRate: number | null;
 }
 
-export interface FalseSimple {
+interface FalseSimple {
   id: string;
   createdAt: string;
   question: string;
@@ -42,7 +42,7 @@ export interface RouterView {
   };
 }
 
-export const TIER_LABELS: Record<RouteTier, string> = {
+const TIER_LABELS: Record<RouteTier, string> = {
   lookup: "Lookup (minimal thinking)",
   lite: "Lite",
   escalated: "Lite, moved up to deep",

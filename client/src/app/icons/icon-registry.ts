@@ -1,4 +1,3 @@
-import { provideIcons } from "@ng-icons/core";
 import {
   lucideAtSign,
   lucideAward,
@@ -34,7 +33,7 @@ import { brandGithub, brandLinkedin, brandX } from "./brand-icons";
  * no schema change, no migration — and a key this build does not know still
  * renders, as the fallback.
  */
-const ICONS = {
+export const ICONS = {
   lucideAtSign,
   lucideAward,
   lucideBot,
@@ -66,7 +65,7 @@ const ICONS = {
 
 type IconName = keyof typeof ICONS;
 
-export const ICON_REGISTRY: Readonly<Record<string, IconName>> = {
+const ICON_REGISTRY: Readonly<Record<string, IconName>> = {
   // Links
   github: "brandGithub",
   linkedin: "brandLinkedin",
@@ -108,9 +107,4 @@ export const ICON_KEYS: readonly string[] = Object.keys(ICON_REGISTRY);
  */
 export function iconFor(key: string, fallback: IconName = "lucideLink"): IconName {
   return ICON_REGISTRY[key] ?? fallback;
-}
-
-/** Every registry icon, for a component's `viewProviders`. */
-export function provideRegistryIcons() {
-  return provideIcons(ICONS);
 }

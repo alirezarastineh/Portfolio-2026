@@ -5,10 +5,10 @@ import type { RunItem, RunRow } from "./assistant-types";
  * shapes mirror `server/src/ask/evals/pairwise.ts` and `calibration.ts`.
  */
 
-export type PairChoice = "first" | "second" | "tie";
+type PairChoice = "first" | "second" | "tie";
 export type PairOutcome = "a" | "b" | "tie" | "inconsistent";
 
-export interface PairwiseSide {
+interface PairwiseSide {
   answer: string;
   model: string | null;
   failures: string[];

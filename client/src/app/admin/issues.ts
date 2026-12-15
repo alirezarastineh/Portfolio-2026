@@ -4,7 +4,7 @@ import type { AbstractControl } from "@angular/forms";
 import type { ApiIssue } from "./admin-api.service";
 
 /** `["translations", "de", "name"]` → `translations.de.name`. */
-export function issueKey(path: readonly (string | number)[]): string {
+function issueKey(path: readonly (string | number)[]): string {
   return path.join(".");
 }
 

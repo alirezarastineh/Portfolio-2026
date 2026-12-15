@@ -16,7 +16,7 @@ import fallbackEn from "../fallback/fallback.en.json";
 export type Locale = "en" | "de";
 export const LOCALES: readonly Locale[] = ["en", "de"];
 
-export type ContentSource = "api" | "cache" | "stale" | "fallback";
+type ContentSource = "api" | "cache" | "stale" | "fallback";
 
 export interface ContentResult {
   payload: unknown;

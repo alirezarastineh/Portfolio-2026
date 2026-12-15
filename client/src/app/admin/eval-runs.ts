@@ -100,7 +100,7 @@ export function passCounts(items: readonly RunItem[]): { passed: number; graded:
   return { passed, graded };
 }
 
-export type CaseVerdict = "passed" | "failed" | "not run";
+type CaseVerdict = "passed" | "failed" | "not run";
 
 export interface ComparisonRow {
   id: string;

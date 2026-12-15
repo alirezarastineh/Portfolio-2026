@@ -30,7 +30,7 @@ export const APP_BOOT_SCRIPT_ID = "app-boot";
 export const ASK_LINK_SCRIPT_ID = "ask-link";
 
 /** The inline scripts Angular does not nonce itself, by id. */
-export const KNOWN_INLINE_SCRIPT_IDS = [
+const KNOWN_INLINE_SCRIPT_IDS = [
   EVENT_DISPATCH_SCRIPT_ID,
   THEME_SCRIPT_ID,
   APP_BOOT_SCRIPT_ID,

@@ -74,13 +74,13 @@ export interface AssistantEnv {
   prompt: string;
 }
 
-export type AssistantState =
+type AssistantState =
   | { state: "ok"; deepAllowed: boolean; spentUsd: number; budgetUsd: number }
   | { state: "off"; reason: string }
   | { state: "resting"; spentUsd: number; budgetUsd: number; line?: SpendLine };
 
 /** The line a feature reached: the whole budget, the visitors' reserve, its own cap. */
-export type SpendLine = "budget" | "reserve" | "cap";
+type SpendLine = "budget" | "reserve" | "cap";
 
 /** Today's spend by feature against its lines (the health route's `spend`). */
 export interface SpendToday {
@@ -207,7 +207,7 @@ export interface AssistantHealth {
   } | null;
 }
 
-export interface UsageRow {
+interface UsageRow {
   day: string;
   model: string;
   requests: number;
@@ -279,7 +279,7 @@ export type ToolOutcome =
   | "duplicate"
   | "budget_exhausted";
 
-export interface TraceTool {
+interface TraceTool {
   name: string;
   /** The call's input as JSON, redacted and cut to 300 characters. */
   input: string;
@@ -300,7 +300,7 @@ export interface TraceStep {
 }
 
 /** What one answer did, step by step (`server/src/ask/trace.ts`). */
-export interface AnswerTrace {
+interface AnswerTrace {
   v: 1;
   steps: TraceStep[];
   /** A matched brief (visitor plan V20): its kind, each item's status, why it stopped. */
@@ -405,7 +405,7 @@ export interface EvalConversation {
   windowDropped: number | null;
 }
 
-export interface EvalSummary {
+interface EvalSummary {
   promptVersion: string;
   corpus: string;
   /** The judge's model; null when the run was not judged. */
@@ -457,7 +457,7 @@ export interface ReviewQueue {
   };
 }
 
-export type RunStatus = "queued" | "running" | "done" | "failed" | "cancelled" | "interrupted";
+type RunStatus = "queued" | "running" | "done" | "failed" | "cancelled" | "interrupted";
 
 /** A background run (`server/src/ask/runs/`): an eval suite today. */
 export interface RunRow {

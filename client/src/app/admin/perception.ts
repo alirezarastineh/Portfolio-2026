@@ -4,7 +4,7 @@
  * `server/src/ask/perception.ts` and `GET /admin/assistant/perception`.
  */
 
-export type Locale = "en" | "de";
+type Locale = "en" | "de";
 
 export interface StepCache {
   steps: number;
@@ -18,7 +18,7 @@ export interface CorpusTiers {
   demoted: string[];
 }
 
-export interface TierSuggestion {
+interface TierSuggestion {
   id: string;
   title: string;
   fetched: number;
@@ -27,7 +27,7 @@ export interface TierSuggestion {
 }
 
 /** The measures over a set of answers: all of them, or those that read one layout. */
-export interface PerceptionSlice {
+interface PerceptionSlice {
   answers: number;
   cache: { first: StepCache; later: StepCache };
   fetches: { whole: number; rest: number; handle: number; unknown: number };
@@ -42,7 +42,7 @@ export interface PerceptionSlice {
   usdPerAnswer: number | null;
 }
 
-export type CoreLayout = "both" | "locale";
+type CoreLayout = "both" | "locale";
 
 export interface PerceptionView extends PerceptionSlice {
   days: number;
@@ -85,7 +85,7 @@ export interface PerceptionView extends PerceptionSlice {
 }
 
 /** A group of answers: the rounds they took, how soon they started, how many helped. */
-export interface AnswerGroup {
+interface AnswerGroup {
   answers: number;
   /** Model calls per answer. */
   rounds: number | null;
@@ -141,7 +141,7 @@ export function windowLine(view: PerceptionView): string | null {
   return `Conversation window: ${trimmed}; rephrased after a trim ${after}, otherwise ${other}`;
 }
 
-export type ToolOutcomeName =
+type ToolOutcomeName =
   | "ok"
   | "not_found"
   | "not_allowed"
@@ -151,7 +151,7 @@ export type ToolOutcomeName =
   | "error"
   | "cut-off";
 
-export interface ToolStats {
+interface ToolStats {
   name: string;
   calls: number;
   callsPerAnswer: number | null;

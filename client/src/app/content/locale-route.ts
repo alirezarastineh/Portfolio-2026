@@ -10,7 +10,7 @@ import type { AppContent } from "./schema";
  * Only real locales match `:locale`. Anything else (`/fr`, `/xyz`) falls
  * through to the root `[...not-found]` page, which answers 404.
  */
-export const localeSegmentGuard: CanMatchFn = (_route, segments) => isLocale(segments[0]?.path);
+const localeSegmentGuard: CanMatchFn = (_route, segments) => isLocale(segments[0]?.path);
 
 /**
  * Puts `localeSegmentGuard` on the `:locale` route Analog generates from

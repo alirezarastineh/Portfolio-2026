@@ -30,7 +30,7 @@ export interface MatchPageCopy {
   contact: string;
 }
 
-export const MATCH_PAGE_COPY: Record<Locale, MatchPageCopy> = {
+const MATCH_PAGE_COPY: Record<Locale, MatchPageCopy> = {
   en: {
     heading: "Compare with the work",
     intro:

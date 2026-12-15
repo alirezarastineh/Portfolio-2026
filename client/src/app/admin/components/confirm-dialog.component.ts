@@ -49,7 +49,7 @@ export interface ConfirmOptions {
     </div>
   `,
 })
-export class ConfirmDialogComponent {
+class ConfirmDialogComponent {
   private readonly ref = inject<BrnDialogRef<boolean>>(BrnDialogRef);
   protected readonly context = injectBrnDialogContext<ConfirmOptions>();
 
