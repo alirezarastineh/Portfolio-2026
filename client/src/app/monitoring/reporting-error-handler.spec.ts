@@ -9,17 +9,29 @@ const sentry = vi.hoisted(() => ({
 }));
 vi.mock("@sentry/browser", () => sentry);
 
+import { loaderSource } from "../../../vite-plugins/boot-after-paint";
 import { ReportingErrorHandler, SENTRY_DSN } from "./reporting-error-handler";
 
 const DSN = "https://key@o1.ingest.sentry.io/1";
 
-/** A script file a deploy replaced: Chrome's words for the import that asked for it. */
+/** A script file that failed to load: Chrome's words for the import that asked for it. */
 const STALE = new TypeError(
   "Failed to fetch dynamically imported module: https://example.test/assets/admin-hero.page-76P5sRAO.js",
 );
 
-/** A tab that reloaded `reloadedAgo` ms ago, if it did; its location records where it was sent. */
-function tab(reloadedAgo?: number) {
+const OLD = "/assets/index-OLD11111.js";
+const NEW = "/assets/index-NEW22222.js";
+
+/** The build's own loader, as the page holds it: it names the entry file the app starts from. */
+const loaderOf = (entry: string): string =>
+  `<script id="app-boot">${loaderSource(entry, [])}</script>`;
+
+/**
+ * A tab running the build OLD that reloaded `reloadedAgo` ms ago, if it did, on a server that now serves the
+ * build `served`; its location records where it was sent.
+ */
+function tab(served: string, reloadedAgo?: number) {
+  document.head.innerHTML = loaderOf(OLD);
   const store = new Map<string, string>(
     reloadedAgo === undefined
       ? []
@@ -34,6 +46,8 @@ function tab(reloadedAgo?: number) {
       },
     },
     location: { assign, href: "https://example.test/admin/experience" },
+    document,
+    fetch: () => Promise.resolve({ ok: true, text: () => Promise.resolve(loaderOf(served)) }),
   };
   return { view, assign };
 }
@@ -67,6 +81,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.clearAllMocks();
   TestBed.resetTestingModule();
+  document.head.innerHTML = "";
 });
 
 describe("ReportingErrorHandler", () => {
@@ -106,21 +121,30 @@ describe("ReportingErrorHandler", () => {
   });
 
   it("loads the page afresh for a script file a deploy replaced, and does not report it", async () => {
-    const { view, assign } = tab();
+    const { view, assign } = tab(NEW);
     handler("browser", DSN, view).handleError(STALE);
+    await vi.waitFor(() =>
+      expect(assign).toHaveBeenCalledExactlyOnceWith("https://example.test/admin/experience"),
+    );
     await settle();
-    expect(assign).toHaveBeenCalledExactlyOnceWith("https://example.test/admin/experience");
     expect(sentry.captureException).not.toHaveBeenCalled();
   });
 
-  it("loads the page afresh even where nothing is reported", () => {
-    const { view, assign } = tab();
+  it("loads the page afresh even where nothing is reported", async () => {
+    const { view, assign } = tab(NEW);
     handler("browser", undefined, view).handleError(STALE);
-    expect(assign).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(assign).toHaveBeenCalledOnce());
+  });
+
+  it("reports the failure on the same build: a visitor leaving the page cancels imports too", async () => {
+    const { view, assign } = tab(OLD);
+    handler("browser", DSN, view).handleError(STALE);
+    await vi.waitFor(() => expect(sentry.captureException).toHaveBeenCalledWith(STALE));
+    expect(assign).not.toHaveBeenCalled();
   });
 
   it("reports the failure when a reload a moment ago did not cure it", async () => {
-    const { view, assign } = tab(10_000);
+    const { view, assign } = tab(NEW, 10_000);
     handler("browser", DSN, view).handleError(STALE);
     await vi.waitFor(() => expect(sentry.captureException).toHaveBeenCalledWith(STALE));
     expect(assign).not.toHaveBeenCalled();

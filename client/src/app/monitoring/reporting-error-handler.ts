@@ -73,18 +73,26 @@ export class ReportingErrorHandler implements ErrorHandler {
     if (!this.isBrowser) {
       return;
     }
-    if (this.win && recoverFromStaleChunk(this.win, error, this.win.location.href)) {
-      return;
-    }
+    const reloading = this.win
+      ? recoverFromStaleChunk(this.win, error, this.win.location.href)
+      : Promise.resolve(false);
+    void reloading.then(async (reloaded) => {
+      if (!reloaded) {
+        await this.report(error);
+      }
+    });
+  }
 
+  private async report(error: unknown): Promise<void> {
     const dsn = this.dsn;
     if (!dsn) {
       return;
     }
-
-    void loadSdk(dsn)
-      .then((Sentry) => Sentry.captureException(error))
+    try {
+      const Sentry = await loadSdk(dsn);
+      Sentry.captureException(error);
+    } catch {
       // Reporting must never become a second error of its own.
-      .catch(() => undefined);
+    }
   }
 }

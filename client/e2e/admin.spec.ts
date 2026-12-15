@@ -8813,6 +8813,40 @@ test.describe("telling the truth", () => {
   });
 });
 
+/**
+ * The first ask for Profile's script file fails, as an old build's file name does after a deploy: each engine
+ * words it its own way. When the tab then asks the server for its own page, the answer is the page as it is
+ * (the same build), or, with `deployed`, one whose loader names another entry file (a new build).
+ */
+async function failProfileScript(page: Page, deployed: boolean): Promise<() => number> {
+  let failed = 0;
+  await page.route("**/assets/admin-hero.page-*.js", (route) => {
+    if (failed === 0) {
+      failed += 1;
+      return route.abort();
+    }
+    return route.continue();
+  });
+  if (deployed) {
+    await page.route("**/admin", async (route) => {
+      if (route.request().resourceType() !== "fetch") {
+        return route.fallback();
+      }
+      const served = await route.fetch();
+      const html = await served.text();
+      return route.fulfill({
+        status: 200,
+        contentType: "text/html; charset=utf-8",
+        body: html.replace(/entry="[^"]+"/, 'entry="/assets/index-DEPLOYED.js"'),
+      });
+    });
+  }
+  return () => failed;
+}
+
+const profileLink = (page: Page) =>
+  page.locator("[data-slot=sidebar-inner]").getByRole("link", { name: /^Profile/ });
+
 /** The shell (plan 5, U8): the rail, the top bar, Find, the page's behaviour, the two-factor row. */
 test.describe("the shell", () => {
   test("the rail lists the plan's pages in its order, 232 px wide from 1280, its counts in words", async ({
@@ -8858,25 +8892,44 @@ test.describe("the shell", () => {
     baseURL,
   }) => {
     await fakeApi(page, baseURL);
-    // The first ask for Profile's script fails as an old build's file name does after a deploy:
-    // each engine words it its own way, and one fresh load of the page is the cure for all.
-    let failed = 0;
-    await page.route("**/assets/admin-hero.page-*.js", (route) => {
-      if (failed === 0) {
-        failed += 1;
-        return route.abort();
-      }
-      return route.continue();
-    });
+    const failed = await failProfileScript(page, true);
     await openAdmin(page, "/admin");
 
-    await page
-      .locator("[data-slot=sidebar-inner]")
-      .getByRole("link", { name: /^Profile/ })
-      .click();
+    await profileLink(page).click();
     await expect(page).toHaveURL(/\/admin\/hero$/);
     await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
-    expect(failed).toBe(1);
+    expect(failed()).toBe(1);
+  });
+
+  test("a failed script file on the same build does not reload the page", async ({
+    page,
+    baseURL,
+  }) => {
+    await fakeApi(page, baseURL);
+    const failed = await failProfileScript(page, false);
+    await openAdmin(page, "/admin");
+    await page.evaluate(() => {
+      Reflect.set(globalThis, "stillHere", true);
+    });
+
+    // Firefox and Safari fail the imports in flight when a visitor's own navigation starts, with the same
+    // words: only a new build is a reason to reload. The page asks the server, and it is still the same.
+    const asked = page.waitForResponse(
+      (response) =>
+        response.request().resourceType() === "fetch" &&
+        new URL(response.url()).pathname === "/admin",
+    );
+    // A reload is a load of the page; the router putting the address back after its failed navigation is not.
+    const reloaded = page.waitForEvent("load", { timeout: 2500 }).then(
+      () => true,
+      () => false,
+    );
+    await profileLink(page).click();
+    await asked;
+    expect(await reloaded).toBe(false);
+    await expect(page).toHaveURL(/\/admin$/);
+    expect(await page.evaluate((): unknown => Reflect.get(globalThis, "stillHere"))).toBe(true);
+    expect(failed()).toBe(1);
   });
 
   test("[ collapses the rail to 56 px and back, remembered from 1280; 768 to 1279 starts collapsed", async ({

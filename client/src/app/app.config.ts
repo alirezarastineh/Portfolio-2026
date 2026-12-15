@@ -47,7 +47,7 @@ export const appConfig: ApplicationConfig = {
       withNavigationErrorHandler(({ error, url }) => {
         const win = inject(DOCUMENT).defaultView;
         if (win) {
-          recoverFromStaleChunk(win, error, url);
+          void recoverFromStaleChunk(win, error, url);
         }
       }),
     ),
