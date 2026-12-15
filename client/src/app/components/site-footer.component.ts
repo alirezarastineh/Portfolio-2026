@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { wordOr } from "../content/word-or";
 
 import { isWebLink } from "../content/social";
 import { CHROME } from "../i18n/chrome";
@@ -43,7 +44,7 @@ function buildInfo(): { id: string; href: string | null } | null {
 
 /**
  * Every page's end: the name once more, as a closing statement, the site in
- * columns (case studies and Check the fit, writing, the legal pages every site
+ * columns (case studies and the compare page, writing, the legal pages every site
  * run from Germany must link from every page, and profiles elsewhere), then the
  * build it was made from. Text links only: every page's HTML carries the footer.
  */
@@ -133,7 +134,7 @@ export class SiteFooterComponent {
         .map((p) => ({ label: p.name, route: [...home, "work", p.slug] })),
       { label: t.caseStudy.allWork, route: home, fragment: "projects" },
       // The match page answers even with its switch off, and then points to contact.
-      { label: this.chrome().match, route: [...home, "match"] },
+      { label: wordOr(t.ask.matchLabel, this.chrome().match), route: [...home, "match"] },
     ];
     const writing: FooterLink[] = [
       ...posts

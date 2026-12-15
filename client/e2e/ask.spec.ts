@@ -2314,7 +2314,12 @@ test.describe("assistant terminal", () => {
     page,
   }) => {
     const kinds = {
-      role: { radio: "A role", label: "Paste the role", item: "Requirement", prefix: "Role" },
+      role: {
+        radio: "A requirements list",
+        label: "Paste the role",
+        item: "Requirement",
+        prefix: "Role",
+      },
       project: {
         radio: "A project",
         label: "Describe your project",
@@ -2402,7 +2407,7 @@ test.describe("assistant terminal", () => {
 
     await page.goto("/en/match?kind=nonsense");
     await interactive(page);
-    await expect(page.getByRole("radio", { name: "A role" })).toBeChecked();
+    await expect(page.getByRole("radio", { name: "A requirements list" })).toBeChecked();
   });
 
   test("the match page shows a failure, and a rate limit that sends nothing (plan 4 U30)", async ({
@@ -2496,7 +2501,7 @@ test.describe("assistant terminal", () => {
     request,
   }) => {
     const html = await fetchText(request, "/en/match");
-    expect(html).toMatch(/<h1[^>]*>\s*Check the fit\s*<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>\s*Compare with the work\s*<\/h1>/);
     expect(html.match(/type="radio"/g)).toHaveLength(3);
     // The address's kind, chosen before the app has loaded.
     const shared = await fetchText(request, "/en/match?kind=project");
@@ -2609,8 +2614,8 @@ test.describe("assistant terminal", () => {
     await page.goto("/en");
     await interactive(page);
     const contact = page.locator("#contact");
-    await expect(contact).toContainText("Hiring, or have a project?");
-    await contact.getByRole("link", { name: "Check the fit first" }).click();
+    await expect(contact).toContainText("Have a project in mind?");
+    await contact.getByRole("link", { name: "Compare it with the work first" }).click();
     await expect(page).toHaveURL(/\/en\/match$/);
 
     await page.goto("/en/writing");
@@ -2620,7 +2625,7 @@ test.describe("assistant terminal", () => {
     await palette.getByRole("combobox").fill("fit");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/en\/match$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Check the fit");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Compare with the work");
   });
 
   test("the palette's first row asks what was typed, so no search ends empty (plan 4 U19)", async ({

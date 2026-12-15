@@ -19,6 +19,7 @@ import { RouterLink } from "@angular/router";
 import { NgIcon, provideIcons } from "@ng-icons/core";
 import { lucideCircleAlert } from "@ng-icons/lucide";
 import { z } from "zod";
+import { wordOr } from "../content/word-or";
 
 import { SectionHeadingComponent } from "../components/section-heading.component";
 import { AVAILABILITY_DOT, availabilityLabel } from "../content/availability";
@@ -50,8 +51,8 @@ const FIELDS: readonly Field[] = ["name", "email", "message"];
  * section's chunk loads on home only, the main bundle on every page.
  */
 const MATCH_LINE: Record<Locale, { lead: string; link: string }> = {
-  en: { lead: "Hiring, or have a project?", link: "Check the fit first" },
-  de: { lead: "Sie stellen ein oder haben ein Projekt?", link: "Prüfen Sie zuerst, ob es passt" },
+  en: { lead: "Have a project in mind?", link: "Compare it with the work first" },
+  de: { lead: "Haben Sie ein Projekt?", link: "Gleichen Sie es zuerst mit der Arbeit ab" },
 };
 
 /**
@@ -403,7 +404,14 @@ export class ContactSectionComponent {
   protected readonly toolDescription = TOOL_DESCRIPTION;
   protected readonly chrome = computed(() => CHROME[this.lang.lang()].contact);
   protected readonly copyLabels = computed(() => CHROME[this.lang.lang()].code);
-  protected readonly matchLine = computed(() => MATCH_LINE[this.lang.lang()]);
+  protected readonly matchLine = computed(() => {
+    const base = MATCH_LINE[this.lang.lang()];
+    const { matchContactLead, matchContactLink } = this.lang.t().ask;
+    return {
+      lead: wordOr(matchContactLead, base.lead),
+      link: wordOr(matchContactLink, base.link),
+    };
+  });
 
   readonly contactEmail = computed(() => this.lang.content().identity.contactEmail);
   /** The address up to its @, and the rest: it may break there and nowhere else. */

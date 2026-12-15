@@ -169,7 +169,9 @@ describe("llms.txt for visiting agents (visitor plan V21)", () => {
     expect(text).toContain(`- [Map](${API}/v1/ask/map?locale=en): every page as JSON`);
     expect(text).toContain(`- [Scorecard](${API}/v1/ask/scorecard): the assistant's recorded`);
     // The match page, while match is offered (plan 3 W3).
-    expect(text).toContain(`- [Check the fit](${ORIGIN}/en/match): a page where a visitor checks`);
+    expect(text).toContain(
+      `- [Compare with the work](${ORIGIN}/en/match): a page where a visitor compares`,
+    );
     // No page of their own: each is read over MCP, the system card first.
     expect(text).toContain(
       [
@@ -203,7 +205,9 @@ describe("llms.txt for visiting agents (visitor plan V21)", () => {
       documents: [faq("faq:a1c2e3f4@de", "Wie lang ist seine Kündigungsfrist?", "2026-09-01")],
     });
     expect(text).toContain(`- [Map](${API}/v1/ask/map?locale=de): alle Seiten als JSON`);
-    expect(text).toContain(`- [Prüf, ob es passt](${ORIGIN}/de/match): eine Seite, auf der`);
+    expect(text).toContain(
+      `- [Mit der Arbeit abgleichen](${ORIGIN}/de/match): eine Seite, auf der`,
+    );
     expect(text).toContain(
       `## Dokumente des Assistenten\n\n- [Wie lang ist seine Kündigungsfrist?](${MCP}): FAQ-Eintrag, geändert 2026-09-01; get_document "faq:a1c2e3f4@de"\n`,
     );

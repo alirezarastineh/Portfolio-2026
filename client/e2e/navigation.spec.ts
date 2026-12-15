@@ -123,7 +123,7 @@ test.describe("site navigation", () => {
       "href",
       "/en#projects",
     );
-    await expect(work.getByRole("link", { name: "Check the fit" })).toHaveAttribute(
+    await expect(work.getByRole("link", { name: "Compare with the work" })).toHaveAttribute(
       "href",
       "/en/match",
     );

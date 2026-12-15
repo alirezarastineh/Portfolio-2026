@@ -1,4 +1,5 @@
 import type { Locale } from "../content/locale";
+import { wordOr } from "../content/word-or";
 import type { MatchKind } from "./match";
 
 /**
@@ -31,11 +32,11 @@ export interface MatchPageCopy {
 
 export const MATCH_PAGE_COPY: Record<Locale, MatchPageCopy> = {
   en: {
-    heading: "Check the fit",
+    heading: "Compare with the work",
     intro:
-      "The site’s AI assistant checks each point against Alireza’s published work, and every row shows the pages it rests on.",
-    legend: "What are you checking?",
-    kinds: { role: "A role", project: "A project", problem: "A problem" },
+      "The site’s AI assistant compares each point with Alireza’s published work, and every row shows the pages it rests on.",
+    legend: "What do you want to compare?",
+    kinds: { role: "A requirements list", project: "A project", problem: "A problem" },
     loading: "Loading…",
     caption: "Each point of the brief, with what his work shows",
     columns: {
@@ -53,11 +54,11 @@ export const MATCH_PAGE_COPY: Record<Locale, MatchPageCopy> = {
     contact: "Write to him instead",
   },
   de: {
-    heading: "Passt es?",
+    heading: "Mit der Arbeit abgleichen",
     intro:
       "Der KI-Assistent der Website gleicht jeden Punkt mit Alirezas veröffentlichter Arbeit ab, und jede Zeile zeigt die Seiten, auf denen sie beruht.",
-    legend: "Was soll geprüft werden?",
-    kinds: { role: "Eine Stelle", project: "Ein Projekt", problem: "Ein Problem" },
+    legend: "Was soll abgeglichen werden?",
+    kinds: { role: "Eine Anforderungsliste", project: "Ein Projekt", problem: "Ein Problem" },
     loading: "Wird geladen…",
     caption: "Jeder Punkt der Beschreibung und was seine Arbeit zeigt",
     columns: {
@@ -75,3 +76,18 @@ export const MATCH_PAGE_COPY: Record<Locale, MatchPageCopy> = {
     contact: "Stattdessen direkt schreiben",
   },
 };
+
+/** The words the admin may change (`ui.ask`); an empty one keeps the built-in. */
+export function matchPageCopy(
+  locale: Locale,
+  ask: Partial<Record<"matchHeading" | "matchIntro" | "matchLegend" | "matchKindRole", string>>,
+): MatchPageCopy {
+  const base = MATCH_PAGE_COPY[locale];
+  return {
+    ...base,
+    heading: wordOr(ask.matchHeading, base.heading),
+    intro: wordOr(ask.matchIntro, base.intro),
+    legend: wordOr(ask.matchLegend, base.legend),
+    kinds: { ...base.kinds, role: wordOr(ask.matchKindRole, base.kinds.role) },
+  };
+}

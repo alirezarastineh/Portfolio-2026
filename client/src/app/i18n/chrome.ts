@@ -157,7 +157,7 @@ export const CHROME: Record<Locale, ChromeLabels> = {
     },
     experience: { more: "{n} more" },
     footer: {
-      match: "Check the fit",
+      match: "Compare with the work",
       elsewhere: "Elsewhere",
       build: "Build",
     },
@@ -233,7 +233,7 @@ export const CHROME: Record<Locale, ChromeLabels> = {
     },
     experience: { more: "{n} weitere" },
     footer: {
-      match: "Passt es?",
+      match: "Mit der Arbeit abgleichen",
       elsewhere: "Im Netz",
       build: "Build",
     },

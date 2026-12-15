@@ -27,6 +27,7 @@ import {
   lucideSparkles,
   lucideSun,
 } from "@ng-icons/lucide";
+import { wordOr } from "../content/word-or";
 
 import { AskLauncherService } from "../ask/ask-launcher.service";
 import { newsCount, visitNews } from "../ask/news";
@@ -438,9 +439,9 @@ export class CommandPaletteComponent {
       },
       {
         id: "palette-match",
-        label: labels.footer.match,
+        label: wordOr(this.lang.t().ask.matchLabel, labels.footer.match),
         icon: "lucideListChecks",
-        keywords: "match fit role project problem hire",
+        keywords: "match fit compare requirements project problem",
         run: go(["/", l, "match"]),
       },
       {

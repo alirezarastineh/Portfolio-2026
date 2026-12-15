@@ -2,6 +2,7 @@ import { availabilityLabel } from "../../app/content/availability";
 import type { AppContent, Locale } from "../../app/content/schema";
 import type { AssistantIndex } from "./content-upstream";
 import { originOf } from "./csp";
+import { wordOr } from "../../app/content/word-or";
 
 /**
  * llms.txt (llmstxt.org) for one language (plan phase 32): the published
@@ -57,9 +58,9 @@ const COPY: Record<
     cardLine: "what the portfolio's assistant can do, and where its tools are (A2A agent card)",
     mapLine: "every page as JSON, with the day it last changed and the pages related to it",
     scorecardLine: "the assistant's recorded evaluation, as JSON: aggregates only",
-    match: "Check the fit",
+    match: "Compare with the work",
     matchLine:
-      "a page where a visitor checks a role, a project or a problem against the published work, each row with the pages it rests on; an AI model reads the brief",
+      "a page where a visitor compares a requirements list, a project or a problem with the published work, each row with the pages it rests on; an AI model reads the brief",
     documents: "The assistant's documents",
     faq: "FAQ entry",
     updated: "updated",
@@ -77,9 +78,9 @@ const COPY: Record<
     cardLine: "was der Assistent des Portfolios kann und wo seine Werkzeuge sind (A2A-Agent-Card)",
     mapLine: "alle Seiten als JSON, mit dem Tag ihrer letzten Änderung und den verwandten Seiten",
     scorecardLine: "die festgehaltene Evaluation des Assistenten als JSON, nur Summen",
-    match: "Prüf, ob es passt",
+    match: "Mit der Arbeit abgleichen",
     matchLine:
-      "eine Seite, auf der man eine Stelle, ein Projekt oder ein Problem mit der veröffentlichten Arbeit abgleicht, jede Zeile mit den Seiten, auf denen sie beruht; ein KI-Modell liest die Beschreibung",
+      "eine Seite, auf der man eine Anforderungsliste, ein Projekt oder ein Problem mit der veröffentlichten Arbeit abgleicht, jede Zeile mit den Seiten, auf denen sie beruht; ein KI-Modell liest die Beschreibung",
     documents: "Dokumente des Assistenten",
     faq: "FAQ-Eintrag",
     updated: "geändert",
@@ -181,7 +182,9 @@ export function buildLlmsTxt(
   lines.push(`## ${copy.agents}`, "");
   // The match page answers either way; it is listed only while match is offered (plan 3 W3).
   if (assistant.match) {
-    lines.push(`- [${copy.match}](${base}/match): ${copy.matchLine}`);
+    lines.push(
+      `- [${wordOr(content.ui.ask.matchLabel, copy.match)}](${base}/match): ${wordOr(content.ui.ask.matchLlmsLine, copy.matchLine)}`,
+    );
   }
   if (mcpUrl) {
     lines.push(`- [MCP](${mcpUrl}): ${copy.mcpLine}`);

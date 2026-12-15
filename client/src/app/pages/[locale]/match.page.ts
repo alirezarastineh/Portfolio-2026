@@ -15,20 +15,20 @@ import { map } from "rxjs";
 
 import { isMatchKind, MATCH_KINDS, type MatchKind } from "../../ask/match";
 import { MatchPanelComponent } from "../../ask/match-panel.component";
-import { MATCH_PAGE_COPY } from "../../ask/match-page-copy";
+import { matchPageCopy } from "../../ask/match-page-copy";
 import { applyHead } from "../../seo/head";
 import { languageAlternates, pageMeta, pageUrl, siteOrigin } from "../../seo/seo-meta";
 import { LanguageService } from "../../services/language.service";
 
 const titleResolver: ResolveFn<string> = () => {
   const lang = inject(LanguageService);
-  return `${MATCH_PAGE_COPY[lang.lang()].heading} · ${lang.content().identity.name}`;
+  return `${matchPageCopy(lang.lang(), lang.t().ask).heading} · ${lang.content().identity.name}`;
 };
 
 const metaResolver: ResolveFn<MetaTag[]> = () => {
   const lang = inject(LanguageService);
   const content = lang.content();
-  const copy = MATCH_PAGE_COPY[lang.lang()];
+  const copy = matchPageCopy(lang.lang(), lang.t().ask);
   return pageMeta(content, lang.lang(), {
     title: `${copy.heading} · ${content.identity.name}`,
     description: copy.intro,
@@ -181,7 +181,7 @@ export default class MatchPageComponent {
   private readonly lang = inject(LanguageService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  protected readonly copy = computed(() => MATCH_PAGE_COPY[this.lang.lang()]);
+  protected readonly copy = computed(() => matchPageCopy(this.lang.lang(), this.lang.t().ask));
   protected readonly kinds = MATCH_KINDS;
   /** In the address, so the page can be shared and reloaded. */
   protected readonly kind = toSignal(this.route.queryParamMap.pipe(map(kindIn)), {

@@ -23,7 +23,7 @@ import { handoffSummary } from "./handoff-offer";
 import { linkPolicyFor } from "./link-policy";
 import { markOf, matchData, stepLine, type MatchKind, type MatchMark } from "./match";
 import { MatchBoxComponent } from "./match-box.component";
-import { MATCH_PAGE_COPY } from "./match-page-copy";
+import { matchPageCopy } from "./match-page-copy";
 import { receiptClauses } from "./receipt";
 import { plainText } from "./terminal-markdown";
 
@@ -247,7 +247,7 @@ export class MatchPanelComponent {
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
 
-  protected readonly copy = computed(() => MATCH_PAGE_COPY[this.lang.lang()]);
+  protected readonly copy = computed(() => matchPageCopy(this.lang.lang(), this.lang.t().ask));
   protected readonly marks = MARKS;
   protected readonly markOf = markOf;
   /** While the server offers it: off by the owner's switch, or the trust check's demotion. */
