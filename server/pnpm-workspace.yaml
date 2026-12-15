@@ -4,4 +4,21 @@ allowBuilds:
   "@embedded-postgres/linux-x64": true
   "@embedded-postgres/windows-x64": true
   esbuild: true
+# drizzle-kit 0.31 still depends on these two, which their author merged into tsx. A dev tool
+# only: nothing of it reaches the API image. Naming the versions keeps pnpm's notice quiet until
+# drizzle-kit brings others (its 1.0 line drops them).
+allowedDeprecatedVersions:
+  "@esbuild-kit/core-utils": "3.3.2"
+  "@esbuild-kit/esm-loader": "2.6.5"
 minimumReleaseAge: 0
+permissions:
+  ai:
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

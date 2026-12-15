@@ -13,3 +13,16 @@ peerDependencyRules:
     - typescript
     - chokidar
     - node-fetch
+permissions:
+  "@analogjs/platform":
+    skills: true
+  ai:
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills
