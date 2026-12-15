@@ -1125,6 +1125,7 @@ export class AskStore extends signalStore(
             helpLines(copy, store._lang.t().ask.disclosure, {
               scorecard: store.remote()?.scorecard === true,
               match: store.remote()?.match === true,
+              matchHelp: store._lang.t().ask.matchHelp,
             }),
           );
           break;

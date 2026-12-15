@@ -4,6 +4,7 @@ import { regionName } from "../content/place";
 import type { AppContent } from "../content/schema";
 import { fmt } from "../i18n/interpolate";
 import type { AskCopy } from "./ask-copy";
+import { wordOr } from "../content/word-or";
 
 /**
  * The shell's own commands: parsing, completion, and the answers that need no
@@ -231,7 +232,7 @@ export function choiceLines(command: string, choices: readonly string[]): OutLin
 export function helpLines(
   copy: AskCopy,
   disclosure: string,
-  options: { scorecard?: boolean; match?: boolean } = {},
+  options: { scorecard?: boolean; match?: boolean; matchHelp?: string } = {},
 ): OutLine[] {
   const rows = [...copy.help.rows];
   // After the tour's rows, as the help's order goes: explore, then hand over.
@@ -239,7 +240,7 @@ export function helpLines(
     rows.splice(
       rows.findIndex(([label]) => label === "cv"),
       0,
-      copy.help.match,
+      [copy.help.match[0], wordOr(options.matchHelp, copy.help.match[1])],
     );
   }
   if (options.scorecard) {
@@ -277,7 +278,7 @@ export function whoamiLines(content: AppContent, locale: Locale, copy: AskCopy):
     { text: `${identity.name} — ${ui.profile.role}`, tone: "accent" },
     { text: ui.profile.heroHeadline },
     { label: copy.cmd.location, text: place || ui.profile.location },
-    { label: copy.cmd.availability, text: availability },
+    { label: wordOr(ui.ask.statusLabel, copy.cmd.availability), text: availability },
   ];
 }
 
