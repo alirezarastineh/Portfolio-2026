@@ -12,10 +12,49 @@ import { expect, interactive, settled, test } from "./fixtures";
  * admin makes is answered below, and anything else is recorded as unmocked.
  */
 
-const content = (locale: "en" | "de") =>
-  JSON.parse(
+/**
+ * The optional assistant words the API's defaults add (`ui-defaults.ts`): the frozen seed predates
+ * them, and Words has a row for each.
+ */
+const ASK_WORDS = {
+  en: {
+    matchLabel: "Compare with the work",
+    matchHeading: "Compare with the work",
+    matchIntro:
+      "The site’s AI assistant compares each point with Alireza’s published work, and every row shows the pages it rests on.",
+    matchLegend: "What do you want to compare?",
+    matchKindRole: "A requirements list",
+    matchContactLead: "Have a project in mind?",
+    matchContactLink: "Compare it with the work first",
+    matchHelp:
+      "compare a requirements list, a project or a problem with his work; `fit` is short for a requirements list",
+    matchLlmsLine:
+      "a page where a visitor compares a requirements list, a project or a problem with the published work, each row with the pages it rests on; an AI model reads the brief",
+    statusLabel: "status",
+  },
+  de: {
+    matchLabel: "Mit der Arbeit abgleichen",
+    matchHeading: "Mit der Arbeit abgleichen",
+    matchIntro:
+      "Der KI-Assistent der Website gleicht jeden Punkt mit Alirezas veröffentlichter Arbeit ab, und jede Zeile zeigt die Seiten, auf denen sie beruht.",
+    matchLegend: "Was soll abgeglichen werden?",
+    matchKindRole: "Eine Anforderungsliste",
+    matchContactLead: "Haben Sie ein Projekt?",
+    matchContactLink: "Gleichen Sie es zuerst mit der Arbeit ab",
+    matchHelp:
+      "eine Anforderungsliste, ein Projekt oder ein Problem mit seiner Arbeit abgleichen; `fit` ist kurz für eine Anforderungsliste",
+    matchLlmsLine:
+      "eine Seite, auf der man eine Anforderungsliste, ein Projekt oder ein Problem mit der veröffentlichten Arbeit abgleicht, jede Zeile mit den Seiten, auf denen sie beruht; ein KI-Modell liest die Beschreibung",
+    statusLabel: "Status",
+  },
+};
+
+const content = (locale: "en" | "de"): Record<string, unknown> => {
+  const seed = JSON.parse(
     readFileSync(new URL(`../src/app/content/fallback.${locale}.json`, import.meta.url), "utf8"),
-  ) as Record<string, unknown>;
+  ) as { ui: { ask: Record<string, string> } };
+  return { ...seed, ui: { ...seed.ui, ask: { ...seed.ui.ask, ...ASK_WORDS[locale] } } };
+};
 
 const USER = { id: "u1", email: "admin@example.com", totpEnrolled: true };
 /** `GET /auth/me` for nobody signed in: the login's case, since a signed-in visitor leaves it. */
@@ -1132,13 +1171,13 @@ const CORS = {
  */
 async function fakeApi(
   page: Page,
-  baseURL: string | undefined,
+  baseURL: string | undefined = "http://127.0.0.1",
   overrides: Record<string, unknown> = {},
 ): Promise<string[]> {
   const answers = { ...defaults(), ...overrides };
   const calls = new Map<string, number>();
   const unmocked: string[] = [];
-  const origin = new URL(baseURL ?? "http://127.0.0.1").origin;
+  const origin = new URL(baseURL).origin;
 
   const handle = async (route: Route) => {
     const request = route.request();
@@ -11125,7 +11164,7 @@ function wordsUiAt(updatedAt: string, change?: [string, string, string]) {
   return saved({ section: "ui", updatedAt, data: { en, de: WORDS_DE } });
 }
 
-/** Words with its rows in: its chunk, one read and 91 rows, which Firefox under load takes longer than 5 s to show. */
+/** Words with its rows in: its chunk, one read and 101 rows, which Firefox under load takes longer than 5 s to show. */
 async function openWords(page: Page, path = "/admin/words"): Promise<void> {
   await openAdmin(page, path);
   await expect(page.locator("#contact-heading-en")).toBeAttached({ timeout: 15_000 });
