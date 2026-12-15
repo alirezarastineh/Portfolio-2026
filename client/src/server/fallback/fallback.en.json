@@ -20,9 +20,9 @@
       "writing": "Writing"
     },
     "hero": {
-      "availabilityOpen": "Open to senior AI / full-stack roles",
-      "availabilityLimited": "Limited availability",
-      "availabilityClosed": "Not available for new work",
+      "availabilityOpen": "Building web products with AI features",
+      "availabilityLimited": "Building web products with AI features",
+      "availabilityClosed": "Building web products with AI features",
       "downloadCv": "Download CV",
       "askCta": "Ask about my work"
     },
@@ -38,8 +38,8 @@
       "terminalPrompt": "user@portfolio:~$",
       "terminalOutputWhoami": "Alireza Rastineh — Full-Stack AI Engineer",
       "terminalOutputLs": "core-architecture/   ai-ml-stack/   devops/   data-pipelines/",
-      "terminalOutputContact": "Open to full-stack and AI engineering roles. Reach out via the contact form below or email directly.",
-      "bio": "I’m a full-stack AI engineer in Berlin. I build web products with AI features, from the interface to the server they run on. I speak German at a near-native level, English fluently and Persian as my native language."
+      "terminalOutputContact": "Reach out via the contact form below or email directly.",
+      "bio": "I’m a full-stack AI engineer in Berlin. I build web products with AI features, from the interface to the server they run on. I speak German at a near-native level, English fluently and Persian as my native language. Outside software I was a competitive sprinter: German national relay team and SCC Berlin, Berlin and Brandenburg champion 2018."
     },
     "projects": {
       "heading": "Selected work",
@@ -137,7 +137,7 @@
     },
     "ask": {
       "title": "Ask about my work",
-      "hint": "Best for questions about projects, experience, skills and availability.",
+      "hint": "Best for questions about projects, experience and skills.",
       "placeholder": "Ask a question…",
       "disclosure": "Answers come from an AI, using this site’s content.",
       "offline": "The assistant is resting. Please use the contact form."
@@ -150,7 +150,7 @@
     "primaryCtaHref": "#projects",
     "secondaryCtaHref": "#contact",
     "siteUrl": "https://alirezarastineh.me",
-    "availability": "open",
+    "availability": "limited",
     "location": {
       "city": "Berlin",
       "country": "DE"
@@ -175,8 +175,8 @@
       "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoQABgAPu1krU2ppaSiMAgBMB2JZwDKACHfT7lv5Sgx4OnJpiAA/uczgAUxB2umNDXbDx15Ea40iEhRtwCx6UAbCAzTSgtfWOx9Stl4J14DArAAAAA="
     },
     "resume": {
-      "href": "/media/f365bec0-d39d-40c8-a247-5e884aa40fea.pdf",
-      "bytes": 52340
+      "href": "/media/571a31ad-453b-4504-8983-4c47f4dbf6d8.pdf",
+      "bytes": 166108
     }
   },
   "socials": [
@@ -194,6 +194,11 @@
       "label": "GitHub",
       "href": "https://github.com/alirezarastineh",
       "icon": "github"
+    },
+    {
+      "label": "World Athletics",
+      "href": "https://worldathletics.org/athletes/germany/alireza-rastineh-14705514",
+      "icon": "github"
     }
   ],
   "skills": [
@@ -208,6 +213,7 @@
         "Gemini",
         "OpenRouter",
         "Tool calling",
+        "RAG",
         "BM25 and embeddings",
         "Evals",
         "Guardrails",
@@ -240,7 +246,10 @@
         "Drizzle",
         "SQLAlchemy",
         "WebAuthn",
-        "Capacitor"
+        "Capacitor",
+        "Redux Toolkit",
+        "TanStack Query",
+        "TanStack Table"
       ],
       "title": "Full-stack web",
       "caption": "",
@@ -763,7 +772,7 @@
         }
       },
       "title": "Full-Stack Developer",
-      "summary": "",
+      "summary": "Full-time programme in Berlin: developed web applications with Agile/Scrum and peer code reviews.",
       "highlights": [],
       "location": "Berlin",
       "employmentType": "full-time",
@@ -779,11 +788,11 @@
       "id": "2c405426-158c-4b12-9763-02896a8a4d8d",
       "kind": "education",
       "org": {
-        "name": "Software Engineering",
+        "name": "Computer Engineering (Software)",
         "url": "",
         "logo": null
       },
-      "title": "B.Sc. and M.Sc.",
+      "title": "Master's and Bachelor's",
       "summary": "",
       "highlights": [],
       "location": "",

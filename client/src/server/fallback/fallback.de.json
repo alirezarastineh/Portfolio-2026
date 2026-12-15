@@ -20,9 +20,9 @@
       "writing": "Artikel"
     },
     "hero": {
-      "availabilityOpen": "Offen für Senior-Rollen in AI / Full-Stack",
-      "availabilityLimited": "Eingeschränkt verfügbar",
-      "availabilityClosed": "Derzeit keine neuen Projekte",
+      "availabilityOpen": "Ich baue Webprodukte mit KI-Funktionen",
+      "availabilityLimited": "Ich baue Webprodukte mit KI-Funktionen",
+      "availabilityClosed": "Ich baue Webprodukte mit KI-Funktionen",
       "downloadCv": "Lebenslauf herunterladen",
       "askCta": "Fragen zu meiner Arbeit"
     },
@@ -38,8 +38,8 @@
       "terminalPrompt": "user@portfolio:~$",
       "terminalOutputWhoami": "Alireza Rastineh — Full-Stack AI Engineer",
       "terminalOutputLs": "kernarchitektur/   ki-ml-stack/   devops/   datenpipelines/",
-      "terminalOutputContact": "Offen für Full-Stack- und KI-Engineering-Rollen. Kontaktaufnahme über das Kontaktformular oder direkt per E-Mail.",
-      "bio": "Ich bin Full-Stack-KI-Entwickler in Berlin. Ich baue Webprodukte mit KI-Funktionen, von der Oberfläche bis zum Server, auf dem sie laufen. Ich spreche Deutsch nahezu muttersprachlich, Englisch fließend und Persisch als Muttersprache."
+      "terminalOutputContact": "Kontaktaufnahme über das Kontaktformular oder direkt per E-Mail.",
+      "bio": "Ich bin Full-Stack-KI-Entwickler in Berlin. Ich baue Webprodukte mit KI-Funktionen, von der Oberfläche bis zum Server, auf dem sie laufen. Ich spreche Deutsch nahezu muttersprachlich, Englisch fließend und Persisch als Muttersprache. Neben der Software war ich Leistungssportler im Sprint: Staffel der deutschen Nationalmannschaft und SCC Berlin, Berliner und Brandenburger Meister 2018."
     },
     "projects": {
       "heading": "Ausgewählte Projekte",
@@ -137,7 +137,7 @@
     },
     "ask": {
       "title": "Fragen zu meiner Arbeit",
-      "hint": "Am besten für Fragen zu Projekten, Erfahrung, Fähigkeiten und Verfügbarkeit.",
+      "hint": "Am besten für Fragen zu Projekten, Erfahrung und Fähigkeiten.",
       "placeholder": "Eine Frage stellen…",
       "disclosure": "Die Antworten erzeugt eine KI aus den Inhalten dieser Website.",
       "offline": "Der Assistent pausiert. Bitte nutzen Sie das Kontaktformular."
@@ -150,7 +150,7 @@
     "primaryCtaHref": "#projects",
     "secondaryCtaHref": "#contact",
     "siteUrl": "https://alirezarastineh.me",
-    "availability": "open",
+    "availability": "limited",
     "location": {
       "city": "Berlin",
       "country": "DE"
@@ -175,8 +175,8 @@
       "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoQABgAPu1krU2ppaSiMAgBMB2JZwDKACHfT7lv5Sgx4OnJpiAA/uczgAUxB2umNDXbDx15Ea40iEhRtwCx6UAbCAzTSgtfWOx9Stl4J14DArAAAAA="
     },
     "resume": {
-      "href": "/media/40ad1474-4f84-488b-b578-0f527c08f8e9.pdf",
-      "bytes": 54214
+      "href": "/media/20940772-8bff-4896-9ed3-d1ba1d8e9e07.pdf",
+      "bytes": 171544
     }
   },
   "socials": [
@@ -194,6 +194,11 @@
       "label": "GitHub",
       "href": "https://github.com/alirezarastineh",
       "icon": "github"
+    },
+    {
+      "label": "World Athletics",
+      "href": "https://worldathletics.org/athletes/germany/alireza-rastineh-14705514",
+      "icon": "github"
     }
   ],
   "skills": [
@@ -208,6 +213,7 @@
         "Gemini",
         "OpenRouter",
         "Tool calling",
+        "RAG",
         "BM25 and embeddings",
         "Evals",
         "Guardrails",
@@ -240,7 +246,10 @@
         "Drizzle",
         "SQLAlchemy",
         "WebAuthn",
-        "Capacitor"
+        "Capacitor",
+        "Redux Toolkit",
+        "TanStack Query",
+        "TanStack Table"
       ],
       "title": "Full-Stack-Web",
       "caption": "",
@@ -763,7 +772,7 @@
         }
       },
       "title": "Full-Stack-Entwickler",
-      "summary": "",
+      "summary": "Vollzeitprogramm in Berlin: Entwicklung von Webanwendungen mit Agile/Scrum und Peer Code Reviews.",
       "highlights": [],
       "location": "Berlin",
       "employmentType": "full-time",
@@ -779,11 +788,11 @@
       "id": "2c405426-158c-4b12-9763-02896a8a4d8d",
       "kind": "education",
       "org": {
-        "name": "Software Engineering",
+        "name": "Computer Engineering (Software)",
         "url": "",
         "logo": null
       },
-      "title": "B.Sc. und M.Sc.",
+      "title": "Master und Bachelor",
       "summary": "",
       "highlights": [],
       "location": "",
