@@ -25,7 +25,7 @@ const now = new Date().toISOString();
 const ago = (h) => new Date(Date.now() - h * 3_600_000).toISOString();
 const msg = (id, name, status, h) => ({
   id, createdAt: ago(h), locale: "en", name, email: `${id}@example.com`,
-  message: `Hi, I saw your ${name.length % 2 ? "RAG" : "evals"} case study and wondered whether you would talk about a senior role.`,
+  message: `Hi, I saw your ${name.length % 2 ? "RAG" : "evals"} case study and wondered whether you would talk about how you test it.`,
   status, mailStatus: "sent", mailError: null,
 });
 
