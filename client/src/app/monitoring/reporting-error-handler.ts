@@ -1,5 +1,7 @@
-import { isPlatformBrowser } from "@angular/common";
+import { DOCUMENT, isPlatformBrowser } from "@angular/common";
 import { ErrorHandler, inject, Injectable, InjectionToken, PLATFORM_ID } from "@angular/core";
+
+import { recoverFromStaleChunk } from "./stale-chunk";
 
 type BrowserSdk = typeof import("@sentry/browser");
 
@@ -55,17 +57,28 @@ function loadSdk(dsn: string): Promise<BrowserSdk> {
  * Logs like Angular's default handler and, when a Sentry DSN is configured,
  * reports the error. The SDK is a separate chunk imported only once an error
  * happens, so visitors whose session never errors never download it.
+ *
+ * A tab from before a deploy asks for script files the new build replaced:
+ * that failure loads the page afresh (once) and is not reported.
  */
 @Injectable()
 export class ReportingErrorHandler implements ErrorHandler {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly dsn = inject(SENTRY_DSN);
+  private readonly win = inject(DOCUMENT).defaultView;
 
   handleError(error: unknown): void {
     console.error(error);
 
+    if (!this.isBrowser) {
+      return;
+    }
+    if (this.win && recoverFromStaleChunk(this.win, error, this.win.location.href)) {
+      return;
+    }
+
     const dsn = this.dsn;
-    if (!this.isBrowser || !dsn) {
+    if (!dsn) {
       return;
     }
 

@@ -8853,6 +8853,32 @@ test.describe("the shell", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
+  test("a tab from before a deploy loads the page afresh when its script file is gone", async ({
+    page,
+    baseURL,
+  }) => {
+    await fakeApi(page, baseURL);
+    // The first ask for Profile's script fails as an old build's file name does after a deploy:
+    // each engine words it its own way, and one fresh load of the page is the cure for all.
+    let failed = 0;
+    await page.route("**/assets/admin-hero.page-*.js", (route) => {
+      if (failed === 0) {
+        failed += 1;
+        return route.abort();
+      }
+      return route.continue();
+    });
+    await openAdmin(page, "/admin");
+
+    await page
+      .locator("[data-slot=sidebar-inner]")
+      .getByRole("link", { name: /^Profile/ })
+      .click();
+    await expect(page).toHaveURL(/\/admin\/hero$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
+    expect(failed).toBe(1);
+  });
+
   test("[ collapses the rail to 56 px and back, remembered from 1280; 768 to 1279 starts collapsed", async ({
     page,
     baseURL,

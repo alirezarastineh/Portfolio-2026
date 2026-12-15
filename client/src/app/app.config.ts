@@ -1,11 +1,23 @@
+import { DOCUMENT } from "@angular/common";
 import { provideHttpClient } from "@angular/common/http";
-import { ApplicationConfig, ErrorHandler, provideBrowserGlobalErrorListeners } from "@angular/core";
+import {
+  ApplicationConfig,
+  ErrorHandler,
+  inject,
+  provideBrowserGlobalErrorListeners,
+} from "@angular/core";
 import { provideClientHydration, withEventReplay } from "@angular/platform-browser";
-import { withInMemoryScrolling, withRouterConfig, withViewTransitions } from "@angular/router";
+import {
+  withInMemoryScrolling,
+  withNavigationErrorHandler,
+  withRouterConfig,
+  withViewTransitions,
+} from "@angular/router";
 import { provideFileRouter } from "@analogjs/router";
 
 import { provideLocaleRouteGuard } from "./content/locale-route";
 import { ReportingErrorHandler } from "./monitoring/reporting-error-handler";
+import { recoverFromStaleChunk } from "./monitoring/stale-chunk";
 import { providePageScroll } from "./navigation/page-scroll";
 import { animatePageChangesOnly } from "./navigation/view-transitions";
 
@@ -29,6 +41,14 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({
         skipInitialTransition: true,
         onViewTransitionCreated: animatePageChangesOnly,
+      }),
+      // A tab from before a deploy asks for a page file that is gone: go where the click meant,
+      // on the new build. Other errors pass on to the error handler as before.
+      withNavigationErrorHandler(({ error, url }) => {
+        const win = inject(DOCUMENT).defaultView;
+        if (win) {
+          recoverFromStaleChunk(win, error, url);
+        }
       }),
     ),
     // Before the first navigation: `/fr` must not match `:locale`.
