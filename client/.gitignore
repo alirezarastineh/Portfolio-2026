@@ -47,6 +47,12 @@ testem.log
 # Design-review screenshots (e2e/visual.spec.ts): per machine, never shared
 /e2e/visual-baseline
 
+/.agent
+/.claude
+/.cursor
+/.gemini
+/.github
+
 # System files
 .DS_Store
 Thumbs.db
